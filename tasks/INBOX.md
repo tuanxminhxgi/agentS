@@ -7,49 +7,52 @@
 
 _No open questions._
 
-## Awaiting approval (1)
+## Awaiting approval (0)
 
-- The main tree has 1 uncommitted changed file(s) owned by no task — the serial lane is waiting (`.claude/agent-queue.config.json`); commit or stash (`git stash`), then rerun
+_Nothing awaiting approval._
 
-## Supervisor decided (1)
+## Improvement report
+
+- Improvement report 2026-12-10: reports/improvement-2026-12-10.md
+
+## Supervisor decided (2)
 
 - **S-001** · T-041 · data-dependent-question · confidence high · ran escalate-human (automatic)
   escalate-human: T-041: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
+- **TR-001** · restart@2026-12-10T16:46:07.087Z · engine-restart · confidence measured · ran restart (automatic)
+  planned restart at an idle moment to apply: engine code
+  Cannot be undone: a restart cannot be undone
 
-## Policy changed (69)
+## Policy changed (86)
 
 Last 7 day(s); all of it: `agentq task policy log`.
 
+- .claude/agent-queue.config.json testDb: {"commands":["npm test","vitest","npm run test"],"envFile":null,"envVar":"TEST_DATABASE_URL","schemaParam":false} → {"commands":["npm test","vitest","npm run test"],"envFile":".env","envVar":"TEST_DATABASE_URL","schemaParam":false} · by human · aae5b25
+- .claude/agent-queue.config.json tests: (unset) → {"gate":true} · by human · 394ed4f
+- .claude/agent-queue.config.json context: (unset) → {"warnAt":300000} · by human · 394ed4f
+- .claude/agent-queue.config.json followups: {"maxPerRound":3,"minSeverity":"medium","mode":"off","recurringAt":3,"roles":null} → {"maxPerRound":3,"minSeverity":"medium","mode":"on","recurringAt":3,"roles":null} · by human · 394ed4f
+- .claude/agent-queue.config.json reviewerBugs: (unset) → {"mode":"on"} · by human · 394ed4f
+- .claude/agent-queue.config.json planning: (unset) → {"maxComplexity":"L","replanOnFailure":1} · by human · 394ed4f
+- .claude/agent-queue.config.json skipUnchangedEvaluators: (unset) → true · by human · 394ed4f
+- .claude/agent-queue.config.json stacking: (unset) → {"mode":"on"} · by human · 394ed4f
+- .claude/agent-queue.config.json autonomy: (unset) → {"answer-data-dependent-question":"supervisor-auto","answer-recommended-question":"supervisor-auto","apply-config-patch":"supervisor-auto","apply-pool-change":"supervisor-auto","apply-template-patch"… · by human · 394ed4f
+- .claude/agent-queue.config.json lessons: {"holdout":0.2,"margin":0.05,"maxPerRound":1,"maxPromptChars":3000,"minSamples":8,"mode":"off","model":"sonnet","promoteAt":3,"promotedHoldout":0.05,"z":1.96} → {"holdout":0.2,"margin":0.05,"maxPerRound":1,"maxPromptChars":3000,"minSamples":8,"mode":"on","model":"sonnet","promoteAt":3,"promotedHoldout":0.05,"z":1.96} · by human · 394ed4f
+- .claude/agent-queue.config.json codemap: {"batchChars":200000,"exclude":["**/*.json"],"include":["engine/**","server/src/**","web/src/**"],"mode":"off","model":"haiku"} → {"batchChars":200000,"exclude":["**/*.json"],"include":["engine/**","server/src/**","web/src/**"],"mode":"on","model":"haiku"} · by human · 394ed4f
+- .claude/agent-queue.config.json touchesCheck: {"holdout":0.5,"maxCandidates":15,"minSamples":20,"mode":"off","model":"haiku","target":0.1} → {"holdout":0.5,"maxCandidates":15,"minSamples":20,"mode":"on","model":"haiku","target":0.1} · by human · 394ed4f
+- .claude/agent-queue.config.json supervisor: (unset) → {"mode":"act"} · by human · 394ed4f
+- .claude/agent-queue.config.json integrate: (unset) → {"resolver":"on"} · by human · 394ed4f
+- .claude/agent-queue.config.json attempts: (unset) → {"maxCostUsd":10,"maxSessions":20} · by human · 394ed4f
+- .claude/agent-queue.config.json presence: (unset) → {"profiles":{"autopilot":{"autonomy":{"answer-data-dependent-question":"supervisor-auto","answer-recommended-question":"supervisor-auto","apply-config-patch":"supervisor-auto","apply-template-patch":… · by human · 394ed4f
+- .claude/agent-queue.config.json gates: (unset) → {"moneyMigration":"off"} · by human · 394ed4f
 - .claude/agent-queue.config.json projectName: (unset) → agentS · by human · df7dfc6
 - .claude/agent-queue.config.json cliHint: (unset) → agentq task · by human · df7dfc6
 - .claude/agent-queue.config.json risk: (unset) → {"highPatterns":["auth","permission","guard","upload","\\.routes\\.","middleware","session"],"mediumPatterns":[],"migrationPaths":[],"moneyKeywords":[]} · by human · df7dfc6
-- .claude/agent-queue.config.json skills: (unset) → [] · by human · df7dfc6
-- .claude/agent-queue.config.json locks: (unset) → {} · by human · df7dfc6
-- .claude/agent-queue.config.json testDb: (unset) → {"commands":["npm test","vitest","npm run test"],"envFile":null,"envVar":"TEST_DATABASE_URL","schemaParam":false} · by human · df7dfc6
-- .claude/agent-queue.config.json commit: (unset) → {"trailers":[],"typeKeywords":{"build":["migration","schema","build","dependenc"],"docs":["docs","readme","documentation"],"feat":["add","new","feature","api","ui","page","endpoint","job","support"],… · by human · df7dfc6
-- .claude/agent-queue.config.json diffIgnore: (unset) → ["**/*.test.*","**/*.spec.*","**/*.md","**/__fixtures__/**"] · by human · df7dfc6
-- .claude/agent-queue.config.json worker: (unset) → {"cloneDirs":[],"linkDirs":["node_modules"],"setup":[],"setupTimeoutMin":15} · by human · df7dfc6
-- .claude/agent-queue.config.json resources: (unset) → {} · by human · df7dfc6
-- .claude/agent-queue.config.json workers: (unset) → 3 · by human · df7dfc6
-- .claude/agent-queue.config.json dashboard: (unset) → {"port":4400,"tokenWarnPerTask":null} · by human · df7dfc6
-- .claude/agent-queue.config.json followups: (unset) → {"maxPerRound":3,"minSeverity":"medium","mode":"off","recurringAt":3,"roles":null} · by human · df7dfc6
-- .claude/agent-queue.config.json lessons: (unset) → {"holdout":0.2,"margin":0.05,"maxPerRound":1,"maxPromptChars":3000,"minSamples":8,"mode":"off","model":"sonnet","promoteAt":3,"promotedHoldout":0.05,"z":1.96} · by human · df7dfc6
-- .claude/agent-queue.config.json codemap: (unset) → {"batchChars":200000,"exclude":["**/*.json"],"include":["engine/**","server/src/**","web/src/**"],"mode":"off","model":"haiku"} · by human · df7dfc6
-- .claude/agent-queue.config.json touchesCheck: (unset) → {"holdout":0.5,"maxCandidates":15,"minSamples":20,"mode":"off","model":"haiku","target":0.1} · by human · df7dfc6
-- .claude/agent-queue.config.json ci: (unset) → (unset) · by human · df7dfc6
-- .claude/agent-queue.config.json watch: (unset) → {"debounceMs":1000,"limitBackoffMaxMs":3600000,"limitBackoffMs":900000} · by human · df7dfc6
-- .claude/agent-queue.config.json reviewShots: (unset) → {"stewardConfirm":false} · by human · df7dfc6
-- .claude/agent-queue.config.json headings: (unset) → {"analysis":"Orchestration analysis","answer":"Answer","bugSections":["Summary","Environment","Steps to reproduce","Expected","Actual","Evidence","Suspected code","Repro test"],"criticalPath":"critic… · by human · df7dfc6
-- … and 49 more
+- … and 66 more
 
 ## Reviewer findings (0)
 
 _No findings._
-
-## Orphan worktrees (1)
-
-- **agentq-scaffold-requirements** · `.claude/worktrees/agentq-scaffold-requirements` — not owned by any active task; inspect, then clean up with `worker rm agentq-scaffold-requirements`
 
 ## Requirements that could not be read (0)
 
@@ -58,3 +61,7 @@ _None._
 ## Merge conflicts (0)
 
 _No conflicts._
+
+## Full test gate (1)
+
+- push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.

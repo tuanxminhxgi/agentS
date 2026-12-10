@@ -3,8 +3,8 @@ title: Watchdog and daily digest - circuit breakers, spam moderation, owner audi
 priority: normal
 prefer-agent: null
 draft: false
-planned: false
-tasks: []
+planned: true
+tasks: [T-047, T-048, T-049, T-050, T-051, T-052, T-053, T-054, T-055, T-056]
 ---
 
 # Watchdog and daily digest - circuit breakers, spam moderation, owner audit sampling

@@ -1,7 +1,7 @@
 ---
 id: T-033
 title: Add the content-pipeline seam - npm dependencies, the pipeline config block, the page content block, shared pipeline types and the untrusted-data helper
-status: draft
+status: todo
 deps: [T-002, T-003, T-020]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T16:46:11.804Z
 complexity: S
 tier: standard
 domains: []

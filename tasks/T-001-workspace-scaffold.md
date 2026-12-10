@@ -1,7 +1,7 @@
 ---
 id: T-001
 title: Add the TypeScript workspace scaffold - package.json, tooling, docker-compose, module layout, CLI registry
-status: draft
+status: todo
 deps: []
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T15:58:16.083Z
+updated: 2026-12-10T16:46:11.780Z
 complexity: M
 tier: standard
 domains: []

@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Add the ingestion seam - npm dependencies, the ingest config block, source options and shared ingest types
-status: draft
+status: todo
 deps: [T-003]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T16:46:11.793Z
 complexity: S
 tier: standard
 domains: []
