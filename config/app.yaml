@@ -16,3 +16,40 @@ llm:
 log:
   # fatal, error, warn, info, debug or trace
   level: info
+
+# News ingestion.
+ingest:
+  # Fetching. userAgent is deliberately generic and must not impersonate a real browser build.
+  userAgent: "Mozilla/5.0 (compatible; NewsReader/1.0)"
+  # Token matched against robots.txt rules ("*" is the fallback); letters, digits, "_" and "-".
+  robotsAgent: NewsReader
+  requestTimeoutMs: 15000
+  # Minimum pause between two requests to the same host.
+  domainDelayMs: 3000
+  # Longest robots.txt Crawl-delay that is honoured; at least domainDelayMs.
+  maxCrawlDelayMs: 30000
+  maxResponseBytes: 5000000
+  maxRedirects: 5
+  # Per source; a source's own maxItems overrides it.
+  maxItemsPerSource: 30
+  runLookbackDays: 3
+  # Shorter article text is skipped.
+  minTextChars: 400
+
+  # Near-duplicate detection.
+  dedupe:
+    shingleWords: 4
+    maxHammingDistance: 3
+    lookbackDays: 30
+
+  # LLM triage of new articles.
+  triage:
+    enabled: true
+    maxBodyChars: 8000
+    maxPerRun: 100
+
+  # Limits of one backfill.
+  backfill:
+    maxRangeDays: 366
+    maxListingPages: 60
+    maxArticles: 200

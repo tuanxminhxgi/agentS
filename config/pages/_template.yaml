@@ -20,11 +20,19 @@ bannedTopics:
   - "chính trị"
   - "cờ bạc"
 # Where news comes from (at least one). Kinds: rss, sitemap, html.
+# Every kind takes the optional enabled (default true) and maxItems (1-500, overrides
+# ingest.maxItemsPerSource).
+# A backfill uses only sitemap sources and html sources with archiveUrl; feeds carry recent items.
 sources:
+  # RSS or Atom feed.
   - kind: rss
     url: "https://example.com/cong-nghe.rss"
+    enabled: true
+  # XML sitemap.
   - kind: sitemap
     url: "https://example.com/sitemap.xml"
+    maxItems: 50
+  # HTML listing page.
   - kind: html
     url: "https://example.com/tin-moi"
     # CSS selectors; title and date are optional.
@@ -33,6 +41,8 @@ sources:
       link: "a"
       title: "h2"
       date: "time"
+    # Optional archive listing for backfill, with at least one of {yyyy}, {mm}, {dd}, {page}.
+    archiveUrl: "https://example.vn/tin-tuc/{yyyy}/{mm}/{dd}"
 # Times of day (HH:MM, in app.timezone) when posting is allowed; start is earlier than end.
 postingWindows:
   - start: "07:00"

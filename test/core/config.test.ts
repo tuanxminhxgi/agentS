@@ -56,6 +56,7 @@ describe('loadConfig', () => {
         maxTokens: 4096,
       },
       log: { level: 'info' },
+      ingest: AppConfigSchema.parse({}).ingest,
     });
     expect([...pages.keys()]).toEqual(['alpha-news', 'beta-tech']);
     expect(pages.get(asPageId('alpha-news'))).toMatchObject({

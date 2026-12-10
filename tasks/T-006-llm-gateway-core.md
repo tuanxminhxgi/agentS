@@ -1,7 +1,7 @@
 ---
 id: T-006
 title: Add the LlmGateway interface, structured-output parsing, stop_reason handling, usage recorder and fake gateway
-status: todo
+status: doing
 deps: [T-003]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/llm/structured.test.ts test/llm/outcome.test.ts test/llm/fake-gateway.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T15:53:08.717Z
+owner: worker:w1
+updated: 2026-12-10T17:01:21.615Z
 complexity: M
 tier: standard
 domains: []

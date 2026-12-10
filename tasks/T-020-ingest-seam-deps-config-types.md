@@ -1,7 +1,7 @@
 ---
 id: T-020
 title: Add the ingestion seam - npm dependencies, the ingest config block, source options and shared ingest types
-status: todo
+status: done
 deps: [T-003]
 gate: none
 verify:
@@ -12,19 +12,20 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T16:46:11.793Z
+updated: 2026-12-10T17:03:32.923Z
 complexity: S
 tier: standard
 domains: []
 touches:
-  - package.json
-  - package-lock.json
-  - src/core/config/app-schema.ts
-  - config/app.yaml
-  - src/core/config/page-schema.ts
-  - config/pages/_template.yaml
-  - src/ingest/types.ts
-  - test/core/config-ingest.test.ts
+  - "package.json"
+  - "package-lock.json"
+  - "src/core/config/app-schema.ts"
+  - "config/app.yaml"
+  - "src/core/config/page-schema.ts"
+  - "config/pages/_template.yaml"
+  - "src/ingest/types.ts"
+  - "test/core/config-ingest.test.ts"
+  - "test/core/config.test.ts"
 locks: [lockfile]
 blocked-on: []
 revise-for: []
@@ -127,3 +128,9 @@ T-021..T-029 never touch these files. (T-024 is an unrelated harness task; see "
   which is the same cause that holds T-001. The fix is T-024 (owner config change). The install step stays the
   developer's, as Q-001 decided, and this task stays a draft until the allow-list permits it. It cannot run before
   T-001 anyway (T-003 -> T-001).
+- developer 2026-12-11: stopped before any code change or install (role rule on denied commands). Denied: `ls src/ingest src/db src/llm tsconfig.json vitest.config.ts; cat tsconfig.json vitest.config.ts eslint.config.js; node --version; npm --version` (approval required for `npm --version`).
+  It was my own optional version probe; the task does not need it, and `npm install` itself was not tried. Left: all Work items and every verify line.
+  For the next run: `test/core/config.test.ts` pins the whole app config with `toEqual` (line 50), so adding `ingest` needs that test updated; this run's cwd was the main checkout on `main`, with other tasks' files modified.
+  Also denied afterwards: `agentq task outcome check --file /tmp/T-020-outcome.md`, so the final outcome block is unchecked.
+- developer 2026-12-11 (retry): all Work items done; `npm ls --all`, typecheck, lint and both config tests (34 passed) pass; `agentq task tests affected --run` printed nothing; updated the pinned `toEqual` in `test/core/config.test.ts` for the new `ingest` key; the two denied commands were not rerun.
+  Heads-up: `jsdom@31.1.0` requires Node `^22.22.2 || ^24.15.0 || >=26.0.0`, narrower than this repo's `engines` `>=22` (left as is: Contract says current stable, nothing else changes in `package.json`).

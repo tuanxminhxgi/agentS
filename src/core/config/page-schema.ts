@@ -6,9 +6,27 @@ const time = z.string().regex(TIME_PATTERN, 'expected a time as HH:MM');
 
 const httpUrl = z.url({ protocol: /^https?$/, error: 'expected an http(s) URL' });
 
+const ARCHIVE_PLACEHOLDER = /\{(?:yyyy|mm|dd|page)\}/g;
+
+const archiveUrl = z
+  .string()
+  .refine(
+    (value) => value.search(ARCHIVE_PLACEHOLDER) !== -1,
+    'expected at least one of {yyyy}, {mm}, {dd}, {page}',
+  )
+  .refine(
+    (value) => httpUrl.safeParse(value.replace(ARCHIVE_PLACEHOLDER, '1')).success,
+    'expected an http(s) URL',
+  );
+
+const sourceOptions = {
+  enabled: z.boolean().default(true),
+  maxItems: z.int().min(1).max(500).optional(),
+};
+
 const source = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('rss'), url: httpUrl }),
-  z.strictObject({ kind: z.literal('sitemap'), url: httpUrl }),
+  z.strictObject({ kind: z.literal('rss'), url: httpUrl, ...sourceOptions }),
+  z.strictObject({ kind: z.literal('sitemap'), url: httpUrl, ...sourceOptions }),
   z.strictObject({
     kind: z.literal('html'),
     url: httpUrl,
@@ -18,8 +36,12 @@ const source = z.discriminatedUnion('kind', [
       title: z.string().optional(),
       date: z.string().optional(),
     }),
+    archiveUrl: archiveUrl.optional(),
+    ...sourceOptions,
   }),
 ]);
+
+export type SourceConfig = z.infer<typeof source>;
 
 const postingWindow = z.strictObject({ start: time, end: time }).refine(
   // A malformed time is already reported on its own field.

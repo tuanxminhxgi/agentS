@@ -1,7 +1,7 @@
 ---
 id: T-027
 title: Add near-duplicate detection - 64-bit simhash over word shingles and Hamming-distance matching
-status: todo
+status: doing
 deps: [T-001]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/ingest/dedupe.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:16:17.576Z
+owner: worker:w2
+updated: 2026-12-10T17:02:36.554Z
 complexity: S
 tier: light
 domains: []
