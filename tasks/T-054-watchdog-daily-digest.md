@@ -1,7 +1,7 @@
 ---
 id: T-054
 title: Add the daily digest - per-page counts, paused pages, best and worst posts, hidden comments, token cost, audit sample and calibration
-status: draft
+status: todo
 deps: [T-044, T-048, T-053]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T16:58:43.697Z
 complexity: L
 tier: standard
 domains: []

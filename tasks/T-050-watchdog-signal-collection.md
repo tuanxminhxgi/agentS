@@ -1,7 +1,7 @@
 ---
 id: T-050
 title: Add watchdog signal collection - per-page and global signals read from metrics, posts, comments, reviews and events
-status: draft
+status: todo
 deps: [T-044, T-047, T-048]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T16:58:43.673Z
 complexity: M
 tier: standard
 domains: []

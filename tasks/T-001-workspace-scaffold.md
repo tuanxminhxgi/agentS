@@ -1,7 +1,7 @@
 ---
 id: T-001
 title: Add the TypeScript workspace scaffold - package.json, tooling, docker-compose, module layout, CLI registry
-status: todo
+status: done
 deps: []
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T16:46:11.780Z
+updated: 2026-12-10T16:59:06.794Z
 complexity: M
 tier: standard
 domains: []
@@ -36,6 +36,8 @@ touches:
   - test/scaffold.test.ts
   - test/core/ids.test.ts
   - test/cli/main.test.ts
+  - src/db/.gitkeep
+  - src/llm/.gitkeep
 locks: [lockfile]
 blocked-on: []
 revise-for: []
@@ -178,3 +180,8 @@ and can run in parallel.
   The owner has to add `"Bash(npm install:*)"` and `"Bash(npm ci:*)"` to `roles.developer.bash` before T-001 runs.
   Otherwise the developer's install is refused again. `touches suggest T-001` returned "no index", so there was
   nothing to add.
+- developer 2026-12-10: Added the scaffold, lockfile and tests. `npm ls --all`, typecheck, lint, the 36 tests and `tests affected` pass. I also ran `npm run check`; the whole suite is currently just these three test files.
+- Decided: `.gitkeep` in `src/db` and `src/llm` (added to `touches`) so the directories survive a clone; the boundary test disables type-aware linting because its virtual files have no type information; run ids use UTC.
+- Left: owner runs `npm ci` in the main checkout if needed. npm reports the `esbuild` postinstall as not covered by `allowScripts`; I did not approve it (CLI and tests run). `.env.test` is also covered by the existing `.env.*` rule.
+  Denied (needs approval), not retried: `mv logs/T-001-outcome.md logs/agent-queue/T-001-outcome.md`. `logs/T-001-outcome.md` is a scratch file; do not commit it.
+  Also denied, so the outcome block was not machine-checked: `agentq task outcome check --file logs/T-001-outcome.md`.

@@ -1,7 +1,7 @@
 ---
 id: T-055
 title: Add the watchdog:run, digest:build, page:pause, page:resume and audit:score CLI commands and the watchdog module exports
-status: draft
+status: todo
 deps: [T-010, T-018, T-045, T-052, T-053, T-054]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T16:58:43.703Z
 complexity: M
 tier: standard
 domains: []

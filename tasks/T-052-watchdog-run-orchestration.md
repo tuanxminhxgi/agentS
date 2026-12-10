@@ -1,7 +1,7 @@
 ---
 id: T-052
 title: Add the watchdog run - managed-pages probe, per-page breakers, moderation and the global breaker, with seeded end-to-end tests
-status: draft
+status: todo
 deps: [T-014, T-049, T-050, T-051]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T16:58:43.685Z
 complexity: M
 tier: standard
 domains: []

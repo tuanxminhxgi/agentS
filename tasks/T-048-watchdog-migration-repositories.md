@@ -1,7 +1,7 @@
 ---
 id: T-048
 title: Add migration 0004 for comment moderation and owner audit scores, with their page-scoped repositories
-status: draft
+status: todo
 deps: [T-034]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T16:58:43.661Z
 complexity: M
 tier: standard
 domains: []
