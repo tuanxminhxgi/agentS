@@ -1,7 +1,7 @@
 ---
 id: T-004
 title: Add the Postgres schema - Kysely connection, SQL migrations for the initial tables, db:migrate, test DB helper
-status: doing
+status: done
 deps: [T-001]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/db/migrate.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w3
-updated: 2026-12-10T16:59:38.331Z
+owner: null
+updated: 2026-12-10T17:03:43.338Z
 complexity: M
 tier: standard
 domains: []
