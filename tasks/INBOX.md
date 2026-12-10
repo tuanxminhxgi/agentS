@@ -9,13 +9,13 @@ _No open questions._
 
 ## Awaiting approval (1)
 
-- The main tree has 2 uncommitted changed file(s) owned by no task — the serial lane is waiting (`package-lock.json`, `package.json`); commit or stash (`git stash`), then rerun
+- The main tree has 6 uncommitted changed file(s) owned by no task — the serial lane is waiting (`.claude/agent-queue.config.json`, `.claude/agents/investigator.md`, `.claude/agents/supervisor.md`, `.claude/agents/touches-checker.md`, `package-lock.json`, …); commit or stash (`git stash`), then rerun
 
 ## Improvement report
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
-## Supervisor decided (2)
+## Supervisor decided (15)
 
 - **S-001** · T-041 · data-dependent-question · confidence high · ran escalate-human (automatic)
   escalate-human: T-041: escalated to a human (no notify channel configured; the INBOX shows it)
@@ -23,6 +23,45 @@ _No open questions._
 - **TR-001** · restart@2026-12-10T16:46:07.087Z · engine-restart · confidence measured · ran restart (automatic)
   planned restart at an idle moment to apply: engine code
   Cannot be undone: a restart cannot be undone
+- **TR-002** · T-024 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-009
+  Cannot be undone: an incident record is history
+- **TR-003** · T-041 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-010
+  Cannot be undone: an incident record is history
+- **TR-004** · T-034 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-011
+  Cannot be undone: an incident record is history
+- **TR-005** · T-035 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-012
+  Cannot be undone: an incident record is history
+- **TR-006** · T-036 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-013
+  Cannot be undone: an incident record is history
+- **TR-007** · T-037 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-014
+  Cannot be undone: an incident record is history
+- **TR-008** · T-038 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-015
+  Cannot be undone: an incident record is history
+- **TR-009** · T-039 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-016
+  Cannot be undone: an incident record is history
+- **TR-010** · T-040 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-017
+  Cannot be undone: an incident record is history
+- **TR-011** · T-042 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-018
+  Cannot be undone: an incident record is history
+- **TR-012** · T-043 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-019
+  Cannot be undone: an incident record is history
+- **TR-013** · T-005 · held-too-long · confidence measured · ran adopt (automatic)
+  T-005: adopt refused, released doing → todo, worktree kept
+  Cannot be undone: a released task cannot go back to waiting-bugs; it restarts from its kept worktree
+- **TR-014** · T-047 · held-too-long · confidence measured · ran adopt (automatic)
+  T-047: adopt refused, released doing → todo, worktree kept
+  Cannot be undone: a released task cannot go back to waiting-bugs; it restarts from its kept worktree
 
 ## Policy changed (86)
 
@@ -62,7 +101,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (8)
+## Full test gate (9)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -72,3 +111,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020 at c6b549c: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020, T-004 at 119de71: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020, T-004, T-006 at cf26494: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — Local commits at 5e2e5de: pushes remain held pending a conclusive green full gate.

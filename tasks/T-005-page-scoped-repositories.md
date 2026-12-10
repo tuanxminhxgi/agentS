@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T15:52:44.315Z
+updated: 2026-12-10T23:41:04.235Z
 complexity: M
 tier: standard
 domains: []
