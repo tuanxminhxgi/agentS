@@ -1,0 +1,6 @@
+# agent-orchestration
+.claude/agent-queue.json
+.claude/agent-queue.log
+.claude/worktrees/
+logs/agent-queue/
+.claude/agent-queue.lock
