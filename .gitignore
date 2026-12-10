@@ -4,3 +4,8 @@
 .claude/worktrees/
 logs/agent-queue/
 .claude/agent-queue.lock
+
+# local secrets (test database URL): never committed
+.env
+.env.*
+!.env.example

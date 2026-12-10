@@ -29,7 +29,7 @@
       "vitest",
       "npm run test"
     ],
-    "envFile": null,
+    "envFile": ".env",
     "envVar": "TEST_DATABASE_URL",
     "schemaParam": false
   },

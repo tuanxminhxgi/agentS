@@ -2,7 +2,7 @@
 id: T-028
 title: Add per-page ingestion orchestration - sources to deduped, stored and triaged articles for run and backfill modes
 status: todo
-deps: [T-021, T-022, T-023, T-024, T-025, T-026]
+deps: [T-021, T-022, T-023, T-025, T-026, T-027]
 gate: none
 verify:
   - npm run typecheck
@@ -34,7 +34,7 @@ workflow: null
 # T-028 · Add per-page ingestion orchestration - sources to deduped, stored and triaged articles for run and backfill modes
 
 Area: news-ingestion
-Depends on: T-021, T-022, T-023, T-024, T-025, T-026
+Depends on: T-021, T-022, T-023, T-025, T-026, T-027
 File: `src/ingest/run.ts`
 Requirement: `requirements/03-news-ingestion.md`
 
@@ -127,3 +127,5 @@ a second run inserts nothing and refetches nothing it already handled. The CLI (
 - planner 2026-12-10: integrating code task of requirement 03 (sole editor of `src/ingest/index.ts`). Assumptions:
   ingestion ignores `paused`; undated backfill articles are dropped. Complexity L because it wires six modules; it
   cannot be split further without a half-wired pipeline that has no meaningful test of "second run inserts 0".
+- 2026-12-10 owner (Q-006 = B, applied as the dependency edits of option A because a session may not move a task back to draft): deps
+  rewritten to the new numbering from Q-006; the superseded stubs T-031 (`T-028-ingest-cli-commands.md`) and T-032 were deleted.

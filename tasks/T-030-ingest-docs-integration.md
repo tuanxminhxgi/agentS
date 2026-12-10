@@ -10,9 +10,9 @@ deps:
   - "T-023"
   - "T-025"
   - "T-026"
-  - "T-031"
+  - "T-027"
   - "T-028"
-  - "T-032"
+  - "T-029"
 gate: none
 verify:
   - npm run typecheck
@@ -47,7 +47,7 @@ workflow: null
 # T-030 · Add the news ingestion docs and run the full check for requirement 03
 
 Area: news-ingestion
-Depends on: T-011, T-020, T-021, T-022, T-023, T-025, T-026, T-031, T-028, T-032
+Depends on: T-011, T-020, T-021, T-022, T-023, T-025, T-026, T-027, T-028, T-029
 File: `docs/ingestion.md`
 Requirement: `requirements/03-news-ingestion.md`
 
@@ -100,3 +100,5 @@ once requirement 03 is complete (`npm run check` acceptance criterion).
 - planner 2026-12-10: final docs + integration task of requirement 03. The manual checks need owner-chosen real
   sources (Q-005); no code task waits for that answer. Written as T-029, renumbered to T-030 because the harness
   shifted the ingestion ids while they were being written (see the id map in `tasks/_context/news-ingestion.md`).
+- 2026-12-10 owner (Q-006 = B, applied as the dependency edits of option A because a session may not move a task back to draft): deps
+  rewritten to the new numbering from Q-006; the superseded stubs T-031 (`T-028-ingest-cli-commands.md`) and T-032 were deleted.
