@@ -3,8 +3,8 @@ title: Daily runner - one command that runs the whole day, safe to re-run and to
 priority: normal
 prefer-agent: null
 draft: false
-planned: false
-tasks: []
+planned: true
+tasks: [T-057, T-058, T-059, T-060, T-061, T-062, T-063, T-064]
 ---
 
 # Daily runner - one command that runs the whole day, safe to re-run and to catch up

@@ -1,7 +1,7 @@
 ---
 id: T-057
 title: Add the daily-runner seam - the runner config block and the shared runner types
-status: draft
+status: todo
 deps: [T-002, T-003, T-004]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-10T17:05:07.403Z
 complexity: S
 tier: standard
 domains: []
@@ -52,7 +52,7 @@ other runner tasks can run in parallel without touching them.
 4. What can run independently or in parallel: (a)/(b) and (c). T-058 does not need this task.
 5. Expertise and tools: zod v4 (`.prefault({})` for nested defaults, strict objects), the existing schema style of
    the `pipeline` / `watchdog` blocks, vitest.
-6. Validation:
+6. Validation: two unit tests, no DB -
    - `test/core/config-runner.test.ts`: an `app.yaml` without `runner` gives `{ concurrency: 4, lockFile: null,
      schedule: { times: ['05:30'], unitName: 'agents-daily' } }`; `concurrency: 0` and `17` fail with a message that
      names `runner.concurrency`; `times: ['5:30']`, `['24:00']`, `[]` and 7 entries fail; `unitName: 'Agents Daily'`

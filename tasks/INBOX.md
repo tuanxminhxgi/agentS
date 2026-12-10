@@ -7,9 +7,9 @@
 
 _No open questions._
 
-## Awaiting approval (0)
+## Awaiting approval (1)
 
-_Nothing awaiting approval._
+- The main tree has 2 uncommitted changed file(s) owned by no task — the serial lane is waiting (`package-lock.json`, `package.json`); commit or stash (`git stash`), then rerun
 
 ## Improvement report
 
@@ -62,7 +62,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (7)
+## Full test gate (8)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -71,3 +71,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-001, T-003, T-002 at 7f96ee4: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020 at c6b549c: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020, T-004 at 119de71: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-001, T-003, T-002, T-020, T-004, T-006 at cf26494: pushes remain held pending a conclusive green full gate.

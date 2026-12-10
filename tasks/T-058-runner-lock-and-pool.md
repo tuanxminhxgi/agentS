@@ -50,7 +50,7 @@ run again. And 50 pages must be processed with a fixed number in flight, where o
    no config needed - the caller passes the path).
 5. Expertise and tools: `node:fs/promises` (`open(path, 'wx')`, exclusive create), `process.kill(pid, 0)` (`ESRCH` =
    dead, `EPERM` = alive), `node:os`, `node:crypto` (sha1 for the default name), vitest with a temp dir.
-6. Validation:
+6. Validation: unit tests with a temp dir and injected pid/hostname/clock, no DB -
    - lock: first `acquireRunLock(p)` succeeds and writes `{ pid, startedAt, hostname }` JSON; a second call with the
      same path rejects with `RunLockHeldError` whose `holder.pid` / `holder.startedAt` match and whose message reads
      `another run:daily is running (pid <pid>, started <iso>)`; after `release()` a new acquire succeeds; `release()`

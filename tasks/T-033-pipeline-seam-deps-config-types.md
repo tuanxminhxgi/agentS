@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T16:46:11.804Z
+updated: 2026-12-10T17:04:17.180Z
 complexity: S
 tier: standard
 domains: []
@@ -141,3 +141,7 @@ pipeline behaviour, so T-034..T-045 never touch these files.
   allow-list; until then `planner sync` may keep this draft.
 - planner 2026-12-10: Q-007 = A (threshold 8, 2 posts/day) and Q-008 = A (Pexels) match the defaults above;
   `image.stock.provider` stays `none` by default (the owner switches it to `pexels` once the key is in `.env`).
+- developer 2026-12-11: ran `npm install --no-audit --no-fund satori @resvg/resvg-js @fontsource/be-vietnam-pro` (npm: "added 24 packages"), then stopped on a denied command, per the headless permission rule. Denied exactly:
+  `cd /home/martin/Desktop/project/agentS && git diff --stat && git diff package.json && npm ls --all >/dev/null; echo "ls exit $?"; grep -rn "from ['\"]react" node_modules/satori/dist/*.d.ts | head; ls node_modules/satori/dist; ls node_modules/@fontsource/be-vietnam-pro/files | grep vietnamese`
+  Left: everything else (config blocks, `_template.yaml`, types, `untrusted.ts`, secrets, `.env.example`, `.gitignore`, tests, the `@types/react` check); no `verify:` line was run. It was one long chained command; next session should run steps one per call and use Read/Grep for `node_modules`.
+  Also denied (so the final outcome block is unchecked): `agentq task outcome check --file /tmp/t033-developer-final.md`
