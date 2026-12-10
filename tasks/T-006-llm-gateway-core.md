@@ -117,3 +117,7 @@ under "Gateway contract" and "Structured output decision". Implement them exactl
 ## Handoff log
 - planner 2026-12-10: split from requirement 01. Assumptions: forced tool use for structured output; no automatic
   retry on refusal/max_tokens. Usage is recorded for every call, including failed ones.
+- developer 2026-12-11: added `src/llm/{types,errors,structured,outcome,usage,models,fake}.ts` and 3 test files (30 tests); typecheck, lint, tests and `tests affected` exit 0.
+  Decided: `AnthropicLikeMessage` (wire names) lives in `types.ts`; `UsageRecord.stopReason` is `string | null`; fake batches end at once and record usage on the first fetch only.
+  For T-007/T-008: a throwing fake script records no usage; `z.toJSONSchema` rejects transforms; `fetchBatch` gets only contexts, so T-008 must find `UsageRecord.role` itself (e.g. keep it from `submitBatch`).
+  Denied (needs approval), so the outcome block is unchecked: `agentq task outcome check --file /tmp/T-006-outcome.md`.
