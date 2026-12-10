@@ -1,7 +1,7 @@
 ---
 id: T-002
 title: Add structured JSON logging (pino) with page_id/run_id/stage context and secret redaction
-status: doing
+status: done
 deps: [T-001]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/core/logger.test.ts test/core/secrets.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w2
-updated: 2026-12-10T17:00:01.570Z
+owner: null
+updated: 2026-12-10T17:01:59.857Z
 complexity: S
 tier: light
 domains: []
