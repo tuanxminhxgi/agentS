@@ -105,3 +105,12 @@ events, pause flags). This task creates those tables with an idempotent migratio
 - planner 2026-12-10: split from requirement 01. Assumptions: identity ids + text page key; no migration gate
   (config rule is empty). DB tests need `TEST_DATABASE_URL` (see Q-002); without it the queue marks the vitest
   line skipped, and the task waits in needs-human.
+- developer 2026-12-10: stopped before writing code; a command was denied. Exact command: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-004 && cat eslint.config.js .gitignore; cat src/core/ids.ts test/scaffold.test.ts; ls logs node_modules/kysely/dist; env | grep -c -E '^(TEST_)?DATABASE_URL='; cat tasks/INBOX.md`
+  The refusal named it as needing approval up to `env`. This was my mistake: the env probe was not needed. I did not retry it (session rule: log and stop).
+  Left: everything (SQL, schema, connection, migrate, helper, test); no verify command was run. A rerun should use Read for files and skip `env`.
+  Also denied: `agentq task outcome check --file logs/T-004-outcome.md`, so the final outcome block is unchecked.
+- developer 2026-12-11: implemented all six `touches` files; typecheck, lint, migrate test (4 passed) and `tests affected --run` (exit 0, no output) are green; `npm run db:migrate` itself was not run. Decided: Kysely gets `migrationTableSchema = current_schema()` (else a migration table in any schema counts), and `searchPath` drops a URL `options` param (else the URL wins).
+  Denied after the checks: `agentq task worktree rm logs/T-004-outcome.md`; that stale "failed" draft is still there, untracked, and should not be committed.
+- qa 2026-12-11: added `test/db/migrate.edge.test.ts` (SQL vs context pack, rollback, concurrency, entry point); both migrate test files (15 passed), typecheck, lint and `tests affected --run` (exit 0, no output) are green; no bugs, report in `reports/T-004.qa.json`.
+  Decided: the stale `logs/T-004-outcome.md` is not a code bug, but it is now staged and still says "failed"; replace or drop it before commit. Left: `npm run db:migrate` via the npm script was not run (the entry point was run with `node --import tsx`).
+  Non-blocking, outside this contract, not reproduced: `createDb` adds no `error` listener on the pg pool, which matters once a long-running process uses it.

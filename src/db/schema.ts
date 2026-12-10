@@ -1,0 +1,145 @@
+// Mirrors src/db/migrations. bigint, bigint[] and numeric values come back from pg as strings.
+// jsonb is written as a JSON string: pg would send a JS array as a Postgres array.
+import type { ColumnType, Generated, GeneratedAlways } from 'kysely';
+
+type CreatedAt = ColumnType<Date, Date | string | undefined, never>;
+type UpdatedAt = ColumnType<Date, Date | string | undefined, Date | string>;
+type NullableTimestamp = ColumnType<
+  Date | null,
+  Date | string | null | undefined,
+  Date | string | null
+>;
+
+export interface PagesTable {
+  id: string;
+  fb_page_id: string | null;
+  name: string;
+  niche: string;
+  created_at: CreatedAt;
+  updated_at: UpdatedAt;
+}
+
+export interface PageStateTable {
+  page_id: string;
+  paused: Generated<boolean>;
+  reason: string | null;
+  updated_at: UpdatedAt;
+}
+
+export interface SourcesTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  kind: 'rss' | 'sitemap' | 'html';
+  url: string;
+  settings: ColumnType<unknown, string | undefined, string>;
+  enabled: Generated<boolean>;
+  created_at: CreatedAt;
+}
+
+export interface ArticlesTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  source_id: string | null;
+  url: string;
+  canonical_url: string;
+  url_hash: string;
+  title: string;
+  author: string | null;
+  published_at: NullableTimestamp;
+  date_unknown: Generated<boolean>;
+  language: string | null;
+  body: string;
+  fingerprint: string | null;
+  triage: ColumnType<unknown, string | null | undefined, string | null>;
+  fetched_at: CreatedAt;
+}
+
+export interface BriefsTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  article_ids: string[];
+  slot_at: NullableTimestamp;
+  content: ColumnType<unknown, string, string>;
+  status: string;
+  created_at: CreatedAt;
+}
+
+export interface DraftsTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  brief_id: string;
+  version: number;
+  text: string;
+  image_path: string | null;
+  status: string;
+  created_at: CreatedAt;
+}
+
+export interface ReviewsTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  draft_id: string;
+  score: ColumnType<string, number | string, number | string>;
+  issues: ColumnType<unknown, string | undefined, string>;
+  model: string;
+  created_at: CreatedAt;
+}
+
+export interface PostsTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  draft_id: string | null;
+  idempotency_key: string;
+  fb_post_id: string | null;
+  scheduled_at: NullableTimestamp;
+  status: string;
+  permalink: string | null;
+  created_at: CreatedAt;
+  updated_at: UpdatedAt;
+}
+
+export interface PostMetricsTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  post_id: string;
+  window: string;
+  metrics: ColumnType<unknown, string, string>;
+  collected_at: CreatedAt;
+}
+
+export interface EventsTable {
+  id: GeneratedAlways<string>;
+  page_id: string | null;
+  run_id: string | null;
+  type: string;
+  stage: string | null;
+  payload: ColumnType<unknown, string | undefined, string>;
+  created_at: CreatedAt;
+}
+
+export interface Database {
+  pages: PagesTable;
+  page_state: PageStateTable;
+  sources: SourcesTable;
+  articles: ArticlesTable;
+  briefs: BriefsTable;
+  drafts: DraftsTable;
+  reviews: ReviewsTable;
+  posts: PostsTable;
+  post_metrics: PostMetricsTable;
+  events: EventsTable;
+}
+
+/** Tables whose rows always belong to one page. `events` is left out: its page_id is nullable. */
+export const PAGE_OWNED_TABLES = [
+  'page_state',
+  'sources',
+  'articles',
+  'briefs',
+  'drafts',
+  'reviews',
+  'posts',
+  'post_metrics',
+] as const;
+
+export type PageOwnedTable = (typeof PAGE_OWNED_TABLES)[number];

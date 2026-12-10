@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/db/migrate.test.ts test/db/migrate.edge.test.ts: 2 files, 15 tests passed, none skipped",
+    "npm run typecheck and npm run lint exit 0 with the new test file",
+    "agentq task tests affected --run exits 0 (it printed nothing)",
+    "0001_init.sql against the context pack: the ten tables, columns, types, nullability, defaults, identity ids, primary/unique/foreign keys, kind check, page_id and events indexes",
+    "a row of every table inserted and read back through the Database types",
+    "a failing migration throws naming 0001_init, rolls back and stays pending",
+    "two concurrent migrateToLatest calls apply the migration once",
+    "entry point (node --import tsx): applied: 0001_init, then no pending migrations; exit 1 when DATABASE_URL is unset or empty or the server is unreachable",
+    "withTestDb schema name format, separate schemas per call, drop() removes the schema",
+    "connection.ts, migrate.ts, schema.ts and test/helpers/db.ts reviewed against the contract and the Do not list"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/db/migrate.edge.test.ts"
+  ]
+}
