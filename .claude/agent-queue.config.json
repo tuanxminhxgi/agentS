@@ -1,0 +1,193 @@
+{
+  "//": "Project-specific rules for the agent queue. Any key you leave out falls back to the built-in default. AGENT_QUEUE_* environment variables override this file. Keys starting with // are comments and are ignored. Full reference: the engine README, section 'Configuration'. Ready-made examples: templates/examples/ in the engine.",
+  "projectName": "agentS",
+  "//projectName": "Project name (init fills it in). Task prompts tell agents to read, at the top of each skill's SKILL.md, the section that applies the skill to this project.",
+  "cliHint": "agentq task",
+  "//cliHint": "How the queue CLI is spelled in prompts, reports and the INBOX.",
+  "risk": {
+    "moneyKeywords": [],
+    "migrationPaths": [],
+    "highPatterns": [
+      "auth",
+      "permission",
+      "guard",
+      "upload",
+      "\\.routes\\.",
+      "middleware",
+      "session"
+    ],
+    "mediumPatterns": []
+  },
+  "//risk": "moneyKeywords: substrings (case-insensitive) of a task's paths or title that mean it TOUCHES MONEY -> high risk, and the task waits for human approval before it starts, e.g. [\"payment\", \"invoice\"]. migrationPaths: substrings of a path that mean a DB schema/migration change -> high risk, gated the same way, e.g. [\"db/migrations/\"]. highPatterns / mediumPatterns: case-insensitive regexes on the task's `touches` -> high risk adds QA + security, medium adds QA.",
+  "skills": [],
+  "//skills": "Each entry: {skill, domain, globs, roots, reminder}. `globs`: the PreToolUse hook injects `reminder` whenever a matching file is edited. `roots`: path prefixes also matched in the task's `File:` line and verify commands (e.g. `cd services/api && ...`) so the prompt names the skill before any file is touched. The skill must exist at .claude/skills/<skill>/SKILL.md. `domain` feeds pattern selection (two domains -> Router).",
+  "locks": {},
+  "//locks": "Exclusive locks: name -> globs. A task whose `touches` hit a lock runs in the SERIAL lane, one at a time. A built-in `lockfile` lock (package.json and npm/yarn/pnpm lockfiles) always exists. A glob starting with ! excludes paths. Example: {\"db-schema\": [\"db/migrations/**\"]}.",
+  "testDb": {
+    "commands": [
+      "npm test",
+      "vitest",
+      "npm run test"
+    ],
+    "envFile": null,
+    "envVar": "TEST_DATABASE_URL",
+    "schemaParam": false
+  },
+  "//testDb": "A verify command containing one of `commands` needs a test database whose URL is in the variable `envVar`; `envFile` is a .env file that may define it. If it is missing, the command is reported as skipped (not failed) and the task goes to needs-human instead of done. Each parallel worker gets its own Postgres schema (agent_w<n>) through `options=-c search_path=...`; set `schemaParam` to true if your migration tool also needs `schema=...` in the URL (e.g. Prisma).",
+  "commit": {
+    "typeKeywords": {
+      "test": [
+        "test",
+        "fixture",
+        "spec"
+      ],
+      "docs": [
+        "docs",
+        "readme",
+        "documentation"
+      ],
+      "fix": [
+        "fix",
+        "bug",
+        "patch",
+        "hotfix"
+      ],
+      "refactor": [
+        "refactor",
+        "clean up",
+        "cleanup",
+        "rename"
+      ],
+      "perf": [
+        "perf",
+        "performance",
+        "optimi"
+      ],
+      "build": [
+        "migration",
+        "schema",
+        "build",
+        "dependenc"
+      ],
+      "feat": [
+        "add",
+        "new",
+        "feature",
+        "api",
+        "ui",
+        "page",
+        "endpoint",
+        "job",
+        "support"
+      ]
+    },
+    "trailers": []
+  },
+  "//commit": "One commit per finished task. The conventional-commit type is the first key of `typeKeywords` (in order) whose keywords appear in the task title or scope (lower-case substring match); no match = chore. Declaring `typeKeywords` replaces the whole table - add words in your backlog's language if it is not English. `trailers` are appended to every commit message ([] = none).",
+  "diffIgnore": [
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/*.md",
+    "**/__fixtures__/**"
+  ],
+  "//diffIgnore": "Globs NOT counted toward the line/file thresholds when `pattern` measures a diff (tests, docs, generated files). They still count for the 'edited a file outside touches' check. Declaring this key replaces the whole list - keep the defaults you still want.",
+  "worker": {
+    "linkDirs": [
+      "node_modules"
+    ],
+    "cloneDirs": [],
+    "setup": [],
+    "setupTimeoutMin": 15
+  },
+  "//worker": "Git-ignored dependency directories shared with each parallel worker's worktree, so nothing is reinstalled. linkDirs are SYMLINKED; cloneDirs are COPIED (copy-on-write where the filesystem supports it) for tools that refuse symlinks pointing outside the project. A path may not be in both lists. Monorepos list every one, e.g. [\"node_modules\", \"packages/api/node_modules\"]. Write `node_modules` without a trailing slash in .gitignore so the symlink does not show up in git status. `setup`: shell commands (run with `bash -lc` in the new worktree, one after the other) that run ONCE when a worktree is created, e.g. [\"pnpm install\", \"prisma generate\"]; output goes to logs/agent-queue/<id>/setup.log. A failing command (or one over `setupTimeoutMin` minutes) sends the task to needs-human; a reused worktree never runs setup again — remove it with `worker rm <id>` to re-run. Runs for parallel workers only, not on the main tree.",
+  "workers": 3,
+  "//workers": "Number of parallel workers (each with its own worktree, test-DB schema and e2e ports). Size it to your machine's RAM. AGENT_QUEUE_WORKERS overrides it.",
+  "resources": {},
+  "//resources": "COUNTABLE shared resources: limit how many tasks hold one at the same time, without forcing the serial lane (unlike `locks`). A task holds a resource when one of its verify commands matches a regex in `verify`. Add \"serial\": true to also run those tasks in the serial lane. Example, one browser e2e stack at a time: {\"e2e-stack\": {\"verify\": [\"playwright\"], \"limit\": 1}}.",
+  "roles": {},
+  "//roles": "Orchestration roles, merged with the built-in ones (developer, qa, security, planner, reflector). Each role: {kind: developer|evaluator|reviewer|fixer|planner, when: {domains?, riskAtLeast?, touches?, locks?, openBugs?, always?, diff?}, skills: [..], writes: [globs], model: opus|sonnet|haiku, bash?: [\"Bash(npx vitest:*)\"], modelByRound?: [{from: 2, model: \"opus\"}], maxBudgetUsd?: number, effort?: low|medium|high|xhigh|max|null}. `effort` is passed as --effort to every session of the role; leave it out and sessions follow the effortLevel in your own Claude Code settings. The `when` keys are ORed; `diff` ({paths, added?}, reviewers only) is an extra check on the real diff. Each role needs a prompt file .claude/agents/<role>.md - start reviewers from the engine's templates/agent-reviewer.md. Example: {\"docs-reviewer\": {\"kind\": \"reviewer\", \"when\": {\"touches\": [\"docs/**\"]}, \"writes\": [], \"model\": \"haiku\"}}.",
+  "headings": {
+    "handoff": "Handoff log",
+    "analysis": "Orchestration analysis",
+    "question": "Question",
+    "options": "Options",
+    "recommendation": "Recommendation",
+    "answer": "Answer",
+    "bugSections": [
+      "Summary",
+      "Environment",
+      "Steps to reproduce",
+      "Expected",
+      "Actual",
+      "Evidence",
+      "Suspected code",
+      "Repro test"
+    ],
+    "criticalPath": "critical path",
+    "doneWhen": "Done when",
+    "legacyDeps": "Depends on:",
+    "legacyManual": "[manual]"
+  },
+  "//headings": "Markdown headings that are part of the task/bug/question FILE FORMAT - the harness reads and writes them. Change them only if your backlog already uses other words (e.g. another language), and then change tasks/_templates/ to match. `answer` is also the `Answer:` line in the INBOX; `criticalPath` is the phrase that marks the critical-path line in tasks/INDEX.md; `bugSections` are the 8 required bug sections in order (the last one is the repro test).",
+  "ci": null,
+  "//ci": "CI workflow to watch with the GitHub CLI (`gh`): {\"workflow\": \"CI\", \"branch\": \"main\", \"gate\": \"warn\", \"localHint\": \"make ci-<job>\"}. localHint (optional) = command shown as-is in the INBOX for rerunning a red job locally; write `<job>` where the job name goes. warn = report a red CI in the INBOX and conductor output; block = additionally stop pushing and stop starting new work while that branch is red. null = off (no `gh` calls).",
+  "watch": {
+    "debounceMs": 1000,
+    "limitBackoffMs": 900000,
+    "limitBackoffMaxMs": 3600000
+  },
+  "//watch": "Conductor watch mode. debounceMs: quiet time (ms) after the last change in tasks/ or requirements/ before the conductor wakes up - a burst of saves counts as one change. limitBackoffMs / limitBackoffMaxMs: when a usage limit gives no reset time, wait this long (default 15 min), doubling each time up to the max (default 1 h). All integers >= 0.",
+  "followups": {
+    "mode": "off",
+    "minSeverity": "medium",
+    "recurringAt": 3,
+    "maxPerRound": 3,
+    "roles": null
+  },
+  "//followups": "Follow-up tasks from reviewer findings. Findings never block merging; with this on, once a task is done its open findings are grouped by role + rule (the same issue in five places = ONE task that fixes the whole class) and become `draft` tasks the planner completes. A group qualifies when its highest severity is >= minSeverity OR it occurs >= recurringAt times. Each covered finding gets a `tracked` entry in reports/resolutions.json, so it is never turned into a task twice; findings on a follow-up task never create another one. Bugs filed after their parent was merged take the same path (bug status `moved`). mode: off | dry-run (only `task followups` prints the plan) | on (the conductor creates up to maxPerRound per round). roles: reviewer roles to use, null = all. AGENT_QUEUE_FOLLOWUPS overrides mode for one run.",
+  "lessons": {
+    "mode": "off",
+    "maxPerRound": 1,
+    "maxPromptChars": 3000,
+    "promoteAt": 3,
+    "model": "sonnet",
+    "holdout": 0.2,
+    "promotedHoldout": 0.05,
+    "minSamples": 8,
+    "margin": 0.05,
+    "z": 1.96
+  },
+  "//lessons": "Lesson library. With mode on, a finished task that cost an extra round (a red verify, a bug, or a finding of medium severity or more) is read ONCE by the read-only `reflector` role (prompt: .claude/agents/reflector.md), which writes at most one lesson for future tasks in the same domain - or none. Lessons live in tasks/_lessons/<domain>/ and are added to later prompts of developer roles and the planner (never evaluators or reviewers). mode: off | on. maxPerRound: reflections per conductor round (integer >= 1). maxPromptChars: cap of the lessons section in one prompt (integer >= 500). promoteAt: deprecated, accepted and ignored (integer >= 2). holdout / promotedHoldout: share of eligible / promoted lessons withheld per task for the randomized comparison (number in [0, 1)). minSamples (integer >= 2), margin (number in [0, 1)), z (number > 0): when the engine retires a lesson that hurts or promotes one that helps; `task lessons restore <id>` undoes a decision. model: the reflector's model; a `roles.reflector` entry overrides it.",
+  "codemap": {
+    "mode": "off",
+    "model": "haiku",
+    "include": [
+      "engine/**",
+      "server/src/**",
+      "web/src/**"
+    ],
+    "exclude": [
+      "**/*.json"
+    ],
+    "batchChars": 200000
+  },
+  "//codemap": "Code map. With mode on (needs index.mode on), a finished task queues the source files it changed under `include`, and the read-only `mapper` role (prompt: .claude/agents/mapper.md) writes one short entry per file when the planner lane is idle: summary, exports, where things are registered. Every entry is pinned to the file's git blob and an entry whose blob differs from HEAD is never served. Test files are never mapped; `exclude` adds globs (default **/*.json). batchChars: file contents per mapper call (integer >= 1000). model: the mapper's model; a `roles.mapper` entry overrides it. `codemap build [--dry-run]` maps every file without a fresh entry; it works whatever `mode` says.",
+  "touchesCheck": {
+    "mode": "off",
+    "model": "haiku",
+    "maxCandidates": 15,
+    "holdout": 0.5,
+    "minSamples": 20,
+    "target": 0.1
+  },
+  "//touchesCheck": "Touches check. With mode on (needs index.mode on), a draft that passed the planner's gate waits for ONE read-only `touches-checker` session (prompt: .claude/agents/touches-checker.md) before it becomes `todo`. The session sees at most maxCandidates files built by code (co-change, similar tasks' real files, code-map `registers` hits) and may only ADD them to `touches`; a failed or timed-out session lets the draft through unchanged. holdout: the share of drafts that skip the session, by hash, so `touches stats --by-check` can compare the arms (done tasks with code outside touches, mean files added). When both arms reach minSamples the INBOX gets one line against `target`; keeping the check or turning it off stays a human decision. model: the checker's model; a `roles.touches-checker` entry overrides it.",
+  "reviewShots": {
+    "stewardConfirm": false
+  },
+  "//reviewShots": "Review screenshots of visual checks. stewardConfirm false (default): the steward never confirms the visual check of a UI task, a person does, with or without screenshots. true: the steward may confirm it when a screenshot is in its packet (the other conditions still apply). Whether to switch it on is the owner's decision (Q-425).",
+  "dashboard": {
+    "port": 4400,
+    "tokenWarnPerTask": null
+  },
+  "//dashboard": "Read-only dashboard (listens on 127.0.0.1 only). port: default port (--port N overrides). tokenWarnPerTask: tokens (integer > 0) on ONE task above which the dashboard highlights it; null = never."
+}
