@@ -1,7 +1,7 @@
 ---
 id: T-003
 title: Add zod-validated config - global app.yaml and one page profile per page, failing fast on the bad field
-status: todo
+status: doing
 deps: [T-001]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/core/config.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T15:52:02.234Z
+owner: worker:w1
+updated: 2026-12-10T16:59:36.953Z
 complexity: M
 tier: standard
 domains: []
