@@ -138,7 +138,7 @@
   },
   "//watch": "Conductor watch mode. debounceMs: quiet time (ms) after the last change in tasks/ or requirements/ before the conductor wakes up - a burst of saves counts as one change. limitBackoffMs / limitBackoffMaxMs: when a usage limit gives no reset time, wait this long (default 15 min), doubling each time up to the max (default 1 h). All integers >= 0.",
   "followups": {
-    "mode": "off",
+    "mode": "on",
     "minSeverity": "medium",
     "recurringAt": 3,
     "maxPerRound": 3,
@@ -146,7 +146,7 @@
   },
   "//followups": "Follow-up tasks from reviewer findings. Findings never block merging; with this on, once a task is done its open findings are grouped by role + rule (the same issue in five places = ONE task that fixes the whole class) and become `draft` tasks the planner completes. A group qualifies when its highest severity is >= minSeverity OR it occurs >= recurringAt times. Each covered finding gets a `tracked` entry in reports/resolutions.json, so it is never turned into a task twice; findings on a follow-up task never create another one. Bugs filed after their parent was merged take the same path (bug status `moved`). mode: off | dry-run (only `task followups` prints the plan) | on (the conductor creates up to maxPerRound per round). roles: reviewer roles to use, null = all. AGENT_QUEUE_FOLLOWUPS overrides mode for one run.",
   "lessons": {
-    "mode": "off",
+    "mode": "on",
     "maxPerRound": 1,
     "maxPromptChars": 3000,
     "promoteAt": 3,
@@ -159,7 +159,7 @@
   },
   "//lessons": "Lesson library. With mode on, a finished task that cost an extra round (a red verify, a bug, or a finding of medium severity or more) is read ONCE by the read-only `reflector` role (prompt: .claude/agents/reflector.md), which writes at most one lesson for future tasks in the same domain - or none. Lessons live in tasks/_lessons/<domain>/ and are added to later prompts of developer roles and the planner (never evaluators or reviewers). mode: off | on. maxPerRound: reflections per conductor round (integer >= 1). maxPromptChars: cap of the lessons section in one prompt (integer >= 500). promoteAt: deprecated, accepted and ignored (integer >= 2). holdout / promotedHoldout: share of eligible / promoted lessons withheld per task for the randomized comparison (number in [0, 1)). minSamples (integer >= 2), margin (number in [0, 1)), z (number > 0): when the engine retires a lesson that hurts or promotes one that helps; `task lessons restore <id>` undoes a decision. model: the reflector's model; a `roles.reflector` entry overrides it.",
   "codemap": {
-    "mode": "off",
+    "mode": "on",
     "model": "haiku",
     "include": [
       "engine/**",
@@ -173,7 +173,7 @@
   },
   "//codemap": "Code map. With mode on (needs index.mode on), a finished task queues the source files it changed under `include`, and the read-only `mapper` role (prompt: .claude/agents/mapper.md) writes one short entry per file when the planner lane is idle: summary, exports, where things are registered. Every entry is pinned to the file's git blob and an entry whose blob differs from HEAD is never served. Test files are never mapped; `exclude` adds globs (default **/*.json). batchChars: file contents per mapper call (integer >= 1000). model: the mapper's model; a `roles.mapper` entry overrides it. `codemap build [--dry-run]` maps every file without a fresh entry; it works whatever `mode` says.",
   "touchesCheck": {
-    "mode": "off",
+    "mode": "on",
     "model": "haiku",
     "maxCandidates": 15,
     "holdout": 0.5,
@@ -189,5 +189,69 @@
     "port": 4400,
     "tokenWarnPerTask": null
   },
-  "//dashboard": "Read-only dashboard (listens on 127.0.0.1 only). port: default port (--port N overrides). tokenWarnPerTask: tokens (integer > 0) on ONE task above which the dashboard highlights it; null = never."
+  "//dashboard": "Read-only dashboard (listens on 127.0.0.1 only). port: default port (--port N overrides). tokenWarnPerTask: tokens (integer > 0) on ONE task above which the dashboard highlights it; null = never.",
+  "presence": {
+    "profiles": {
+      "autopilot": {
+        "autonomy": {
+          "answer-recommended-question": "supervisor-auto",
+          "answer-data-dependent-question": "supervisor-auto",
+          "manual-visual-check": "supervisor-auto",
+          "money-or-migration-gate": "human",
+          "fix-code-defect": "supervisor-auto",
+          "resume-environment-stop": "supervisor-auto",
+          "apply-template-patch": "supervisor-auto",
+          "sync-task-branch": "supervisor-auto",
+          "port-branch": "supervisor-auto",
+          "apply-config-patch": "supervisor-auto"
+        },
+        "supervisorMode": "act",
+        "notifyMinLevel": "blocking",
+        "maxCostUsd": 10
+      }
+    }
+  },
+  "supervisor": {
+    "mode": "act"
+  },
+  "gates": {
+    "moneyMigration": "off"
+  },
+  "integrate": {
+    "resolver": "on"
+  },
+  "stacking": {
+    "mode": "on"
+  },
+  "planning": {
+    "maxComplexity": "L",
+    "replanOnFailure": 1
+  },
+  "tests": {
+    "gate": true
+  },
+  "autonomy": {
+    "answer-recommended-question": "supervisor-auto",
+    "answer-data-dependent-question": "supervisor-auto",
+    "manual-visual-check": "supervisor-auto",
+    "money-or-migration-gate": "supervisor-auto",
+    "fix-code-defect": "supervisor-auto",
+    "apply-pool-change": "supervisor-auto",
+    "resume-environment-stop": "supervisor-auto",
+    "apply-template-patch": "supervisor-auto",
+    "sync-task-branch": "supervisor-auto",
+    "port-branch": "supervisor-auto",
+    "apply-config-patch": "supervisor-auto"
+  },
+  "reviewerBugs": {
+    "mode": "on"
+  },
+  "skipUnchangedEvaluators": true,
+  "attempts": {
+    "maxSessions": 20,
+    "maxCostUsd": 10
+  },
+  "context": {
+    "warnAt": 300000
+  }
 }
