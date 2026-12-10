@@ -1,9 +1,9 @@
 ---
 id: Q-006
 title: Fix the deps of the todo tasks T-028 and T-030 (ingestion) and delete two superseded stubs - the planner may not do either
-status: open
+status: closed
 blocks: [T-028, T-030]
-updated: null
+updated: 2026-12-10T16:30:41.670Z
 ---
 
 ## Question
@@ -42,3 +42,4 @@ T-028 and T-030 from starting. That matters most for T-028: if T-024 finished fi
 the dedupe code.
 
 ## Answer
+B

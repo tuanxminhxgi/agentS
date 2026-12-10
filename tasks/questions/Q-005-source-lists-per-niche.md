@@ -1,9 +1,9 @@
 ---
 id: Q-005
 title: Who writes the source lists for the 50 niches - the owner, or an agent that proposes a first list per niche for approval?
-status: open
+status: closed
 blocks: []
-updated: null
+updated: 2026-12-10T16:30:12.084Z
 ---
 
 ## Question
@@ -31,3 +31,4 @@ for the test pages. Proposals save time at 50 niches, and they stay review-only,
 the owner has not approved.
 
 ## Answer
+C

@@ -1,0 +1,112 @@
+---
+id: T-040
+title: Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider metadata
+status: draft
+deps: [T-033]
+gate: none
+verify:
+  - npm run typecheck
+  - npm run lint
+  - npx vitest run test/pipeline/image.test.ts
+  - agentq task tests affected --run
+manual:
+  - "Open the PNGs that `test/pipeline/image.test.ts` writes to `test/.output/pipeline/image/` (one per template, with a long Vietnamese headline full of diacritics): text is readable, no missing glyph boxes, nothing cut off, page colours and handle visible."
+owner: null
+updated: null
+complexity: M
+tier: standard
+domains: []
+touches:
+  - src/pipeline/image/render.ts
+  - src/pipeline/image/templates.ts
+  - src/pipeline/image/fonts.ts
+  - src/pipeline/image/backgrounds.ts
+  - src/pipeline/image/png.ts
+  - test/pipeline/image.test.ts
+  - test/fixtures/pipeline/image/**
+locks: []
+blocked-on: []
+revise-for: []
+pattern: auto
+steps: []
+context: content-pipeline
+workflow: null
+---
+
+# T-040 · Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider metadata
+
+Area: content-pipeline
+Depends on: T-033
+File: `src/pipeline/image/render.ts`
+Requirement: `requirements/04-content-pipeline.md`
+
+## Goal
+Every post needs its own page-branded image - never an image taken from a news source. A headline or quote card is
+rendered from a template at the configured size and under the configured byte limit, so Meta accepts it.
+
+## Orchestration analysis
+1. End goal: `renderPostImage(...)` writes a PNG for an accepted draft and returns a `RenderedImage`; an AI image,
+   when configured, is written as the provider's original bytes.
+2. Subtasks: (a) `fonts.ts` (load the Be Vietnam Pro WOFF files: latin, latin-ext and vietnamese subsets, weights
+   400 and 700, cached); (b) `templates.ts` (`headline-card`, `quote-card` as satori object trees); (c)
+   `backgrounds.ts` (solid, gradient from branding, stock via `StockBackgroundProvider`, factory by config);
+   (d) `png.ts` (signature + IHDR size reader); (e) `render.ts`; (f) tests.
+3. Dependencies between subtasks: (a)-(d) independent; (e) after them; (f) last.
+4. What can run independently or in parallel: no DB, no LLM - parallel with T-034..T-039. T-041 later adds a stock
+   provider into `backgrounds.ts`.
+5. Expertise and tools: satori (object VDOM, flexbox subset, font list), `@resvg/resvg-js`, PNG format, vitest.
+6. Validation (temp output dir; the test also copies the results to `test/.output/pipeline/image/` for the manual check):
+   - **acceptance**: each template at the configured 1080x1080 -> a file starting with the PNG signature, IHDR width
+     1080 and height 1080, size <= `image.maxBytes`; at 1200x630 -> that size.
+   - a headline with Vietnamese diacritics (`Năm 2019, Đà Nẵng đón kỷ lục ...`) renders; a 90-char headline wraps and
+     stays inside the canvas (font size steps down).
+   - unknown template id -> `ImageTemplateError` naming the page and template; `maxBytes` too small for the result
+     -> `ImageTooLargeError` (no file left behind).
+   - stock background: a fake `StockBackgroundProvider` returning a fixture JPEG -> the background is used, the
+     `RenderedImage.attribution` equals the provider's; provider returns `null` or throws -> gradient fallback,
+     `background: 'gradient'`, `attribution: null`.
+   - AI path with a fake `AiImageProvider` returning PNG bytes that contain a `tEXt`/`iTXt` metadata chunk: the written
+     file is byte-identical to the provider's bytes, `aiGenerated: true`, `template: null`; AI provider `none` never calls it.
+   - file name `<outputDir>/<pageKey>/<draftId>.png`; rendering the same draft twice overwrites, no second file.
+7. Done condition (same as the verify commands): `npm run typecheck`; `npm run lint`;
+   `npx vitest run test/pipeline/image.test.ts`; `agentq task tests affected --run`. Then the manual look.
+
+## Contract
+- `src/pipeline/image/render.ts`:
+  - `export class ImageTemplateError extends Error {}`, `export class ImageTooLargeError extends Error {}`
+  - `export interface ImageDeps { outputDir: string; size: { width: number; height: number }; maxBytes: number; stock: StockBackgroundProvider | null; ai: AiImageProvider | null; aiLabel: string }`
+  - `export async function renderPostImage(deps: ImageDeps, args: { pageKey: PageId; draftId: string; brief: Pick<BriefContent, 'headline' | 'imageTemplate' | 'background' | 'keyFacts' | 'angle'>; branding: PageContentPolicy['branding']; pageName: string }): Promise<RenderedImage>`
+    - `background: 'ai'` and `deps.ai` set -> provider bytes written unchanged (must be PNG/JPEG by signature, <= maxBytes, else `ImageTooLargeError` / `Error`).
+    - otherwise template -> SVG (satori) -> PNG (resvg). If the PNG is above `maxBytes`, re-render once with a solid
+      background; still too large -> `ImageTooLargeError`.
+- `src/pipeline/image/backgrounds.ts`: `export function createStockProvider(cfg: PipelineConfig['image']['stock'], deps: { fetch: typeof fetch; env: NodeJS.ProcessEnv }): StockBackgroundProvider | null` -
+  `none` -> `null`; `pexels` / `unsplash` -> throws `Error('stock provider <name> is not implemented yet (T-041)')`.
+  `export function createAiProvider(cfg, deps): AiImageProvider | null` - `none` -> `null`; `fake` -> throws unless `deps.fake` is given (tests).
+- `src/pipeline/image/png.ts`: `export function pngSize(bytes: Uint8Array): { width: number; height: number }`,
+  `export function sniffImage(bytes): 'image/png' | 'image/jpeg' | null`.
+- Stock backgrounds are darkened with an overlay so white text stays readable; the photo itself is never a news image
+  (the provider is a licensed stock API, T-041).
+- Assumption (planner): an AI image is posted as-is, without the branded template. Why: compositing re-encodes the
+  image and strips its provenance metadata, which the requirement forbids. Alternatives: composite and re-attach
+  metadata (C2PA re-signing is not possible for us).
+- Assumption (planner): background kind is decided at planning time (T-044) and recorded in the brief; a stock
+  failure falls back to gradient at render time. Alternatives: decide at render time only.
+
+## Work
+- [ ] Write `fonts.ts`, `templates.ts`, `backgrounds.ts`, `png.ts`, `render.ts`.
+- [ ] Write fixtures (a small stock JPEG, an AI PNG with a `tEXt` chunk) and `test/pipeline/image.test.ts`.
+- [ ] Run typecheck, lint and the test.
+
+## Done when (each item checkable by a command)
+- [ ] `npx vitest run test/pipeline/image.test.ts` exits 0
+- [ ] `npm run typecheck` and `npm run lint` exit 0
+
+## Do not
+- Fetch or use images from news sources or article pages.
+- Re-encode, resize or strip metadata from an AI image.
+- Write a real stock or AI provider (T-041 / out of scope), touch the DB, or edit `src/pipeline/types.ts`.
+
+## Handoff log
+- planner 2026-12-10: split from requirement 04; carries the acceptance "a template renders a PNG of the configured
+  size under the configured byte limit". Assumptions: AI images posted untouched; background kind chosen at planning
+  time with gradient fallback. Manual check for glyphs/layout (text rendering cannot be judged by a test).

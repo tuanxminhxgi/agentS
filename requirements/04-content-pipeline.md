@@ -3,8 +3,8 @@ title: Content pipeline - plan, write, render image, guard, review, schedule
 priority: normal
 prefer-agent: null
 draft: false
-planned: false
-tasks: []
+planned: true
+tasks: [T-033, T-034, T-035, T-036, T-037, T-038, T-039, T-040, T-041, T-042, T-043, T-044, T-045, T-046]
 ---
 
 # Content pipeline - plan, write, render image, guard, review, schedule
