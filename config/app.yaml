@@ -1,0 +1,18 @@
+# Global settings. Secrets never go here: API keys and tokens come from environment variables.
+
+# IANA time zone; the posting windows of every page are read in it.
+timezone: Asia/Ho_Chi_Minh
+
+llm:
+  # api-key or claude-code
+  auth: api-key
+  # Model for every role that has no override below.
+  defaultModel: claude-opus-5-5
+  # Per-role overrides, "<role>: <model id>". Roles: triage, writer, reviewer, analyst, moderator.
+  models: {}
+  # Output token limit per call (256-64000).
+  maxTokens: 4096
+
+log:
+  # fatal, error, warn, info, debug or trace
+  level: info

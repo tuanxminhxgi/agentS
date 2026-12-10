@@ -1,0 +1,48 @@
+# Page profile template. Files starting with "_" are ignored by the loader.
+# Copy to config/pages/<page-key>.yaml; the file name is the page key (kebab-case).
+
+# Facebook page id, digits only. Keep the quotes: an unquoted number is rejected.
+facebookPageId: "000000000000000"
+# Display name of the page.
+name: "Tin Công Nghệ Mỗi Ngày"
+# What the page is about.
+niche: "công nghệ tiêu dùng"
+# Only "vi" is supported.
+language: vi
+# Who is writing.
+persona: "Một biên tập viên công nghệ trẻ, giải thích dễ hiểu và không giật gân."
+# Style rules for every post (at least one).
+voiceRules:
+  - "Xưng 'mình', gọi người đọc là 'bạn'."
+  - "Câu ngắn, không dùng tiêu đề câu khách."
+# Topics this page never posts about.
+bannedTopics:
+  - "chính trị"
+  - "cờ bạc"
+# Where news comes from (at least one). Kinds: rss, sitemap, html.
+sources:
+  - kind: rss
+    url: "https://example.com/cong-nghe.rss"
+  - kind: sitemap
+    url: "https://example.com/sitemap.xml"
+  - kind: html
+    url: "https://example.com/tin-moi"
+    # CSS selectors; title and date are optional.
+    selectors:
+      item: "article"
+      link: "a"
+      title: "h2"
+      date: "time"
+# Times of day (HH:MM, in app.timezone) when posting is allowed; start is earlier than end.
+postingWindows:
+  - start: "07:00"
+    end: "09:00"
+  - start: "19:00"
+    end: "21:30"
+# Posts per day, 0-10.
+postsPerDay: 3
+# Image template names (at least one).
+imageTemplates:
+  - "tieu-de-lon"
+# false = shadow mode: nothing is published.
+autoPublish: false

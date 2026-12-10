@@ -121,3 +121,10 @@ file and field named, before anything is generated or posted. Every later requir
 - planner 2026-12-10: split from requirement 01. Assumptions: `autoPublish` default false; zero pages is valid;
   sources declared in the profile. Model defaults follow the requirement (opus everywhere); Q-004 may change the
   values in `config/app.yaml` only.
+- developer 2026-12-10: stopped before writing any code; a Bash command was denied and the role says to stop. Exact command:
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-003 && ls node_modules | head -5; ls node_modules/zod/package.json node_modules/yaml/package.json; cat .gitignore`
+  It was my own optional check (installed deps, ignore rules), not a `verify:` line; the denial named all three parts as needing approval.
+  Left: all of the Work list; no verify command was run. A re-run needs no wider permissions: skip that command (Glob/Read are in the role's tools).
+  Also denied: `agentq task outcome check --file /tmp/T-003-outcome.md`, so the final outcome block is unchecked.
+- developer 2026-12-11: fixed the red run by implementing the Work list within `touches`; typecheck, lint, config tests (14/14) pass and `agentq task tests affected --run` ran without output.
+  The denied commands above were not retried (outcome block still unchecked). Not in the Contract, so not built: nothing rejects two profiles with the same `facebookPageId`.

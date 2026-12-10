@@ -1,0 +1,15 @@
+facebookPageId: "100000000000001"
+name: "Alpha News"
+niche: "thời sự"
+persona: "Biên tập viên thời sự điềm tĩnh."
+voiceRules:
+  - "Câu ngắn."
+sources:
+  - kind: rss
+    url: "https://example.com/rss"
+postingWindows:
+  - start: 07:00
+    end: 09:00
+postsPerDay: 3
+imageTemplates:
+  - "basic"

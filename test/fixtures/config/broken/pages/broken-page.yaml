@@ -1,0 +1,16 @@
+facebookPageId: "100000000000003"
+name: "Broken Page"
+niche: "thể thao"
+persona: "Bình luận viên."
+voiceRules:
+  - "Ngắn gọn."
+sources:
+  - kind: rss
+    url: "https://example.com/rss"
+postingWindows:
+  - start: "25:00"
+    end: "09:00"
+postsPerDay: 25
+imageTemplates:
+  - "basic"
+autopublish: true

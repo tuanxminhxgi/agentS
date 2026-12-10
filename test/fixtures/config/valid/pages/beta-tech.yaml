@@ -1,0 +1,24 @@
+facebookPageId: "100000000000002"
+name: "Beta Tech"
+niche: "công nghệ"
+language: vi
+persona: "Người mê công nghệ."
+voiceRules:
+  - "Giải thích thuật ngữ."
+bannedTopics:
+  - "cờ bạc"
+sources:
+  - kind: sitemap
+    url: "https://example.com/sitemap.xml"
+  - kind: html
+    url: "http://example.com/news"
+    selectors:
+      item: "article"
+      link: "a"
+postingWindows:
+  - start: "19:00"
+    end: "21:30"
+postsPerDay: 0
+imageTemplates:
+  - "basic"
+autoPublish: true
