@@ -3,8 +3,8 @@ title: Meta Graph API client - list pages, schedule photo posts, read insights a
 priority: high
 prefer-agent: null
 draft: false
-planned: false
-tasks: []
+planned: true
+tasks: [T-012, T-013, T-014, T-015, T-016, T-017, T-018, T-019]
 ---
 
 # Meta Graph API client - list pages, schedule photo posts, read insights and comments

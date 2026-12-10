@@ -1,0 +1,105 @@
+---
+id: T-019
+title: Add the Meta Graph setup and usage docs, and run the full check for requirement 02
+status: todo
+deps: [T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018]
+gate: none
+verify:
+  - npm run typecheck
+  - npm run lint
+  - npx vitest run
+  - grep -q "META_SYSTEM_USER_TOKEN" docs/meta-graph.md
+  - grep -q "pages_manage_posts" docs/meta-graph.md
+  - grep -q "meta:post-test" docs/meta-graph.md
+  - grep -q "graphApiVersion" docs/meta-graph.md
+  - grep -q "docs/meta-graph.md" README.md
+  - agentq task tests affected --run
+manual:
+  - "Owner setup done once (cannot be automated): Business Portfolio, test page(s) in it, a Business-type Meta App, a System User with the test pages assigned and a token with the permissions listed in docs/meta-graph.md; `META_SYSTEM_USER_TOKEN` and `META_APP_SECRET` in `.env`."
+  - "`npm run cli -- meta:pages` lists the owner's test pages and maps each to its profile key."
+  - "`npm run cli -- meta:post-test --page <test-page-key> --image <jpeg> --at <time 30+ minutes ahead, with offset>` prints a post id; the post appears in Meta Business Suite's scheduled list and is published at that time; `meta:status --post <id>` then shows `published` and a permalink. If Meta refuses the post (App Review / Business Verification), put the printed error in tasks/INBOX.md."
+  - "A day later, `npm run cli -- meta:insights --post <id>` prints numbers; any metric listed under `unsupported:` is replaced in `config/app.yaml` (`meta.insights`)."
+owner: null
+updated: 2026-12-10T16:03:39.781Z
+complexity: S
+tier: light
+prefer-agent: null
+domains: []
+touches:
+  - docs/meta-graph.md
+  - README.md
+locks: []
+blocked-on: []
+revise-for: []
+pattern: auto
+steps: []
+context: meta-graph
+workflow: null
+---
+
+# T-019 · Add the Meta Graph setup and usage docs, and run the full check for requirement 02
+
+Area: meta-graph
+Depends on: T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018
+File: `docs/meta-graph.md`
+Requirement: `requirements/02-meta-graph-client.md`
+
+## Goal
+The Meta setup is the one part of phase 0 only the owner can do (Business Portfolio, System User, token,
+permissions), and the owner's first real post is the proof that it works. The owner needs one page explaining that
+setup and the four commands, and later requirements' agents need the client's rules (capabilities, idempotency,
+retry, secrets). This task is also the integrating last part: it runs the full suite on the merged result.
+
+## Orchestration analysis
+1. End goal: `docs/meta-graph.md` describes the owner's setup and the merged `src/meta` API, `README.md` links to
+   it, and the full typecheck, lint and test run is green.
+2. Subtasks: (a) read the merged code (`src/meta/*.ts`, `src/cli/commands/meta.ts`, the `meta` block of
+   `config/app.yaml`); (b) write `docs/meta-graph.md`; (c) add a README section; (d) run the full checks.
+3. Dependencies between subtasks: (a) before (b) and (c); (d) last.
+4. What can run independently or in parallel: nothing; it depends on every code task of the requirement and on
+   T-011 (which creates `README.md`).
+5. Expertise and tools: technical writing in English; Meta Business Suite / System User terminology; the merged code.
+6. Validation: the greps prove the env names, the permissions, the commands and the config key are documented; the
+   full suite proves the modules fit together. The real Graph API runs are `manual:` because they need the owner's
+   Meta account, token and a test page.
+7. Done condition (same as the verify commands): `npm run typecheck`; `npm run lint`; `npx vitest run`; the five
+   `grep -q` checks; `agentq task tests affected --run`. Then the owner confirms the four `manual:` items.
+
+## Contract
+- `docs/meta-graph.md` sections:
+  - Owner setup (step by step): Business Portfolio; add the test pages; create a Meta App of type Business and
+    connect it to the portfolio; create a System User (admin or employee) and assign the pages with "Create
+    content", "Moderate" and "View insights" (or full control); generate the token for the app with the
+    permissions `pages_show_list`, `pages_manage_posts`, `pages_read_engagement`, `pages_read_user_content`,
+    `pages_manage_engagement`, `read_insights`, `business_management`; put `META_SYSTEM_USER_TOKEN` and
+    `META_APP_SECRET` in `.env`; set `facebookPageId` in each page profile. Note that whether App Review or Business
+    Verification is needed for own pages with an app in development mode is confirmed by the first `meta:post-test`.
+  - Commands: the four `meta:*` commands with their options, an example output each, exit codes; `--now` is for test
+    pages only.
+  - Config: the `meta` block of `config/app.yaml` (`graphApiVersion`, schedule window, retry, rate limit, photo,
+    status grace, insight metrics) and when to change it.
+  - How it works (for later requirements): capabilities (`MetaReader` / `MetaPublisher` / `MetaModerator`),
+    scheduled posts done by Facebook, upload-then-feed flow, idempotency keys and the `pending` rule, retry modes,
+    usage-header throttling, error kinds, page tokens in memory only, no token in URLs or logs, tests with
+    `graphFake` fixtures.
+- `README.md`: a short "Meta Graph API" section (two or three lines) linking `docs/meta-graph.md` and naming
+  `npm run cli -- meta:pages` as the first check. Keep T-011's content.
+- Docs describe the code as merged. Where it differs from this Contract, follow the code and note it in the Handoff log.
+
+## Work
+- [ ] Read the merged `src/meta`, `src/cli/commands/meta.ts`, `config/app.yaml`.
+- [ ] Write `docs/meta-graph.md` and the README section.
+- [ ] Run `npm run typecheck`, `npm run lint` and `npx vitest run`.
+
+## Done when (each item checkable by a command)
+- [ ] `npm run typecheck`, `npm run lint`, `npx vitest run` exit 0 with `TEST_DATABASE_URL` set
+- [ ] the five `grep -q` lines in verify exit 0
+
+## Do not
+- Change code. A mismatch goes in the Handoff log or becomes a bug, not a fix here.
+- Put a real token, app secret, page id or Business id in the docs.
+
+## Handoff log
+- planner 2026-12-10: the requirement's final docs task and integrating last part, so it runs the full suite. The
+  owner's Meta setup and the real post/status/insights runs are `manual:` (they need the owner's account); a refused
+  post goes to the INBOX, as the requirement's open question asks.

@@ -3,8 +3,18 @@ title: News ingestion - per-page sources, extraction, dedupe, triage (new and ol
 priority: normal
 prefer-agent: null
 draft: false
-planned: false
-tasks: []
+planned: true
+tasks:
+  - "T-020"
+  - "T-021"
+  - "T-022"
+  - "T-023"
+  - "T-025"
+  - "T-026"
+  - "T-027"
+  - "T-028"
+  - "T-029"
+  - "T-030"
 ---
 
 # News ingestion - per-page sources, extraction, dedupe, triage (new and old news)

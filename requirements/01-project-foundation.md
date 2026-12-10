@@ -3,8 +3,8 @@ title: Project foundation - TypeScript workspace, config, database, LLM gateway
 priority: high
 prefer-agent: null
 draft: false
-planned: false
-tasks: []
+planned: true
+tasks: [T-001, T-002, T-003, T-004, T-005, T-006, T-007, T-008, T-009, T-010, T-011]
 ---
 
 # Project foundation - TypeScript workspace, config, database, LLM gateway
