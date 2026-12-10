@@ -2,7 +2,7 @@
 title: News ingestion - per-page sources, extraction, dedupe, triage (new and old news)
 priority: normal
 prefer-agent: null
-draft: true
+draft: false
 planned: false
 tasks: []
 ---

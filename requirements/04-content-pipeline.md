@@ -2,7 +2,7 @@
 title: Content pipeline - plan, write, render image, guard, review, schedule
 priority: normal
 prefer-agent: null
-draft: true
+draft: false
 planned: false
 tasks: []
 ---

@@ -2,7 +2,7 @@
 title: Project foundation - TypeScript workspace, config, database, LLM gateway
 priority: high
 prefer-agent: null
-draft: true
+draft: false
 planned: false
 tasks: []
 ---

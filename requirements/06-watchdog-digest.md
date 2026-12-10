@@ -2,7 +2,7 @@
 title: Watchdog and daily digest - circuit breakers, spam moderation, owner audit sampling
 priority: normal
 prefer-agent: null
-draft: true
+draft: false
 planned: false
 tasks: []
 ---

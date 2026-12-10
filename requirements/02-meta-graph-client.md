@@ -2,7 +2,7 @@
 title: Meta Graph API client - list pages, schedule photo posts, read insights and comments
 priority: high
 prefer-agent: null
-draft: true
+draft: false
 planned: false
 tasks: []
 ---

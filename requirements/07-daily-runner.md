@@ -2,7 +2,7 @@
 title: Daily runner - one command that runs the whole day, safe to re-run and to catch up
 priority: normal
 prefer-agent: null
-draft: true
+draft: false
 planned: false
 tasks: []
 ---
