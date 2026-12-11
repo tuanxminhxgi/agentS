@@ -1,7 +1,7 @@
 ---
 id: T-015
 title: Add scheduled and immediate photo publishing with schedule-window validation and an idempotent posts repository
-status: todo
+status: doing
 deps: [T-005, T-013]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/meta/schedule.test.ts test/meta/publish.test.ts test/db/posts-repository.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:03:54.971Z
+owner: worker:w1
+updated: 2026-12-11T11:03:21.343Z
 complexity: L
 tier: heavy
 prefer-agent: null
