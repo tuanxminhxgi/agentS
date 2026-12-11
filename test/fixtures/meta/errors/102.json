@@ -1,0 +1,11 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "error": {
+      "message": "Session key invalid or no longer valid.",
+      "type": "OAuthException",
+      "code": 102,
+      "fbtrace_id": "AFAKE0000000102"
+    }
+  }
+}

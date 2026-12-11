@@ -1,0 +1,11 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "error": {
+      "message": "(#32) Page request limit reached",
+      "type": "OAuthException",
+      "code": 32,
+      "fbtrace_id": "AFAKE0000000032"
+    }
+  }
+}

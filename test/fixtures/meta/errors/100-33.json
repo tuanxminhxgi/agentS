@@ -1,0 +1,12 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "error": {
+      "message": "Unsupported get request. Object with ID '1000000000000001' does not exist",
+      "type": "GraphMethodException",
+      "code": 100,
+      "error_subcode": 33,
+      "fbtrace_id": "AFAKE0000010033"
+    }
+  }
+}

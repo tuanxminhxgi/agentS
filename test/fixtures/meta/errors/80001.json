@@ -1,0 +1,12 @@
+{
+  "httpStatus": 400,
+  "usage": { "regainAccessMinutes": 5 },
+  "body": {
+    "error": {
+      "message": "(#80001) There have been too many calls to this Page account.",
+      "type": "OAuthException",
+      "code": 80001,
+      "fbtrace_id": "AFAKE0000080001"
+    }
+  }
+}

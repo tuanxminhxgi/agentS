@@ -1,0 +1,11 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "error": {
+      "message": "Service temporarily unavailable",
+      "type": "OAuthException",
+      "code": 2,
+      "fbtrace_id": "AFAKE0000000002"
+    }
+  }
+}

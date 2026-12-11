@@ -121,3 +121,17 @@ of requirement 02 that edits the app config schema.
 - planner 2026-12-10: split from requirement 02 as its config and error foundation (the only task editing
   `app-schema.ts`). Assumptions: version/metric defaults in config, confirmed by the owner's manual run; code 368 and
   8000x mapped explicitly.
+- developer 2026-12-11: added `MetaConfigSchema`, the `meta:` yaml block, `src/meta/errors.ts`, 19 fixtures and 2 test files (added to `touches`: the Contract and Work list require them).
+  Decided: `mapGraphError` also parses a JSON-text body; the 80001 fixture carries `usage`; `retryAfterMs` is null for 0 minutes; the network error keeps no `cause` (it may hold the URL).
+  Checks: typecheck, lint, the 2 new test files (53 tests) pass; `agentq task tests affected --run` exited 0 with no output, so which tests it ran is not shown. Nothing left; verifier to confirm.
+  Denied (extra diagnostic, not a verify line): `agentq task tests affected --run; echo "exit=$?"; agentq task tests affected; echo "exit=$?"; git status --short`.
+  Also denied, so the outcome block is unchecked: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-012 && agentq task outcome check --file logs/T-012-outcome.md`.
+- qa 2026-12-11: added `test/core/config-meta-edges.test.ts` and `test/meta/errors-edges.test.ts`; those plus the 2 task test files (127 tests), typecheck and lint pass. Report: `reports/T-012.qa.json`.
+  Decided: no bug filed. `agentq task tests affected --run` printed nothing, so which tests it selected is not shown. `touches` lists 3 test entries twice (harmless) and not the 2 new qa files; front-matter left as is.
+  Left: verifier to run the `verify:` lines.
+- developer 2026-12-11 (second pass): re-ran the 4 `verify:` lines on the current tree; all exit 0 (task test files: 53 passed; the affected run again printed nothing).
+  Decided: no code change, since no bug or failure was handed over. Nothing left for the developer; verifier to confirm.
+  Denied, so the outcome block is unchecked: `agentq task outcome check --file logs/T-012-outcome.md`.
+- qa 2026-12-11 (second pass): re-checked the change against the Contract and context pack; the 4 test files (127 tests), typecheck and lint pass; `agentq task tests affected --run` again printed nothing. Report rewritten.
+  Decided: no bug filed, no new test added. The earlier qa note on `touches` no longer applies: it now lists each test file once, including the 2 edge files.
+  Left: verifier to confirm.

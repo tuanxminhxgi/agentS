@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checked": [
+    "app-schema.ts and config/app.yaml meta section (shown in the diff) against the task Contract and the meta block of tasks/_context/meta-graph.md: fields, defaults, bounds, yaml comments",
+    "src/meta/errors.ts (shown in the diff) against the Contract and the context pack mapping table: classes, kinds, first-match order, message format, retryable, retryAfterMs, network error without URL",
+    "Fixtures: one per case named in the Work list, fake ids and trace ids only, no token",
+    "Edge cases in the 2 edge test files: integer bounds, percent ordering, cross-field checks against defaults, version, base URL, metric names, unknown keys per group, code range edges, HTTP 499/500, precedence, malformed bodies",
+    "npx vitest run on the 2 task test files and the 2 edge test files: 4 files, 127 tests passed",
+    "npm run typecheck and npm run lint: both completed with no errors",
+    "agentq task tests affected --run: completed with no output, so it does not show which tests it ran"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/core/config-meta-edges.test.ts test/meta/errors-edges.test.ts"
+  ]
+}

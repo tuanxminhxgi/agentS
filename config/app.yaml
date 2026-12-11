@@ -135,3 +135,47 @@ runner:
     times: ["05:30"]
     # Name of the systemd user units: lower-case letters, digits and "-", at most 40 characters.
     unitName: agents-daily
+
+# Meta Graph API client. The tokens come from the environment, never from this file.
+meta:
+  # API address. Check the Graph API changelog when bumping; metric names change between versions.
+  graphApiVersion: v24.0
+  # https, without a trailing slash.
+  baseUrl: https://graph.facebook.com
+  requestTimeoutMs: 30000
+
+  # Allowed window for a scheduled publish time, counted from now.
+  schedule:
+    minLeadMinutes: 10
+    maxLeadDays: 30
+    # Extra distance kept from both ends of the window.
+    safetyMarginSeconds: 120
+
+  # Retries of throttled and transient failures, with exponential backoff.
+  retry:
+    maxAttempts: 4
+    baseDelayMs: 1000
+    # At least baseDelayMs.
+    maxDelayMs: 60000
+
+  # Reaction to the usage percentages Meta reports; slowDownAtPercent is below stopAtPercent.
+  rateLimit:
+    slowDownAtPercent: 75
+    stopAtPercent: 95
+    slowDownMaxDelayMs: 5000
+    stopWaitMs: 60000
+    maxWaitMs: 300000
+
+  # Photo upload (JPEG and PNG only).
+  photo:
+    maxBytes: 4000000
+
+  # How long after its scheduled time a post may still be unpublished.
+  status:
+    publishGraceMinutes: 15
+
+  # Metrics to request. Check the Graph API changelog when bumping; metric names change between
+  # versions.
+  insights:
+    postMetrics: [post_media_view, post_clicks, post_reactions_by_type_total]
+    pageMetrics: [page_media_view, page_post_engagements, page_follows]

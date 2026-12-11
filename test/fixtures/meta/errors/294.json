@@ -1,0 +1,11 @@
+{
+  "httpStatus": 403,
+  "body": {
+    "error": {
+      "message": "(#294) Managing advertisements requires an extended permission",
+      "type": "OAuthException",
+      "code": 294,
+      "fbtrace_id": "AFAKE0000000294"
+    }
+  }
+}

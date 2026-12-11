@@ -1,0 +1,11 @@
+{
+  "httpStatus": 404,
+  "body": {
+    "error": {
+      "message": "(#803) Some of the aliases you requested do not exist",
+      "type": "OAuthException",
+      "code": 803,
+      "fbtrace_id": "AFAKE0000000803"
+    }
+  }
+}

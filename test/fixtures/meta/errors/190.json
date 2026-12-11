@@ -1,0 +1,11 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "error": {
+      "message": "Invalid OAuth access token.",
+      "type": "OAuthException",
+      "code": 190,
+      "fbtrace_id": "AFAKE0000000190"
+    }
+  }
+}

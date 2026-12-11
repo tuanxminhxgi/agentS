@@ -177,6 +177,72 @@ const RunnerConfigSchema = z
   })
   .prefault({});
 
+function metricNames(fallback: string[]) {
+  return z
+    .array(z.string().regex(/^[a-z0-9_]+$/, 'expected lower-case letters, digits or "_"'))
+    .min(1)
+    .default(fallback);
+}
+
+export const MetaConfigSchema = z
+  .strictObject({
+    graphApiVersion: z
+      .string()
+      .regex(/^v\d+\.\d+$/, 'expected a version like v24.0')
+      .default('v24.0'),
+    baseUrl: z
+      .url({ protocol: /^https$/, error: 'expected an https URL' })
+      .refine((url) => !url.endsWith('/'), 'must not end with "/"')
+      .default('https://graph.facebook.com'),
+    requestTimeoutMs: intIn(1000, 120_000, 30_000),
+    schedule: z
+      .strictObject({
+        minLeadMinutes: intIn(1, 1440, 10),
+        maxLeadDays: intIn(1, 180, 30),
+        safetyMarginSeconds: intIn(0, 3600, 120),
+      })
+      .prefault({}),
+    retry: z
+      .strictObject({
+        maxAttempts: intIn(1, 10, 4),
+        baseDelayMs: intIn(10, 60_000, 1000),
+        maxDelayMs: z.int().default(60_000),
+      })
+      .refine((retry) => retry.maxDelayMs >= retry.baseDelayMs, {
+        path: ['maxDelayMs'],
+        message: 'maxDelayMs must not be less than baseDelayMs',
+      })
+      .prefault({}),
+    rateLimit: z
+      .strictObject({
+        slowDownAtPercent: intIn(1, 100, 75),
+        stopAtPercent: intIn(1, 100, 95),
+        slowDownMaxDelayMs: z.int().min(0).default(5000),
+        stopWaitMs: z.int().min(0).default(60_000),
+        maxWaitMs: z.int().min(0).default(300_000),
+      })
+      .refine((limit) => limit.slowDownAtPercent < limit.stopAtPercent, {
+        path: ['slowDownAtPercent'],
+        message: 'slowDownAtPercent must be less than stopAtPercent',
+      })
+      .prefault({}),
+    photo: z.strictObject({ maxBytes: intIn(1, 10_000_000, 4_000_000) }).prefault({}),
+    status: z.strictObject({ publishGraceMinutes: intIn(0, 1440, 15) }).prefault({}),
+    insights: z
+      .strictObject({
+        postMetrics: metricNames([
+          'post_media_view',
+          'post_clicks',
+          'post_reactions_by_type_total',
+        ]),
+        pageMetrics: metricNames(['page_media_view', 'page_post_engagements', 'page_follows']),
+      })
+      .prefault({}),
+  })
+  .prefault({});
+
+export type MetaConfig = z.infer<typeof MetaConfigSchema>;
+
 // `prefault` (not `default`) so that an omitted section still gets its field defaults.
 export const AppConfigSchema = z.strictObject({
   timezone: z.string().refine(isTimeZone, 'unknown time zone').default('Asia/Ho_Chi_Minh'),
@@ -196,6 +262,7 @@ export const AppConfigSchema = z.strictObject({
   ingest: IngestConfigSchema,
   watchdog: WatchdogConfigSchema,
   runner: RunnerConfigSchema,
+  meta: MetaConfigSchema,
 });
 
 export type AppConfig =z.infer<typeof AppConfigSchema>;

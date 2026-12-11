@@ -1,0 +1,11 @@
+{
+  "httpStatus": 400,
+  "body": {
+    "error": {
+      "message": "An unknown error occurred",
+      "type": "OAuthException",
+      "code": 1,
+      "fbtrace_id": "AFAKE0000000001"
+    }
+  }
+}

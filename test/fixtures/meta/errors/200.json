@@ -1,0 +1,11 @@
+{
+  "httpStatus": 403,
+  "body": {
+    "error": {
+      "message": "(#200) Requires pages_manage_posts permission",
+      "type": "OAuthException",
+      "code": 200,
+      "fbtrace_id": "AFAKE0000000200"
+    }
+  }
+}
