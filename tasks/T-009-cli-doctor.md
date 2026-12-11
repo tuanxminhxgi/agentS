@@ -1,7 +1,7 @@
 ---
 id: T-009
 title: Add the `doctor` CLI command - config valid, database reachable, migrations applied
-status: doing
+status: done
 deps: [T-002, T-003, T-004]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/cli/doctor.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w2
-updated: 2026-12-11T10:59:54.679Z
+owner: null
+updated: 2026-12-11T11:01:54.050Z
 complexity: S
 tier: light
 domains: []
