@@ -1,7 +1,7 @@
 ---
 id: T-047
 title: Add the watchdog seam - the watchdog config block, shared watchdog types and the git-ignored digest folder
-status: todo
+status: doing
 deps: [T-003]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/core/config-watchdog.test.ts test/watchdog/types.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T23:41:04.241Z
+owner: worker:w2
+updated: 2026-12-11T01:22:55.007Z
 complexity: S
 tier: standard
 domains: []

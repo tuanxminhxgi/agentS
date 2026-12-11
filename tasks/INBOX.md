@@ -125,7 +125,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (9)
+## Full test gate (10)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -136,3 +136,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020, T-004 at 119de71: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020, T-004, T-006 at cf26494: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at 5e2e5de: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-005 at ca766f2: pushes remain held pending a conclusive green full gate.
