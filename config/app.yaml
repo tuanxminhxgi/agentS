@@ -53,3 +53,71 @@ ingest:
     maxRangeDays: 366
     maxListingPages: 60
     maxArticles: 200
+
+# Watchdog: circuit breakers (they only pause a page), comment moderation and the daily digest.
+watchdog:
+  # Per-page breakers.
+  breakers:
+    # Reach drop. The data comes from requirement 05's post_metrics; until it writes rows the
+    # breaker reports insufficient data.
+    reach:
+      metric: post_media_view
+      # The post_metrics.window value to read.
+      metricsWindow: 24h
+      recentHours: 72
+      baselineDays: 28
+      minRecentPosts: 3
+      minBaselinePosts: 10
+      # Trips when median(recent) < median(baseline) * dropRatio.
+      dropRatio: 0.3
+    # Meta errors of these kinds trip at the first occurrence.
+    graph:
+      windowHours: 24
+      tripKinds: [auth, permission, restricted]
+    # Trips when the negative share reaches max(minShare, baseline share * factor).
+    negativeComments:
+      windowHours: 24
+      baselineDays: 14
+      minComments: 20
+      minShare: 0.5
+      factor: 3
+    # Publish errors and failed posts.
+    scheduling:
+      windowHours: 24
+      maxFailures: 3
+
+  # Breakers over all pages together: rejection and guard failure rates against their baseline.
+  global:
+    windowHours: 24
+    baselineDays: 14
+    reviewRejection:
+      factor: 2
+      minDelta: 0.2
+      minSamples: 20
+      maxRateWithoutBaseline: 0.7
+    guardFailure:
+      factor: 2
+      minDelta: 0.2
+      minSamples: 20
+      maxRateWithoutBaseline: 0.7
+
+  # Comment moderation; only scam spam is hidden.
+  moderation:
+    enabled: true
+    lookbackDays: 3
+    # Comments per LLM call.
+    batchSize: 50
+    maxCommentsPerPage: 500
+    maxHideAttempts: 3
+
+  # Daily digest. outputDir is relative to the repo root and git-ignored (it quotes comments).
+  digest:
+    outputDir: reports/digest
+    auditSampleShare: 0.05
+    bestWorstCount: 3
+    hiddenCommentsListed: 20
+    calibrationDays: 30
+    # USD per million tokens by model id; costs show n/a for a model without a price.
+    # Example entry (placeholder numbers, not real prices), in place of {}:
+    #   claude-opus-5-5: { inputPerMTok: 1, outputPerMTok: 1, cacheWritePerMTok: 1, cacheReadPerMTok: 1 }
+    prices: {}

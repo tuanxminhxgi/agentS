@@ -60,6 +60,103 @@ export const IngestConfigSchema = z
 
 export type IngestConfig = z.infer<typeof IngestConfigSchema>;
 
+function numberIn(min: number, max: number, fallback: number) {
+  return z.number().min(min).max(max).default(fallback);
+}
+
+function rateBreaker() {
+  return z
+    .strictObject({
+      factor: numberIn(1, 20, 2),
+      minDelta: numberIn(0, 1, 0.2),
+      minSamples: intIn(1, 10_000, 20),
+      maxRateWithoutBaseline: numberIn(0, 1, 0.7),
+    })
+    .prefault({});
+}
+
+const usdPerMTok = z.number().min(0);
+
+export const WatchdogConfigSchema = z
+  .strictObject({
+    breakers: z
+      .strictObject({
+        reach: z
+          .strictObject({
+            metric: z.string().min(1).default('post_media_view'),
+            metricsWindow: z.string().min(1).default('24h'),
+            recentHours: intIn(12, 336, 72),
+            baselineDays: intIn(7, 180, 28),
+            minRecentPosts: intIn(1, 50, 3),
+            minBaselinePosts: intIn(3, 500, 10),
+            dropRatio: numberIn(0.01, 0.99, 0.3),
+          })
+          .prefault({}),
+        graph: z
+          .strictObject({
+            windowHours: intIn(1, 168, 24),
+            tripKinds: z.array(z.string().min(1)).default(['auth', 'permission', 'restricted']),
+          })
+          .prefault({}),
+        negativeComments: z
+          .strictObject({
+            windowHours: intIn(1, 168, 24),
+            baselineDays: intIn(1, 90, 14),
+            minComments: intIn(1, 10_000, 20),
+            minShare: numberIn(0, 1, 0.5),
+            factor: numberIn(1, 20, 3),
+          })
+          .prefault({}),
+        scheduling: z
+          .strictObject({
+            windowHours: intIn(1, 168, 24),
+            maxFailures: intIn(1, 100, 3),
+          })
+          .prefault({}),
+      })
+      .prefault({}),
+    global: z
+      .strictObject({
+        windowHours: intIn(1, 168, 24),
+        baselineDays: intIn(1, 90, 14),
+        reviewRejection: rateBreaker(),
+        guardFailure: rateBreaker(),
+      })
+      .prefault({}),
+    moderation: z
+      .strictObject({
+        enabled: z.boolean().default(true),
+        lookbackDays: intIn(1, 30, 3),
+        batchSize: intIn(1, 200, 50),
+        maxCommentsPerPage: intIn(1, 5000, 500),
+        maxHideAttempts: intIn(1, 10, 3),
+      })
+      .prefault({}),
+    digest: z
+      .strictObject({
+        outputDir: z.string().min(1).default('reports/digest'),
+        auditSampleShare: numberIn(0, 1, 0.05),
+        bestWorstCount: intIn(0, 20, 3),
+        hiddenCommentsListed: intIn(0, 200, 20),
+        calibrationDays: intIn(1, 365, 30),
+        prices: z
+          .record(
+            modelId,
+            z.strictObject({
+              inputPerMTok: usdPerMTok,
+              outputPerMTok: usdPerMTok,
+              cacheWritePerMTok: usdPerMTok,
+              cacheReadPerMTok: usdPerMTok,
+            }),
+          )
+          .default({}),
+      })
+      .prefault({}),
+  })
+  .prefault({});
+
+export type WatchdogConfig = z.infer<typeof WatchdogConfigSchema>;
+
 // `prefault` (not `default`) so that an omitted section still gets its field defaults.
 export const AppConfigSchema = z.strictObject({
   timezone: z.string().refine(isTimeZone, 'unknown time zone').default('Asia/Ho_Chi_Minh'),
@@ -77,6 +174,7 @@ export const AppConfigSchema = z.strictObject({
     })
     .prefault({}),
   ingest: IngestConfigSchema,
+  watchdog: WatchdogConfigSchema,
 });
 
 export type AppConfig =z.infer<typeof AppConfigSchema>;

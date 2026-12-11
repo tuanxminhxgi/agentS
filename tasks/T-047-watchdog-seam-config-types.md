@@ -104,3 +104,14 @@ once, with no watchdog behaviour, so T-048..T-055 never touch these files and ca
 ## Handoff log
 - planner 2026-12-10: seam task of requirement 06 for the `watchdog` config block, shared types and `.gitignore`.
   Assumptions: global thresholds only; empty price table (cost `n/a`); `reports/digest/` git-ignored.
+- developer 2026-12-11: stopped before any code change - the allow-list denied a read-only check; exact command:
+  `git log --oneline -3 -- .gitignore && git status --short && ls node_modules | head -3`
+  Not retried or split. Seen while reading: `.gitignore` already has the `reports/digest/` line, so it needs no edit.
+  Left: the `app-schema.ts` block, the `config/app.yaml` block, `src/watchdog/types.ts`, both tests, all verify commands.
+  Also denied, so the final message is unchecked: `agentq task outcome check --file logs/agent-queue/T-047-developer-outcome.md`
+- developer 2026-12-11 (after red verify): implemented the config block, `app.yaml`, `types.ts` and both tests (`.gitignore` unchanged); price
+  keys must be Claude model ids. typecheck, lint, the 13 new tests passed; `tests affected --run` printed nothing. Outcome check not rerun.
+- qa 2026-12-11: stopped, denied command: `agentq task tests affected`. Added `test/core/config-watchdog-edges.test.ts` (51 pass); 13 task tests, typecheck, lint pass.
+  FOUND: `npx vitest run test/core/config.test.ts test/core/config-ingest.test.ts test/llm/outcome.test.ts` exits 1 (44 pass, 1 fails):
+  `test/core/config.test.ts:50-60` expects `app` without `watchdog`. Stale test (the contract adds the key); likely fix: add `watchdog: AppConfigSchema.parse({}).watchdog,` at line 59.
+  Left: `reports/T-047.qa.json` and the bug file (B-T047-1, `stale-test: true`) are NOT written; `tests affected --run` exited silently and did not surface this failure.
