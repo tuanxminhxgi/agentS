@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "checked": [
+    "read the diff of src/watchdog/breakers.ts and src/watchdog/trip.ts against the Contract and Do not list: no DB query in breakers.ts, no resumePage, page_state only changed through setPaused, types.ts and the config schema untouched",
+    "page rules at the boundary: reach even-length median, configured dropRatio/minRecentPosts/minBaselinePosts, zero baseline; graph error + lost page together, non-trip kinds ignored, tripKinds that excludes restricted; negative share exactly 0.5 trips, 19 comments insufficient, empty baseline falls back to minShare; scheduling configured maxFailures and single-source flood",
+    "global rate rule: baseline of exactly minSamples is used and one fewer falls back to maxRateWithoutBaseline, a high baseline pushes the threshold above 1 so it cannot trip (matches max(baseline*factor, baseline+minDelta)), zero totals are insufficient-data with no divide-by-zero, configured minSamples, trip.breaker matches the check",
+    "metaAuthTrip collapses whitespace and keeps the message in details; evaluatePageBreakers does not mutate its input",
+    "trip against the test database (TEST_DATABASE_URL set, DB tests ran and were not skipped): empty page list, dry run on an already paused page writes nothing, global: true on tripPage prefixes the reason and flags the event, unknown page throws",
+    "npx vitest run test/watchdog/breakers.test.ts test/watchdog/trip.test.ts test/watchdog/breakers-trip.edge.test.ts: 3 files, 60 tests passed",
+    "npm run typecheck and npm run lint passed with the new test file",
+    "agentq task tests affected --run exited with no output"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/watchdog/breakers-trip.edge.test.ts"
+  ]
+}
