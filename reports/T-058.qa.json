@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "checked": [
+    "npx vitest run test/runner/lock.test.ts test/runner/pool.test.ts: 18 tests pass",
+    "npm run lint exits 0 (including my two new test files)",
+    "agentq task tests affected --run printed no output (exit status not visible to me)",
+    "lock: parseable JSON with a wrong shape ([], null, string pid, pid 0) is treated as unreadable: fresh -> held with holder null, file untouched",
+    "lock: a live holder on this host is reported and its file is untouched, no leftover files in the directory",
+    "lock: after recovering a dead lock no .stale-* file is left behind",
+    "lock: stress, 24 concurrent callers recovering the same dead lock, 3000 rounds: sometimes 2 callers resolve (bug B-T058-1)",
+    "pool.ts read through: limit check, in-order results, sync throw and rejection are recorded; no defect found",
+    "npm run typecheck exits 0"
+  ],
+  "bugs": [
+    "B-T058-1: concurrent recovery of a dead lock can leave two callers both holding the lock (test/runner/lock.race.test.ts)"
+  ],
+  "rerun": [
+    "npx vitest run test/runner/lock.qa.test.ts"
+  ]
+}

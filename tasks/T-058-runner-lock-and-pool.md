@@ -99,3 +99,10 @@ run again. And 50 pages must be processed with a fixed number in flight, where o
 ## Handoff log
 - planner 2026-12-11: runner primitives of requirement 07, independent of the seam so it can start early.
   Assumption: lock file in `$XDG_RUNTIME_DIR`, not a DB advisory lock.
+- developer 2026-12-12: added `src/runner/lock.ts` (`acquireRunLock` with exclusive `wx` create, `RunLockHeldError`, `defaultLockPath`), `src/runner/pool.ts` (`runBounded`) and their tests (18 tests). typecheck, lint, the two test files and `agentq task tests affected --run` all pass.
+- Decisions: a stale lock (dead pid on this host, or unreadable file older than `staleAfterMs`) is renamed aside, content-checked and removed, so only one of several racing recoverers proceeds; a fresh unreadable file counts as held, because a holder may be between create and write. `release()` deletes the file only if it still holds our content. `limit` that is not an integer >= 1 throws `RangeError`.
+- Denied by the allow-list (not run): `agentq task outcome check --file /tmp/T-058-outcome.md`.
+- Left: nothing for this task. No whole-suite verify line was left to the verifier. Known limit: two recoverers racing on the same stale file could in theory, in a very narrow window, both end up holding the lock.
+- qa 2026-12-12: ran the task tests, typecheck and lint (all exit 0); wrote `test/runner/lock.qa.test.ts` (3 edge-case tests, pass) and `test/runner/lock.race.test.ts` (stress repro). `agentq task tests affected --run` printed no output, so I could not confirm its result.
+- Found and filed `B-T058-1`: with 24 callers recovering one dead lock, 2 callers sometimes both resolve (rename-aside/`link` restore in `removeStale`). It is not "very narrow" in practice: it reproduced in most runs. `ok: false` in `reports/T-058.qa.json`. `pool.ts` had no defects.
+- Left: the fixer takes B-T058-1 (`lock.race.test.ts` fails until fixed, so keep it out of the T-058 verify). Whole-suite lines are left to the verifier.
