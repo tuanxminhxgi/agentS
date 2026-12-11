@@ -109,3 +109,13 @@ which the LLM gateway, the watchdog and the runner write to, get their repositor
 ## Handoff log
 - planner 2026-12-10: split from requirement 01. Assumption: repositories only for pages/page_state/events now;
   `selectForPage` is the base for the rest. A static guard test enforces the page-isolation constraint.
+- developer 2026-12-11: stopped on a denied command (role rule). No code or tests written, no verify line run.
+  Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-005 && cat src/db/schema.ts src/db/connection.ts src/core/ids.ts test/helpers/db.ts src/db/migrations/0001_init.sql tsconfig.json eslint.config.* package.json vitest.config.*; ls -R src; env | cut -d= -f1 | grep -i database`
+  My mistake, not a task blocker: read files with Read/Glob and skip the `env` check. Left: all of the Work list.
+  Also denied, not retried: `agentq task outcome check --file /home/martin/Desktop/project/agentS/.claude/worktrees/T-005/logs/T-005-outcome.md`
+- developer 2026-12-11: fixed the red verify (nothing was implemented): added the four repositories and two tests; all four verify lines pass, 17 tests, none skipped.
+  Decided: `setPaused`/`resumePage` throw for an unknown page (a pause must not silently do nothing), and `since` is inclusive. Nothing left; outcome check not run (denied earlier).
+  Denied: `rm logs/T-005-outcome.md`. That untracked scratch file of mine holds the old "failed" block; delete it, do not commit it.
+- qa 2026-12-11: added `test/db/repositories.edge.test.ts`; 34 tests (3 files), typecheck, lint and affected tests pass. No bugs; report in `reports/T-005.qa.json`. All verify lines were run.
+  Note for later repositories (read from the code, not run): `selectForPage` filters an unqualified `page_id`, as the contract says, so a join with another page-owned table would probably fail as ambiguous.
+  `logs/T-005-outcome.md` is staged in the diff and still says "failed"; remove it before commit (QA did not touch it).

@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/db/repositories.test.ts test/db/query-boundary.test.ts: 2 files, 17 tests passed, none reported skipped",
+    "the same two files plus test/db/repositories.edge.test.ts: 3 files, 34 tests passed",
+    "npm run typecheck and npm run lint exit 0 with the new test file",
+    "agentq task tests affected --run exits 0 (it printed nothing)",
+    "upsertPage: creates a missing page_state row for an existing page, keeps created_at and advances updated_at, leaves nothing behind when it fails on a duplicate fb_page_id",
+    "page state: pausing again replaces the reason",
+    "events: payload, run_id and stage round trip; unknown page rejected; order by created_at then numeric id for page and global lists; since and limit; default limit returns the newest 100",
+    "selectForPage: page_id filter compiled for every page-owned table and kept when an OR condition is added",
+    "typecheck rejects selectForPage on events or pages, a raw string page id, and a missing pageId",
+    "diff reviewed against the Contract and the Do not list; query-boundary patterns and allowed directories reviewed by reading"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/db/repositories.edge.test.ts",
+    "npm run typecheck"
+  ]
+}
