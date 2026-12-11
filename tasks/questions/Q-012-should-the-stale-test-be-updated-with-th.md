@@ -1,10 +1,10 @@
 ---
 id: Q-012
 title: "Should the stale test be updated, with the marker set so a fixer can edit it?"
-status: open
+status: closed
 blocks: [B-T011-4]
 source: fixer
-updated: 2026-12-11T20:04:57.886Z
+updated: 2026-12-11T20:05:12.220Z
 ---
 
 ## Question
@@ -18,3 +18,4 @@ Should the stale test be updated, with the marker set so a fixer can edit it?
 A, so the change goes through the normal fixer path.
 
 ## Answer
+A, so the change goes through the normal fixer path.

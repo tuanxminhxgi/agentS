@@ -101,3 +101,4 @@ suite on the merged result.
   The clean clone, Docker migrate twice, and real doctor are `manual:` because they need the network, Docker, or
   the dev DB.
 - 2026-12-11 supervisor (S-018, out-of-scope-test): escalate-human — T-011: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-11 supervisor (S-053, out-of-scope-test): escalate-human — T-011: escalated to a human (no notify channel configured; the INBOX shows it)

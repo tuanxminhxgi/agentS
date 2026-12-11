@@ -1,7 +1,7 @@
 ---
 id: T-049
 title: Add the circuit breaker rules - per-page and global evaluation over signals, and the pause-only trip action
-status: todo
+status: doing
 deps: [T-005, T-047]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/watchdog/breakers.test.ts test/watchdog/trip.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:58:43.667Z
+owner: worker:w2
+updated: 2026-12-11T20:05:02.386Z
 complexity: M
 tier: standard
 domains: []

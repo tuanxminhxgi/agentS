@@ -3,7 +3,7 @@ id: B-T025-2
 parent: T-025
 title: A date next to the h1 is dropped when the page has no article or main element
 severity: low
-status: fixing
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/ingest/extract.qa-probe.test.ts

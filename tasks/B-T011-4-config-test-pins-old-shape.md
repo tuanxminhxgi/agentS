@@ -3,15 +3,15 @@ id: B-T011-4
 parent: T-011
 title: test/core/config.test.ts pins an app config without the meta, runner and watchdog sections
 severity: medium
-status: needs-human
+status: open
 found_by: qa
 verify:
   - npx vitest run test/core/config.test.ts
 touches: [test/core/config.test.ts]
-rounds: 1
+rounds: 0
 owner: null
-updated: 2026-12-11T11:14:27.825Z
-blocked-on: [Q-012]
+updated: 2026-12-11T20:05:12.231Z
+blocked-on: []
 ---
 
 # B-T011-4 · config test pins the old app config shape
@@ -65,3 +65,4 @@ test/core/config.test.ts (existing test)
   - B: Update test/core/config.test.ts directly by a human, adding those three sections as the ingest line does.
   recommendation: A, so the change goes through the normal fixer path.
   (The repro test is stale, not the product. Its expected app config omits the meta, runner and watchdog sections that AppConfigSchema defines on purpose. Nothing was changed, since the test may not be edited without a test-defect marker.)
+- Q-012 answered: A, so the change goes through the normal fixer path.
