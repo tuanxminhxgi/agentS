@@ -96,3 +96,14 @@ a crash.
 ## Handoff log
 - planner 2026-12-10: split from requirement 01. Submit and fetch are separate calls so the daily runner can
   resume a batch after a crash; per-item usage is deduplicated within one process only.
+- developer 2026-12-11: stopped on a denied command, no code written. Exact command:
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-008 && ls node_modules/@anthropic-ai/sdk/resources/messages/ && cat node_modules/@anthropic-ai/sdk/resources/messages/batches.d.ts && cat tasks/T-008-anthropic-message-batches.md | head -20`
+  It only read SDK types and the task header; a next run can open `batches.d.ts` with the Read tool instead of chaining shell commands.
+  Also denied, so the outcome block is unchecked: `agentq task outcome check --file /home/martin/Desktop/project/agentS/.claude/worktrees/T-008/logs/T-008-outcome.md`
+  Left: all Work items. Note: `toUsage` in `src/llm/anthropic.ts` is not exported; reusing it means adding that file to `touches`.
+- developer 2026-12-11: fixed the red verify (no code): added the batch gateway, factory, fixture and tests; `anthropic.ts` added to `touches` only to export `toUsage`. typecheck, lint, the 20 batch tests pass; `tests affected --run` printed nothing.
+  Limit: results carry no role, so a batch collected by a new instance (after a restart) records `role: 'unknown'` (also `model` for errored/expired/canceled). Requirement 07 would need to supply the role if it matters.
+- qa 2026-12-11: stopped on a denied command (blocked: outside the allowed directory). Exact command:
+  `ls /home/martin/Desktop/project/agentS/node_modules/@anthropic-ai/sdk/resources/messages /home/martin/Desktop/project/agentS/node_modules/@anthropic-ai/sdk/internal/decoders`
+  Done: read the diff and the related `src/llm` files only. No tests run or written, no bug filed; `reports/T-008.qa.json` is `ok: false` because QA is incomplete, not because a defect was shown.
+  Left: all test runs and edge tests. To check (unconfirmed): whether a connection drop while streaming results gives `LlmApiError.retryable: false` (`toLlmApiError` marks only SDK connection, 429 and 5xx errors retryable).

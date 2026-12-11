@@ -1,0 +1,10 @@
+{
+  "ok": false,
+  "checked": [
+    "read only: the diff, src/llm/{anthropic,anthropic-client,outcome,types,errors,usage,fake,events-usage-recorder}.ts and the foundation-llm context pack",
+    "QA INCOMPLETE: stopped on a denied command (see the task's Handoff log)",
+    "not checked: no test, typecheck, lint or 'tests affected' run; no edge test written; the installed SDK's batch code was not read"
+  ],
+  "bugs": [],
+  "rerun": []
+}

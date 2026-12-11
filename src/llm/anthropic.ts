@@ -56,7 +56,7 @@ export function toLlmApiError(err: unknown): LlmApiError {
   });
 }
 
-function toUsage(usage: AnthropicLikeMessage['usage']): LlmUsage {
+export function toUsage(usage: AnthropicLikeMessage['usage']): LlmUsage {
   return {
     inputTokens: usage.input_tokens,
     outputTokens: usage.output_tokens,
