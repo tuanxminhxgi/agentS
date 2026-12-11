@@ -15,6 +15,27 @@ _No open questions._
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
+## Supervisor proposals (6)
+
+- **S-002** · T-034 · environment-other · confidence medium · proposes escalate-human
+  T-034 question 6 has its answer in a list below the colon. analysisGaps (../agent-tools/engine/scripts/doctor.mjs:57-58) reads only the first line, so calls it blank. Add text after that colon (task line 59) or fix the engine; see T-065. 19 tasks wait.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-003** · T-035 · unknown · confidence low · proposes escalate-human
+  Cause is not in the packet. In the repo, T-035 answers question 6 in bullets below `6. Validation:`. T-065's diagnosis says the check reads only that first line and calls it blank. Put text on the `6.` line, run planner sync, and fix `analysisGaps` in agent-tools.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-004** · T-036 · environment-other · confidence high · proposes escalate-human
+  Q6 is filled in, but as bullets under its label. analysisGaps (../agent-tools/engine/scripts/doctor.mjs) reads only the first line, so sees it blank. Still unfixed; T-065 records this. Fix the engine, or put Q6 text on that line, then run planner sync.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-005** · T-037 · environment-other · confidence high · proposes escalate-human
+  False gap: T-037 answers question 6 in bullets under `6. Validation:`, but analysisGaps (agent-tools doctor.mjs:57-58) reads only that first line, so sees it as blank. Fix: add text after that colon, or fix the parser (diagnosed in T-065, still draft). Repeats I-014; no menu action can do either.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-006** · T-038 · environment-other · confidence high · proposes escalate-human
+  False gap: T-038 Q6 is answered in bullets below its heading, but analysisGaps (agent-tools doctor.mjs) reads only the first line. Put a summary after Q6's colon on that line, then run planner sync. Fix the parser too (T-065 diagnosis).
+  Apply by hand: decide by hand — `agentq task status`
+- **S-007** · T-039 · environment-other · confidence medium · proposes escalate-human
+  The gap looks false: T-039 answers question 6 in a list below its label. T-065's diagnosis says analysisGaps in agent-tools reads only the first line (I did not check that code). Fix it there, or add a summary on the '6. Validation:' line, then run planner sync.
+  Apply by hand: decide by hand — `agentq task status`
+
 ## Supervisor decided (15)
 
 - **S-001** · T-041 · data-dependent-question · confidence high · ran escalate-human (automatic)
