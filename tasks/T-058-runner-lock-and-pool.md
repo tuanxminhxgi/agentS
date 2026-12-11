@@ -1,7 +1,7 @@
 ---
 id: T-058
 title: Add the single-instance run lock and the bounded-concurrency page pool for the daily runner
-status: doing
+status: done
 deps: [T-001]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/runner/lock.test.ts test/runner/pool.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-11T20:14:44.702Z
+owner: null
+updated: 2026-12-11T20:14:59.858Z
 complexity: S
 tier: standard
 domains: []
