@@ -302,10 +302,11 @@ export async function ingestPage(
     const { fetch, candidates, parseError } = result;
     const reason = fetch.reason ?? parseError;
     // An unreadable document is recorded as fetched (it carries no validators, see collect.ts).
+    // Backfill sent no validators, so what it got back says nothing: keep the run mode's.
     await recordFetch(db, pageId, row.id, {
       status: fetch.status,
-      etag: fetch.etag,
-      lastModified: fetch.lastModified,
+      etag: mode.mode === 'run' ? fetch.etag : (row.etag ?? null),
+      lastModified: mode.mode === 'run' ? fetch.lastModified : (row.lastModified ?? null),
       error: reason ?? null,
       at: now(),
     });

@@ -145,3 +145,6 @@ a second run inserts nothing and refetches nothing it already handled. The CLI (
 - qa 2026-12-12: read the diff against the contract, ran the verify vitest line and `agentq task tests affected --run`; wrote `test/ingest/run.qa.test.ts` (backfill after a run on a sitemap source).
 - qa: filed B-T028-1 (backfill overwrites the stored run etag with null, reproduced) and B-T028-2 (query-boundary guard fails on `src/cli/commands/doctor.ts`, which blocks the task verify line). Report `reports/T-028.qa.json`, ok=false.
 - qa: left to the verifier: `npm run typecheck`, `npm run lint`. The rest of the contract (run/backfill, seen filter, isolation, triage limits, event) looked correct and is covered by the developer tests.
+- qa 2026-12-12 (second pass, after the fixers): reran the verify vitest line plus `test/ingest/run.qa.test.ts` (35 tests pass, none skipped) and `agentq task tests affected --run` (nothing failed). B-T028-1 and B-T028-2 no longer reproduce; `reports/T-028.qa.json` is now ok=true with no open bugs.
+- qa: not filed, a design note for the owner: backfill marks out-of-range pages seen, so a later backfill with a wider or different range will not refetch them. The contract and requirement 03 do not say either way, and the developer test asserts the current behaviour.
+- qa: left to the verifier again: `npm run typecheck`, `npm run lint`.
