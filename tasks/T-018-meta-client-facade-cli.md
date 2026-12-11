@@ -1,7 +1,7 @@
 ---
 id: T-018
 title: Add the createMetaClient facade and the meta:pages, meta:post-test, meta:status and meta:insights CLI commands
-status: todo
+status: needs-human
 deps: [T-009, T-014, T-015, T-016, T-017]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T16:03:57.741Z
+updated: 2026-12-11T19:38:13.673Z
 complexity: M
 tier: standard
 prefer-agent: null
@@ -130,3 +130,4 @@ reader / publisher / moderator capabilities.
 ## Handoff log
 - planner 2026-12-10: the integrating code task of requirement 02 (only editor of `src/meta/index.ts` and, after
   T-009, the CLI registry). Assumptions: `--post` takes the Graph post id; `--at` needs an explicit offset.
+- 2026-12-11 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more

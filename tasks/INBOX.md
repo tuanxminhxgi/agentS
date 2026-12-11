@@ -65,50 +65,50 @@ _No open questions._
 
 ## Supervisor decided (15)
 
-- **S-017** · T-010 · question-with-recommendation · confidence medium · ran escalate-human (automatic)
-  escalate-human: T-010: escalated to a human (no notify channel configured; the INBOX shows it)
-  Cannot be undone: escalate-human: a message that was sent cannot be taken back
-- **TR-005** · T-035 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-012
+- **TR-033** · T-039 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-016 already open
   Cannot be undone: an incident record is history
-- **TR-006** · T-036 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-013
+- **TR-034** · T-040 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-017 already open
   Cannot be undone: an incident record is history
-- **TR-007** · T-037 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-014
+- **TR-035** · T-042 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-018 already open
   Cannot be undone: an incident record is history
-- **TR-008** · T-038 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-015
+- **TR-036** · T-043 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-019 already open
   Cannot be undone: an incident record is history
-- **TR-009** · T-039 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-016
+- **TR-037** · T-065 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-038 already open
   Cannot be undone: an incident record is history
-- **TR-010** · T-040 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-017
+- **TR-038** · T-066 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-039 already open
   Cannot be undone: an incident record is history
-- **TR-011** · T-042 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-018
+- **TR-039** · T-067 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-040 already open
   Cannot be undone: an incident record is history
-- **TR-012** · T-043 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-019
+- **TR-040** · T-071 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-041 already open
   Cannot be undone: an incident record is history
-- **TR-013** · T-005 · held-too-long · confidence measured · ran adopt (automatic)
-  T-005: adopt refused, released doing → todo, worktree kept
-  Cannot be undone: a released task cannot go back to waiting-bugs; it restarts from its kept worktree
-- **TR-014** · T-047 · held-too-long · confidence measured · ran adopt (automatic)
-  T-047: adopt refused, released doing → todo, worktree kept
-  Cannot be undone: a released task cannot go back to waiting-bugs; it restarts from its kept worktree
-- **TR-015** · T-065 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-038
+- **TR-041** · T-070 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-045 already open
   Cannot be undone: an incident record is history
-- **TR-016** · T-066 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-039
+- **TR-042** · T-073 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-046 already open
   Cannot be undone: an incident record is history
-- **TR-017** · T-067 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-040
+- **TR-043** · T-078 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-047 already open
   Cannot be undone: an incident record is history
-- **TR-018** · T-071 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-041
+- **TR-044** · B-T011-4 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-044 already open
+  Cannot be undone: an incident record is history
+- **TR-045** · T-011 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-048
+  Cannot be undone: an incident record is history
+- **TR-046** · T-025 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-049
+  Cannot be undone: an incident record is history
+- **TR-047** · T-079 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-050
   Cannot be undone: an incident record is history
 
 ## Policy changed (86)
