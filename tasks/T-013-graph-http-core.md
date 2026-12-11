@@ -1,7 +1,7 @@
 ---
 id: T-013
 title: Add the Graph API HTTP core - typed client, appsecret_proof, retry with backoff, usage-header throttling, fixture fake fetch
-status: todo
+status: doing
 deps: [T-002, T-012]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/meta/http.test.ts test/meta/retry.test.ts test/meta/usage.test.ts test/meta/token.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:03:53.621Z
+owner: worker:w1
+updated: 2026-12-11T10:57:34.860Z
 complexity: M
 tier: standard
 prefer-agent: null
