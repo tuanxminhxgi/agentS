@@ -1,7 +1,7 @@
 ---
 id: T-016
 title: Add post status and permalink reading, and post and page insights with configurable metric names
-status: doing
+status: done
 deps: [T-015]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/meta/status.test.ts test/meta/insights.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-11T11:08:45.097Z
+owner: null
+updated: 2026-12-11T11:12:11.345Z
 complexity: M
 tier: standard
 prefer-agent: null
