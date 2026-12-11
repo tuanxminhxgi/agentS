@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "checked": [
+    "Static reading only: the T-022 diff against the task Contract. No test was run and no edge-case test was written.",
+    "QA stopped after a denied command: ls -d node_modules ../../../node_modules/robots-parser; agentq task tests affected --run"
+  ],
+  "bugs": [],
+  "rerun": []
+}

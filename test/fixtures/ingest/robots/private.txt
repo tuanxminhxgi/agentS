@@ -1,0 +1,3 @@
+# Everyone stays out of /private.
+User-agent: *
+Disallow: /private

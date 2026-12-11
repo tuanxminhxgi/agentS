@@ -128,3 +128,17 @@ fast and bounded. All other ingestion code fetches through this one `PageFetcher
 - planner 2026-12-10: split from requirement 03. Assumptions: robots 5xx/unreachable blocks the host for the run;
   429/503 backs the host off for the run. Owns `test/helpers/fixture-fetch.ts`, which T-028 and T-029 reuse.
   (Ids renumbered by the harness after T-024 was inserted; see "Task id map" in the context pack.)
+- developer 2026-12-11: nothing implemented. Stopped under the rule "a denied command -> log it and stop"; this was my
+  first listing command, a read-only `ls`. Exact denied command:
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-022 && ls src src/ingest src/core test test/helpers test/ingest test/fixtures test/fixtures/ingest node_modules/robots-parser 2>&1; ls tasks | head -50`
+  Left: all of Work; no verify command was run. A rerun can list files with Glob instead of a compound `ls`.
+  Also denied, so the final outcome block is unchecked:
+  `agentq task outcome check --file /home/martin/Desktop/project/agentS/.claude/worktrees/T-022/logs/T-022-final-message.md`
+- developer 2026-12-11 (fix): implemented all Work; typecheck, lint, the 42 tests and `tests affected --run` (no output) exit 0.
+  Added `opts.clock` to `createFixtureFetch` (needed for `delayMs`/`startedAt`). Not covered: private/localhost addresses are
+  not blocked (not in Contract). Denied, so my untracked draft `logs/T-022-final-message.md` remains (do not commit it):
+  `agentq task worktree rm logs/T-022-final-message.md`
+- qa 2026-12-11: stopped after a denied command; QA is incomplete (`ok: false`, no bug filed, no test written or run). Exact command:
+  `ls -d node_modules ../../../node_modules/robots-parser; agentq task tests affected --run`
+  Done: read the diff against the Contract only. Left: all test runs (including `tests affected --run`) and all edge-case tests.
+  Unreproduced leads: raw UTF-8 `Location` headers may be mis-encoded with manual redirects; check that `isAllowed` cannot throw (it is outside the `catch` in `robots.ts`).
