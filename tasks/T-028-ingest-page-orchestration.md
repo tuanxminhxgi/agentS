@@ -1,7 +1,7 @@
 ---
 id: T-028
 title: Add per-page ingestion orchestration - sources to deduped, stored and triaged articles for run and backfill modes
-status: doing
+status: done
 deps: [T-021, T-022, T-023, T-025, T-026, T-027]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/ingest/run.test.ts test/ingest/triage-pending.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w2
-updated: 2026-12-11T20:18:42.614Z
+owner: null
+updated: 2026-12-11T20:19:34.865Z
 complexity: L
 tier: heavy
 domains: []
