@@ -141,3 +141,14 @@ Facebook posts.
 - planner 2026-12-10: split from requirement 02; the only post-creating code path, so `tier: heavy`. Assumptions:
   upload-then-feed flow; ambiguous `/feed` failures stay `pending`; schedule bounds 10 min..30 days + 120 s margin
   in config. DB tests need `TEST_DATABASE_URL` (Q-002).
+- developer 2026-12-11: stopped on a denied command; no code or tests written, no verify line run. Denied:
+  `cat src/meta/usage.ts; sed -n 80,105p src/db/migrations/0001_init.sql; sed -n 225,264p src/core/config/app-schema.ts; sed -n 1,80p test/meta/http.test.ts; env | grep -c TEST_DATABASE_URL; cat src/core/ids.ts; cat .claude/agent-queue.config.json; cat tasks/T-015-*.md | sed -n 1,20p`
+  The `env` part was only an optional check I added; the task does not need it (DB tests skip when the variable is
+  unset), so a rerun that reads files with the Read tool can do the whole task. Left: everything under `## Work`.
+  Also denied afterwards: `mktemp` (for the outcome-block file), so `agentq task outcome check` was not run.
+- developer 2026-12-11: fixed the red verify by implementing the task (30 tests pass, DB ones included). Beyond the Contract: `resetFailed` takes an optional `{ scheduledAt }` so a retry stores its new time; immediate mode records `meta.post.published`.
+  Note for callers: validation runs before the claim, so rerunning an already published key with a now-past time throws `MetaScheduleWindowError` (no call, no duplicate) instead of returning `reused`.
+  Denied after all verify lines had passed: `agentq task outcome check --file logs/T-015-outcome.md`. Stopped there; `logs/T-015-outcome.md` is a leftover of mine, not part of the task, and can be deleted.
+- qa 2026-12-11: added `test/meta/publish.edge.test.ts` (concurrency, `/feed` failure classes, input bounds); 48 tests pass with none skipped, typecheck and lint exit 0, `tests affected --run` exited 0 with no output. No bugs filed; report in `reports/T-015.qa.json`.
+  Decided not a bug: a rerun of a published key with a past time throws `MetaScheduleWindowError` (contract validates before the claim, no call made) - T-018 or later callers should expect it.
+  Left: the verifier's run; `logs/T-015-outcome.md` is still staged and is outside `touches` - drop it before merge.

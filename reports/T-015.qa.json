@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checked": [
+    "schedule.ts, posts.ts and publish.ts diff against the Contract, 'Retry and write safety' and 'Do not'",
+    "task tests plus test/meta/publish.edge.test.ts: 48 passed, none skipped (database tests ran)",
+    "overlapping calls with the same key, first publish and retry of a failed row: one wins, the other gets MetaPublishInProgressError (in-memory store)",
+    "database: 8 concurrent claims give one created row; a retry after a permission error stores the new time with one more successful /feed call",
+    "/feed: exhausted 613 marks failed; 613 then 500, dropped connection, unreadable body and null body keep the row pending with no second /feed call",
+    "upload 500 on every attempt marks failed with a meta.post.failed event; a key of another page makes no call",
+    "bounds: image of maxBytes accepted, one byte over, empty, truncated signature and directory refused before claim or call; caption of 63206 chars accepted",
+    "npm run typecheck and npm run lint exit 0; agentq task tests affected --run exited 0 and printed nothing",
+    "note, not a bug: validation runs before the claim (contract order), so rerunning a published key with a past time throws MetaScheduleWindowError instead of returning reused; no call is made"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/meta/publish.edge.test.ts"
+  ]
+}
