@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "checked": [
+    "read the diff of src/meta/status.ts and src/meta/insights.ts against the task contract and Do not list: no edit to publish.ts, posts.ts, index.ts or the CLI registry; no post_metrics write or direct DB query",
+    "status: grace boundary (exactly the limit, one minute past, configured grace 0 and 60), published post with a slot and missing fields, permission error is not 'deleted'",
+    "refreshPostStatus: deleted clears the permalink, 190 and a reply without is_published leave the row unchanged, another page's row is untouched",
+    "refreshPostStatus with the database store writes scheduled, failed and deleted (TEST_DATABASE_URL set, tests ran and were not skipped)",
+    "insights: malformed post id makes no call, zero and empty-object values are kept, a metric without values is left out, page fallback returns valid series with the range kept, 100/33 on a page throws without fallback",
+    "npx vitest run test/meta/status.test.ts test/meta/insights.test.ts test/meta/status-insights.edge.test.ts: 3 files, 44 tests passed",
+    "npm run typecheck and npm run lint passed with the new test file",
+    "agentq task tests affected --run exited with no output"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/meta/status-insights.edge.test.ts"
+  ]
+}

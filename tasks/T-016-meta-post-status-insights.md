@@ -106,3 +106,13 @@ so a rejected name must be reported, not crash a 50-page collection run.
 ## Handoff log
 - planner 2026-12-10: split from requirement 02. Assumption: "failed" = still unpublished after the grace period.
   Rejected metric names are reported in `unsupported` so a Graph version bump does not stop collection.
+- developer 2026-12-11: added `src/meta/status.ts`, `src/meta/insights.ts`, fixtures and both tests. typecheck, lint and the
+  vitest line pass (27 tests); `agentq task tests affected --run` printed nothing. Decided: unpublished with no slot = `failed`;
+  a reply without `is_published` or an invalid range date throws instead of recording `failed` / all-unsupported.
+  Limits to check on a real page: Meta's 100/33 also covers "no permission" (would read as `deleted`, permalink cleared);
+  any other code 100 (e.g. a range too wide) lists every metric in `unsupported`. Left: T-018 assembles `MetaReader`.
+  Denied command: `mktemp` (only to hold the final message), so `agentq task outcome check` was not run; stopped there.
+- qa 2026-12-11: added `test/meta/status-insights.edge.test.ts`; 44 tests (incl. DB), typecheck and lint pass, `tests affected --run`
+  printed nothing; no bugs filed (`reports/T-016.qa.json`). Left to the verifier: the `verify:` lines as written.
+  Follow-up outside this task (read in code, not tested): `publish.ts` returns `reused` with status `scheduled` for a row that has
+  a `fbPostId` and a slot but is now `failed`/`deleted`, which `refreshPostStatus` can set; decide in T-018 or a new task.

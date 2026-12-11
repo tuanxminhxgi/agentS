@@ -1,0 +1,11 @@
+{
+  "data": [
+    { "name": "post_media_view", "period": "lifetime", "values": [{ "value": 1200 }] },
+    { "name": "post_clicks", "period": "lifetime", "values": [{ "value": 34 }] },
+    {
+      "name": "post_reactions_by_type_total",
+      "period": "lifetime",
+      "values": [{ "value": { "like": 3, "love": 1 } }]
+    }
+  ]
+}

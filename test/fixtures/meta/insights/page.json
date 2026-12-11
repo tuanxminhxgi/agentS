@@ -1,0 +1,22 @@
+{
+  "data": [
+    {
+      "name": "page_media_view",
+      "period": "day",
+      "values": [
+        { "value": 500, "end_time": "2026-01-02T08:00:00+0000" },
+        { "value": 650, "end_time": "2026-01-03T08:00:00+0000" }
+      ]
+    },
+    {
+      "name": "page_post_engagements",
+      "period": "day",
+      "values": [{ "value": 40, "end_time": "2026-01-02T08:00:00+0000" }]
+    },
+    {
+      "name": "page_follows",
+      "period": "day",
+      "values": [{ "value": 900, "end_time": "2026-01-02T08:00:00+0000" }]
+    }
+  ]
+}
