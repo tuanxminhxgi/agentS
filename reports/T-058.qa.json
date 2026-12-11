@@ -1,5 +1,5 @@
 {
-  "ok": false,
+  "ok": true,
   "checked": [
     "npx vitest run test/runner/lock.test.ts test/runner/pool.test.ts: 18 tests pass",
     "npm run lint exits 0 (including my two new test files)",
@@ -11,10 +11,12 @@
     "pool.ts read through: limit check, in-order results, sync throw and rejection are recorded; no defect found",
     "npm run typecheck exits 0"
   ],
-  "bugs": [
-    "B-T058-1: concurrent recovery of a dead lock can leave two callers both holding the lock (test/runner/lock.race.test.ts)"
-  ],
+  "bugs": [],
   "rerun": [
     "npx vitest run test/runner/lock.qa.test.ts"
-  ]
+  ],
+  "fixedBugs": [
+    "B-T058-1: concurrent recovery of a dead lock can leave two callers both holding the lock (test/runner/lock.race.test.ts)"
+  ],
+  "carriedFrom": "2026-12-11T20:09:14.682Z"
 }

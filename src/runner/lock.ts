@@ -1,5 +1,5 @@
-import { createHash, randomBytes } from 'node:crypto';
-import { link, mkdir, open, readFile, rename, stat, unlink } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { mkdir, open, readFile, stat, unlink } from 'node:fs/promises';
 import os from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 
@@ -99,23 +99,34 @@ export async function acquireRunLock(path: string, opts: AcquireRunLockOptions =
       if (errorCode(error) !== 'EEXIST') throw error;
     }
 
-    const raw = await readIfExists(path);
-    if (raw === null) continue; // released between our create and our read: try again
-    const existing = parseHolder(raw);
+    // Judge once without the guard so a live holder is reported cheaply and a fresh lock is never touched.
+    if ((await judge(path)) === 'gone') continue; // released between our create and our read: try again
 
-    if (existing !== null) {
-      if (existing.hostname !== hostname || isAlive(existing.pid)) throw new RunLockHeldError(existing);
-    } else {
-      // Unreadable: a holder may be between `open` and `write`, so only an old file counts as abandoned.
-      const mtimeMs = await mtimeOf(path);
-      if (mtimeMs === null) continue;
-      if (now().getTime() - mtimeMs <= staleAfterMs) throw new RunLockHeldError(null);
-    }
-
-    await removeStale(path, raw);
+    // Recovery is serialised by a guard file: judge again under the guard, then remove. Inside the guard
+    // nobody else removes a lock, and nobody can create one while the file exists, so the file we remove
+    // is exactly the one we just judged stale - a live lock never disappears.
+    await withRecoveryGuard(path, async () => {
+      if ((await judge(path)) === 'stale') await unlinkIfExists(path);
+    });
   }
 
   throw new RunLockHeldError(null);
+
+  /** 'gone': no lock file. 'stale': abandoned. Throws RunLockHeldError when someone legitimately holds it. */
+  async function judge(file: string): Promise<'gone' | 'stale'> {
+    const raw = await readIfExists(file);
+    if (raw === null) return 'gone';
+    const existing = parseHolder(raw);
+    if (existing !== null) {
+      if (existing.hostname !== hostname || isAlive(existing.pid)) throw new RunLockHeldError(existing);
+      return 'stale';
+    }
+    // Unreadable: a holder may be between `open` and `write`, so only an old file counts as abandoned.
+    const mtimeMs = await mtimeOf(file);
+    if (mtimeMs === null) return 'gone';
+    if (now().getTime() - mtimeMs <= staleAfterMs) throw new RunLockHeldError(null);
+    return 'stale';
+  }
 }
 
 function createLock(lockPath: string, body: string): RunLock {
@@ -136,28 +147,49 @@ function createLock(lockPath: string, body: string): RunLock {
   };
 }
 
+const GUARD_STALE_MS = 30_000;
+const GUARD_WAIT_MS = 5_000;
+const GUARD_POLL_MS = 5;
+
 /**
- * Removes the stale lock we just judged abandoned. The file is renamed away first (atomic, so only one
- * of several racing recoverers succeeds) and its content is checked: if it is not what we judged stale,
- * we grabbed a fresh lock by mistake and put it back.
+ * Runs `fn` while holding `<lock>.recover`, created exclusively (`wx`), so at most one caller at a time
+ * removes a stale lock. The guard only lives for a few file operations; one left behind by a crash is
+ * removed once it is older than GUARD_STALE_MS. If it stays busy for GUARD_WAIT_MS we give up and report
+ * the lock as held.
  */
-async function removeStale(lockPath: string, judgedRaw: string): Promise<void> {
-  const aside = `${lockPath}.stale-${process.pid}-${randomBytes(4).toString('hex')}`;
-  try {
-    await rename(lockPath, aside);
-  } catch (error) {
-    if (errorCode(error) === 'ENOENT') return; // someone else recovered it first
-    throw error;
-  }
-  const moved = await readIfExists(aside);
-  if (moved !== judgedRaw) {
+async function withRecoveryGuard(lockPath: string, fn: () => Promise<void>): Promise<void> {
+  const guardPath = `${lockPath}.recover`;
+  const deadline = Date.now() + GUARD_WAIT_MS;
+  let spins = 0;
+  for (;;) {
     try {
-      await link(aside, lockPath); // no-overwrite restore
+      await (await open(guardPath, 'wx')).close();
+      break;
     } catch (error) {
       if (errorCode(error) !== 'EEXIST') throw error;
     }
+    const mtimeMs = await mtimeOf(guardPath);
+    if (mtimeMs !== null && Date.now() - mtimeMs > GUARD_STALE_MS) await unlinkIfExists(guardPath);
+    else if (Date.now() > deadline) throw new RunLockHeldError(null);
+    else {
+      // The guard is normally held for well under a millisecond: yield first, back off only if it lingers.
+      spins += 1;
+      await new Promise<void>((resolve) => (spins < 50 ? setImmediate(resolve) : setTimeout(resolve, GUARD_POLL_MS)));
+    }
   }
-  await unlink(aside).catch(() => undefined);
+  try {
+    await fn();
+  } finally {
+    await unlinkIfExists(guardPath);
+  }
+}
+
+async function unlinkIfExists(file: string): Promise<void> {
+  try {
+    await unlink(file);
+  } catch (error) {
+    if (errorCode(error) !== 'ENOENT') throw error;
+  }
 }
 
 async function readIfExists(file: string): Promise<string | null> {
