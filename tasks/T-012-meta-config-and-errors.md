@@ -1,7 +1,7 @@
 ---
 id: T-012
 title: Add the meta config section and typed Graph API error mapping
-status: doing
+status: done
 deps: [T-003]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/core/config-meta.test.ts test/meta/errors.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-11T01:29:01.818Z
+owner: null
+updated: 2026-12-11T10:57:32.982Z
 complexity: M
 tier: standard
 prefer-agent: null
