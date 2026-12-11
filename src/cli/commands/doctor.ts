@@ -1,10 +1,8 @@
 import { resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 
-import { sql } from 'kysely';
-
 import { loadConfig } from '../../core/config/index.js';
-import { createDb, type Db } from '../../db/connection.js';
+import { createDb, pingDb, type Db } from '../../db/connection.js';
 import { pendingMigrations } from '../../db/migrate.js';
 import type { CliCommand, CliIo } from './index.js';
 
@@ -94,7 +92,7 @@ async function checkDatabase(
   try {
     db = makeDb(url);
     try {
-      await withTimeout(sql`select 1`.execute(db));
+      await withTimeout(pingDb(db));
     } catch (error) {
       return [
         {
