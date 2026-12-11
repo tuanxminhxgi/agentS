@@ -44,10 +44,11 @@ describe.skipIf(!hasTestDb())('migrations', () => {
     return rows.map((row) => row.table_name);
   };
 
-  it('applies 0001_init once to an empty schema', async () => {
+  it('applies every migration once to an empty schema', async () => {
     await withEmptySchema(async (db, schema) => {
-      expect(await pendingMigrations(db)).toEqual(['0001_init']);
-      expect(await migrateToLatest(db)).toEqual({ applied: ['0001_init'] });
+      const all = ['0001_init', '0002_ingest'];
+      expect(await pendingMigrations(db)).toEqual(all);
+      expect(await migrateToLatest(db)).toEqual({ applied: all });
       expect(await tablesIn(db, schema)).toEqual(expect.arrayContaining(TABLES));
       expect(await migrateToLatest(db)).toEqual({ applied: [] });
       expect(await pendingMigrations(db)).toEqual([]);

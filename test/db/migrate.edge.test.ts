@@ -34,6 +34,11 @@ const COLUMNS: Record<string, Record<string, string>> = {
     settings: "jsonb ='{}'::jsonb",
     enabled: 'bool =true',
     created_at: NOW,
+    etag: 'text null',
+    last_modified: 'text null',
+    last_fetched_at: 'timestamptz null',
+    last_status: 'text null',
+    last_error: 'text null',
   },
   articles: {
     id: ID,
@@ -51,6 +56,21 @@ const COLUMNS: Record<string, Record<string, string>> = {
     fingerprint: 'text null',
     triage: 'jsonb null',
     fetched_at: NOW,
+    origin: "text ='run'::text",
+    triage_status: "text ='pending'::text",
+    triaged_at: 'timestamptz null',
+    relevance: 'int2 null',
+    timeliness: 'text null',
+  },
+  ingest_seen: {
+    id: ID,
+    page_id: 'text',
+    url_hash: 'text',
+    url: 'text',
+    outcome: 'text',
+    reason: 'text null',
+    article_id: 'int8 null',
+    created_at: NOW,
   },
   briefs: {
     id: ID,
@@ -177,7 +197,7 @@ describe('migrate module without a database', () => {
   });
 });
 
-describe.skipIf(!hasTestDb())('0001_init against the context pack', () => {
+describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
   let testDb: Awaited<ReturnType<typeof withTestDb>>;
 
   beforeAll(async () => {
@@ -217,7 +237,7 @@ describe.skipIf(!hasTestDb())('0001_init against the context pack', () => {
     expect(actual).toEqual(COLUMNS);
   });
 
-  it('has the listed primary, unique and foreign keys and the kind check', async () => {
+  it('has the listed primary, unique and foreign keys and checks', async () => {
     const { rows } = await sql<{ def: string }>`
       select r.relname || ': ' || pg_get_constraintdef(c.oid) as def
       from pg_constraint c
@@ -247,6 +267,13 @@ describe.skipIf(!hasTestDb())('0001_init against the context pack', () => {
         'posts: FOREIGN KEY (draft_id) REFERENCES drafts(id)',
         'post_metrics: FOREIGN KEY (post_id) REFERENCES posts(id)',
         "sources: CHECK ((kind = ANY (ARRAY['rss'::text, 'sitemap'::text, 'html'::text])))",
+        'ingest_seen: UNIQUE (page_id, url_hash)',
+        'ingest_seen: FOREIGN KEY (article_id) REFERENCES articles(id)',
+        "articles: CHECK ((origin = ANY (ARRAY['run'::text, 'backfill'::text])))",
+        "articles: CHECK ((triage_status = ANY (ARRAY['pending'::text, 'done'::text, 'failed'::text])))",
+        'articles: CHECK (((relevance >= 0) AND (relevance <= 10)))',
+        "articles: CHECK ((timeliness = ANY (ARRAY['timely'::text, 'evergreen'::text])))",
+        "ingest_seen: CHECK ((outcome = ANY (ARRAY['inserted'::text, 'duplicate'::text, 'skipped'::text])))",
       ].sort(),
     );
   });
@@ -264,6 +291,10 @@ describe.skipIf(!hasTestDb())('0001_init against the context pack', () => {
     expect(indexed).toContain('page_state (page_id)');
     expect(indexed).toContain('events (page_id, created_at)');
     expect(indexed).toContain('events (type, created_at)');
+    expect(indexed).toContain('ingest_seen (page_id)');
+    expect(indexed).toContain('articles (page_id, triage_status)');
+    expect(indexed).toContain('articles (page_id, published_at)');
+    expect(indexed).toContain('articles (page_id, fetched_at)');
   });
 
   it('round-trips a row of every table through the Database types', async () => {
@@ -341,14 +372,14 @@ describe.skipIf(!hasTestDb())('0001_init against the context pack', () => {
 
       await expect(migrateToLatest(db)).rejects.toThrow(/0001_init.*already exists/);
       expect(await tablesIn(db, schema)).toEqual(['events']);
-      expect(await pendingMigrations(db)).toEqual(['0001_init']);
+      expect(await pendingMigrations(db)).toEqual(['0001_init', '0002_ingest']);
     });
   });
 
-  it('applies the migration once when two runners start together', async () => {
+  it('applies each migration once when two runners start together', async () => {
     await withEmptySchema(async (db) => {
       const results = await Promise.all([migrateToLatest(db), migrateToLatest(db)]);
-      expect(results.flatMap((result) => result.applied)).toEqual(['0001_init']);
+      expect(results.flatMap((result) => result.applied)).toEqual(['0001_init', '0002_ingest']);
     });
   });
 
@@ -363,7 +394,7 @@ describe.skipIf(!hasTestDb())('0001_init against the context pack', () => {
   it('entry point prints the applied names, then that nothing is pending', async () => {
     await withEmptySchema(async (db, schema) => {
       const first = await runEntryPoint(urlFor(schema));
-      expect(first).toMatchObject({ code: 0, stdout: 'applied: 0001_init' });
+      expect(first).toMatchObject({ code: 0, stdout: 'applied: 0001_init, 0002_ingest' });
       const second = await runEntryPoint(urlFor(schema));
       expect(second).toMatchObject({ code: 0, stdout: 'no pending migrations' });
       expect(await tablesIn(db, schema)).toEqual(Object.keys(COLUMNS).sort());

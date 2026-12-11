@@ -133,3 +133,10 @@ the content pipeline (requirement 04) can filter on. All of it stays strictly pe
 ## Handoff log
 - planner 2026-12-10: split from requirement 03. Assumptions: `ingest_seen` table for handled URLs; denormalised
   triage columns; no migration gate (config rule is empty). DB tests need `TEST_DATABASE_URL` (Q-002).
+- developer 2026-12-11: stopped on a denied command, no code or tests written or run. Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-021 && printenv TEST_DATABASE_URL | sed -E 's#//[^@]*@#//***@#'; ls node_modules | head -3; git log --oneline -3`
+  It was only my own environment probe, not a `verify:` line; whether the verify lines are allowed was not tried. All of the Contract is left to do.
+  Also denied: `agentq task outcome check --file logs/T-021-outcome.md`, so the outcome block is unchecked. The allow-list may need a look, as `verify:` also uses `agentq`.
+  For the next run: `test/db/migrate.edge.test.ts` (outside `touches`) also pins the `0001_init`-only migration list, columns and constraints, so it needs updating with `0002_ingest`; `migrate.test.ts` lines 47-53 do too.
+- developer 2026-12-11 (retry): implemented the Contract; typecheck, lint, 59 DB tests (6 files) and `agentq task tests affected --run` pass. Added `migrate.edge.test.ts` to `touches` (it pinned the `0001_init`-only schema). `disabled` counts rows newly switched off, `updated` every listed url that already existed. Stray `logs/T-021-outcome.md` can be deleted.
+- qa 2026-12-11: added `test/db/ingest-repositories.edge.test.ts` (edge cases, plus 0002 over existing 0001 rows); with the task's DB tests 34 pass, none skipped; typecheck, lint and `agentq task tests affected --run` are clean. No bugs filed; report in `reports/T-021.qa.json`.
+  Left: the verifier runs `verify:`. Note for T-028 (by design of the DB changes, not a bug): `source_id` and `article_id` are not checked to belong to the same page, so the caller must pass this page's ids.

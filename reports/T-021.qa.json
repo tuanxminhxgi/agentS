@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "checked": [
+    "0002_ingest.sql against the context pack 'DB changes' and against schema.ts (read), including ingest_seen in PAGE_OWNED_TABLES",
+    "sources, articles and ingest_seen repository signatures and page filters against the Contract (read)",
+    "new tests: re-listing a disabled source keeps id and fetch state; a rejected spec rolls back the whole sync; failed fetch keeps validators and the next ok fetch clears the error",
+    "new tests: every article field is stored and a repeat insert does not overwrite; concurrent inserts of one hash insert once; zero count; `since` is inclusive",
+    "new tests: relevance bounds 0, 10 and -1; non-ASCII triage text; unknown article id throws; markSeen keeps articleId and pages are independent; empty hash list runs no query",
+    "new test: 0002_ingest applied over existing 0001 rows gives the defaults",
+    "npx vitest run on ingest-repositories.edge, ingest-repositories, migrate and query-boundary tests: 34 passed, none skipped",
+    "npm run typecheck, npm run lint and agentq task tests affected --run: no errors"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/db/ingest-repositories.edge.test.ts"]
+}

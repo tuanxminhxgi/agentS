@@ -34,6 +34,11 @@ export interface SourcesTable {
   settings: ColumnType<unknown, string | undefined, string>;
   enabled: Generated<boolean>;
   created_at: CreatedAt;
+  etag: string | null;
+  last_modified: string | null;
+  last_fetched_at: NullableTimestamp;
+  last_status: string | null;
+  last_error: string | null;
 }
 
 export interface ArticlesTable {
@@ -52,6 +57,22 @@ export interface ArticlesTable {
   fingerprint: string | null;
   triage: ColumnType<unknown, string | null | undefined, string | null>;
   fetched_at: CreatedAt;
+  origin: Generated<'run' | 'backfill'>;
+  triage_status: Generated<'pending' | 'done' | 'failed'>;
+  triaged_at: NullableTimestamp;
+  relevance: number | null;
+  timeliness: 'timely' | 'evergreen' | null;
+}
+
+export interface IngestSeenTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  url_hash: string;
+  url: string;
+  outcome: 'inserted' | 'duplicate' | 'skipped';
+  reason: string | null;
+  article_id: string | null;
+  created_at: CreatedAt;
 }
 
 export interface BriefsTable {
@@ -128,6 +149,7 @@ export interface Database {
   posts: PostsTable;
   post_metrics: PostMetricsTable;
   events: EventsTable;
+  ingest_seen: IngestSeenTable;
 }
 
 /** Tables whose rows always belong to one page. `events` is left out: its page_id is nullable. */
@@ -140,6 +162,7 @@ export const PAGE_OWNED_TABLES = [
   'reviews',
   'posts',
   'post_metrics',
+  'ingest_seen',
 ] as const;
 
 export type PageOwnedTable = (typeof PAGE_OWNED_TABLES)[number];
