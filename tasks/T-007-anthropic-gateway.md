@@ -1,7 +1,7 @@
 ---
 id: T-007
 title: Add the Anthropic SDK gateway - per-role model, prompt caching, stop_reason handling, usage written to events
-status: todo
+status: waiting-bugs
 deps: [T-005, T-006]
 gate: none
 verify:
@@ -10,23 +10,25 @@ verify:
   - npx vitest run test/llm/anthropic-gateway.test.ts test/llm/events-usage-recorder.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T15:53:34.268Z
+owner: worker:w3
+updated: 2026-12-11T10:56:54.526Z
 complexity: M
 tier: standard
 domains: []
 risk: medium
 touches:
-  - src/llm/anthropic.ts
-  - src/llm/anthropic-client.ts
-  - src/llm/events-usage-recorder.ts
-  - src/llm/index.ts
-  - test/llm/anthropic-gateway.test.ts
-  - test/llm/events-usage-recorder.test.ts
-  - test/fixtures/llm/message-tool-use.json
-  - test/fixtures/llm/message-refusal.json
-  - test/fixtures/llm/message-max-tokens.json
-  - test/fixtures/llm/message-invalid-input.json
+  - "src/llm/anthropic.ts"
+  - "src/llm/anthropic-client.ts"
+  - "src/llm/events-usage-recorder.ts"
+  - "src/llm/index.ts"
+  - "test/llm/anthropic-gateway.test.ts"
+  - "test/llm/events-usage-recorder.test.ts"
+  - "test/fixtures/llm/message-tool-use.json"
+  - "test/fixtures/llm/message-refusal.json"
+  - "test/fixtures/llm/message-max-tokens.json"
+  - "test/fixtures/llm/message-invalid-input.json"
+  - "test/llm/anthropic-gateway-max-tokens.test.ts"
+  - "test/llm/anthropic-gateway.edge.test.ts"
 locks: []
 blocked-on: []
 revise-for: []
