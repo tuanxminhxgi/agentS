@@ -91,7 +91,13 @@ function articleArea(document: Document): Element | null {
   if (around) return around;
   const articles = document.querySelectorAll('article');
   // Several `article` elements away from the heading are teaser cards.
-  return document.querySelector('main') ?? (articles.length === 1 ? (articles[0] ?? null) : null);
+  const found =
+    document.querySelector('main') ?? (articles.length === 1 ? (articles[0] ?? null) : null);
+  if (found) return found;
+  // A plain layout: the box that holds the heading, a `header` around it being part of the story.
+  let box = heading?.parentElement ?? null;
+  if (box?.matches('header')) box = box.parentElement;
+  return box && box !== document.body && box !== document.documentElement ? box : null;
 }
 
 /** An `article` inside the area is a card or a comment, unless most of the area's text is in it. */

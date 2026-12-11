@@ -2,15 +2,16 @@
   "ok": false,
   "checked": [
     "Read src/ingest/url.ts and src/ingest/extract.ts against the T-025 Contract and Do not list; jsdom is built without runScripts or resources",
-    "npx vitest run test/ingest/url.test.ts test/ingest/extract.test.ts extract.qa.test.ts extract.bug-date-area.test.ts: 4 files, 32 passed (B-T025-1 fix confirmed)",
+    "npx vitest run test/ingest/url.test.ts test/ingest/extract.test.ts extract.qa.test.ts extract.bug-date-area.test.ts extract.qa-probe.test.ts: 5 files, 34 passed (B-T025-1 and B-T025-2 fixes confirmed)",
     "npm run typecheck and npm run lint: exit 0",
     "agentq task tests affected --run: exit 0, no output",
     "extract.qa.test.ts edge cases: minTextChars boundary, NFC, broken JSON-LD, pre-1995 fall-through, body-text date, empty canonical, hint.title, URL idempotence, encoded tracking name",
-    "New probe: a page whose h1 sits in no article/main element loses a time element and a header-held date label (B-T025-2, 2 failing tests)"
+    "New probe after the B-T025-2 fix: on a plain layout (no article/main) where the h1 is a child of the page wrapper, a site header's date label or time element becomes publishedAt (B-T025-3, 2 failing tests in extract.qa-probe2.test.ts)"
   ],
-  "bugs": ["B-T025-2"],
+  "bugs": ["B-T025-3"],
   "rerun": [
     "npx vitest run test/ingest/extract.qa.test.ts",
-    "npx vitest run test/ingest/extract.bug-date-area.test.ts"
+    "npx vitest run test/ingest/extract.bug-date-area.test.ts",
+    "npx vitest run test/ingest/extract.qa-probe.test.ts"
   ]
 }
