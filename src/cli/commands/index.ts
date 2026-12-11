@@ -10,4 +10,8 @@ export interface CliCommand {
   run(args: string[], io: CliIo): Promise<number>;
 }
 
-export const commands: Record<string, CliCommand> = {};
+import { doctorCommand } from './doctor.js';
+
+export const commands: Record<string, CliCommand> = {
+  doctor: doctorCommand,
+};

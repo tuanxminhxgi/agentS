@@ -94,3 +94,26 @@ field. This is the requirement's main acceptance check.
 ## Handoff log
 - planner 2026-12-10: split from requirement 01. `--database-url-env` and `--search-path` exist so the test can aim
   doctor at the per-test schema without touching the dev database.
+- developer 2026-12-11: added `src/cli/commands/doctor.ts` (`runDoctor`, `doctorCommand`), registered `doctor` in
+  `src/cli/commands/index.ts`, and wrote `test/cli/doctor.test.ts` (6 tests; the 2 DB-backed ones ran against
+  `TEST_DATABASE_URL` and passed).
+- developer decision: `runDoctor` takes one extra optional field, `databaseUrlEnv` (default `DATABASE_URL`), because the
+  contract had no way to pass `--database-url-env` into the DB check. Config failures print one indented line per issue.
+  Usage errors return 2. Connection details print host:port/db and the pg error code only, never the URL.
+- verify: `npm run typecheck` and `npm run lint` exit 0; `npx vitest run test/cli/doctor.test.ts` 6/6 passed.
+  `agentq task tests affected --run` completed with no output. The no-flag `agentq task tests affected` was denied by
+  the allow-list, so I could not list the affected tests; the verifier should re-run the line.
+- left: nothing in scope. No migrations were run. Verifier to confirm the `agentq task tests affected --run` line.
+  Denied by the allow-list (not retried): `agentq task tests affected` and `agentq task outcome check --file logs/T-009-outcome.md`.
+- qa 2026-12-11: added `test/cli/doctor.{edge,hang,password}.test.ts`; typecheck, lint, edge, task and main tests pass.
+  Filed B-T009-1 (high: hangs on a silent DB server) and B-T009-2 (medium: password printed with an unencoded `/`);
+  their repro tests fail on purpose. Output padding differs from the contract's example; cosmetic, no bug.
+- left: fix both bugs. No `verify:` line was left unrun; `tests affected --run` printed nothing and predates the split.
+- developer 2026-12-11 (bug fix): B-T009-2 fixed in `describeTarget`: a database name holding `/` or `@` is an invalid URL,
+  so the password is never printed. B-T009-1 fixed in `checkDatabase`: `db.destroy()` is raced against a 2 s timeout
+  (`CLOSE_TIMEOUT_MS`), because `pool.end()` waits for the connection still being opened. `main` calls `process.exit`, so
+  the abandoned socket does not block the CLI. `connectionTimeoutMillis` in `src/db/connection.ts` was not added (outside touches).
+- verify: `doctor.hang`, `doctor.password`, `doctor.edge`, `doctor.test` all pass (13/13, DB-backed cases ran);
+  `npm run typecheck` and `npm run lint` exit 0. Repro tests were not edited.
+- left: `agentq task tests affected --run` printed nothing again, so it is unverified; the verifier should re-run it.
+  Denied by the allow-list (not retried): `agentq task outcome check --file logs/T-009-developer-outcome.md`. The outcome block is in that file, unchecked.
