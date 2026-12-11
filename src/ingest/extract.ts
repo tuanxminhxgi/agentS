@@ -106,6 +106,17 @@ function isCard(element: Element, area: Element): boolean {
   return element.matches('article') && length(element) <= length(area) / 2;
 }
 
+/**
+ * On a plain layout (no `article`/`main` around the heading) the area is the page wrapper, which also
+ * holds the site's `header`: one that comes before the heading without holding it is not the story's.
+ */
+function isSiteHeader(element: Element, area: Element): boolean {
+  if (!element.matches('header') || area.closest('article, main')) return false;
+  const heading = area.querySelector('h1');
+  if (!heading || element.contains(heading)) return false;
+  return Boolean(element.compareDocumentPosition(heading) & element.DOCUMENT_POSITION_FOLLOWING);
+}
+
 /** Looks at the element and its ancestors below the article area (or the body). */
 function isForeign(element: Element, area: Element | null): boolean {
   const within = area?.contains(element) ? area : null;
@@ -116,6 +127,7 @@ function isForeign(element: Element, area: Element | null): boolean {
     if (node.matches('footer') && !(within && node.closest('article'))) return true;
     // Outside the article, `header` is the site's.
     if (within ? isCard(node, within) : node.matches('header')) return true;
+    if (within && isSiteHeader(node, within)) return true;
   }
   return false;
 }
