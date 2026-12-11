@@ -1,0 +1,20 @@
+{
+  "id": "msg_fixture_refusal",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-fixture-model",
+  "content": [
+    {
+      "type": "text",
+      "text": "I cannot help with that request."
+    }
+  ],
+  "stop_reason": "refusal",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 110,
+    "output_tokens": 9,
+    "cache_creation_input_tokens": null,
+    "cache_read_input_tokens": null
+  }
+}

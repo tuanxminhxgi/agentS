@@ -1,0 +1,25 @@
+{
+  "id": "msg_fixture_tool_use",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-fixture-model",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_fixture_tool_use",
+      "name": "caption",
+      "input": {
+        "headline": "Example headline",
+        "caption": "An example caption for a made-up page."
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 120,
+    "output_tokens": 45,
+    "cache_creation_input_tokens": 300,
+    "cache_read_input_tokens": 2048
+  }
+}

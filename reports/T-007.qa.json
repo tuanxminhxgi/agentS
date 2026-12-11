@@ -1,0 +1,17 @@
+{
+  "ok": false,
+  "checked": [
+    "diff of src/llm/{anthropic-client,anthropic,events-usage-recorder,index}.ts, the four fixtures and both task test files against the T-007 contract, Do not list and tasks/_context/foundation-llm.md",
+    "task tests plus new edge tests: 3 files, 33 passed, none skipped (DB recorder tests included)",
+    "npm run typecheck and npm run lint exit 0; agentq task tests affected --run exits 0 with no output",
+    "edges: empty prefix/system omitted, prefix without system, end_turn/pause_turn/stop_sequence/null without a tool call, concurrent calls recorded per role and model, no log lines at info on success",
+    "real SDK client over a stubbed fetch: request body equals buildMessageParams, API key sent, 429 retried twice then one record, 400 not retried",
+    "large max_tokens through the real client: 21000 is sent, 32000 and 64000 are not (B-T007-1)",
+    "not checked: the request against the live API"
+  ],
+  "bugs": ["B-T007-1"],
+  "rerun": [
+    "npx vitest run test/llm/anthropic-gateway.edge.test.ts",
+    "npx vitest run test/llm/anthropic-gateway-max-tokens.test.ts"
+  ]
+}

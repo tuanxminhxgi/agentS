@@ -1,0 +1,25 @@
+{
+  "id": "msg_fixture_max_tokens",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-fixture-model",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_fixture_max_tokens",
+      "name": "caption",
+      "input": {
+        "headline": "Example headline",
+        "caption": "An example caption that was cut"
+      }
+    }
+  ],
+  "stop_reason": "max_tokens",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 120,
+    "output_tokens": 4096,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2048
+  }
+}

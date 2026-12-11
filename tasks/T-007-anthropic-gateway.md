@@ -119,3 +119,17 @@ config, caches the stable page-profile prefix so 50 pages × several calls a day
 ## Handoff log
 - planner 2026-12-10: split from requirement 01. The SDK retries 429/5xx itself (maxRetries 2), and the gateway
   only maps the final error. `createLlmGateway` refuses `claude-code` until Q-003/T-010.
+- developer 2026-12-11: stopped on a denied command, no code written. Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-007 && git ls-files test eslint.config.js tsconfig.json vitest.config.ts && ls node_modules/@anthropic-ai/sdk node_modules/@anthropic-ai/sdk/resources/messages`
+  Reason given: `node_modules` resolves to `/home/martin/Desktop/project/agentS/node_modules`, outside the session's working directories. No workaround tried.
+  Read so far: `src/llm/*` (reuse `interpretReply`, `outcomeOf`, `toToolDefinition`, `modelForRole`), `appendEvent`, `readSecret`, logger. Left: all of Work and every verify command.
+  Next attempt, if the same limit applies: do not list `node_modules`; import the SDK's exported types and let `npm run typecheck` check the names (not yet tried).
+  Also denied ("This command requires approval"), so the outcome block is unchecked: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-007 && agentq task outcome check --file logs/T-007-developer-outcome.md`
+- developer 2026-12-11: fixed the red (nothing implemented): gateway, client, events recorder, factory, fixtures and tests written; all four verify commands exit 0 (22 tests; `tests affected` printed nothing). SDK type names checked by `typecheck`; the request shape was not tried against the live API. `anthropic-gateway.test.ts` has one `eslint-disable` to import the SDK's error classes.
+  Denied, not retried: `rm logs/T-007-developer-outcome.md`. That file is a stale scratch note from the first turn ("not implemented"); delete it, do not commit it.
+- qa 2026-12-11: added `test/llm/anthropic-gateway.edge.test.ts` and `anthropic-gateway-max-tokens.test.ts`; task + edge tests 33 passed, typecheck, lint and `tests affected --run` exit 0. Filed B-T007-1 (max_tokens above ~21,333 is never sent), so `reports/T-007.qa.json` is `ok: false`.
+  Not filed: a failing `recorder.record` in the `finally` replaces the result or typed error (read from code; contract is silent, the fake does the same). The installed SDK sent the key as `Authorization: Bearer`, not `x-api-key`; not tried live.
+  Left: fix B-T007-1; `logs/T-007-developer-outcome.md` is still staged and should not be committed.
+- developer 2026-12-11: fixed B-T007-1: `createAnthropicClient` now always passes a timeout (default 30 min, the SDK's estimate for 64,000 tokens; `timeoutMs` overrides). Trade-off: a hung call now waits 30 min per attempt, not 10.
+  typecheck, lint, the task, edge and repro tests (36 passed) and `tests affected --run` exit 0. Left: nothing in code; the live API is still untried.
+  `logs/T-007-developer-outcome.md` now holds this run's outcome instead of the stale note; it is still a scratch file, not to be committed.
+  Denied ("This command requires approval"), so the outcome block is unchecked: `agentq task outcome check --file logs/T-007-developer-outcome.md`
