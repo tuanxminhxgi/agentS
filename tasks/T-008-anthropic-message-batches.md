@@ -1,7 +1,7 @@
 ---
 id: T-008
 title: Add Message Batches to the Anthropic gateway - submit, poll, collect typed per-item results with usage
-status: doing
+status: done
 deps: [T-007]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/llm/anthropic-batches.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w3
-updated: 2026-12-11T10:59:39.406Z
+owner: null
+updated: 2026-12-11T11:02:53.808Z
 complexity: M
 tier: standard
 domains: []
