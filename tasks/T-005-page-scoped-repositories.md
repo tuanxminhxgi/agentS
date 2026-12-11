@@ -1,7 +1,7 @@
 ---
 id: T-005
 title: Add page-scoped repositories for pages, page_state and events, plus a guard against cross-page queries
-status: doing
+status: done
 deps: [T-004]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/db/repositories.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-11T01:22:54.957Z
+owner: null
+updated: 2026-12-11T01:24:19.511Z
 complexity: M
 tier: standard
 domains: []
