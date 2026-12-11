@@ -1,0 +1,7 @@
+{
+  "data": [{ "id": "1000000000000001" }, { "id": "1000000000000002" }],
+  "paging": {
+    "cursors": { "after": "cursor-1" },
+    "next": "https://graph.facebook.com/v24.0/me/accounts?access_token=EAAB-FAKE-SYSTEM-TOKEN-000000&after=cursor-1"
+  }
+}

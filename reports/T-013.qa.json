@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "checked": [
+    "Diff of src/meta/{token,retry,usage,http}.ts and test/helpers/graph-fake.ts read against the task Goal, Contract and Do not sections",
+    "npx vitest run on the four task test files plus test/meta/http-edges.test.ts: 5 files, 64 tests passed",
+    "npm run lint and npm run typecheck exit 0, including the new QA test file",
+    "agentq task tests affected --run exited 0 and printed nothing, so it is not evidence that any test ran",
+    "Edge cases added: requests accepted by the real Request constructor (GET, multipart, url-encoded, DELETE); timeout abort; no repeat of POST or DELETE after a lost answer; non-JSON 502 retried; token and proof scrubbed after the last retry; usage headers on error responses; log line on fetch failure; paging with a stuck cursor, maxItems 0 and a failing later page; maxAttempts 1; wait equal to and above maxWaitMs",
+    "Do not list: the diff reads no META_* variables, touches no DB, does not edit src/meta/errors.ts or src/meta/index.ts, and getPaged does not follow paging.next"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/meta/http-edges.test.ts"
+  ]
+}

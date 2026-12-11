@@ -1,0 +1,8 @@
+{
+  "error": {
+    "message": "Malformed access token EAAB-FAKE-SYSTEM-TOKEN-000000 (secret fake-app-secret-000000)",
+    "type": "OAuthException",
+    "code": 190,
+    "fbtrace_id": "AFAKE0000000190"
+  }
+}

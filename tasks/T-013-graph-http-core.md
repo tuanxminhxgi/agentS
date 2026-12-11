@@ -141,3 +141,10 @@ us. Every Graph call in T-014..T-017 goes through it, and their tests use its fi
 - planner 2026-12-10: split from requirement 02 as the HTTP core. `PageTokenProvider` is defined here so T-014,
   T-015 and T-017 can run in parallel with fake providers. Assumptions: injected fetch instead of msw/nock; `/feed`
   retries rate limits only; bearer header instead of `access_token` in the URL.
+- developer 2026-12-11: added `token.ts`, `retry.ts`, `usage.ts`, `http.ts`, the fake fetch, fixtures and 4 test files; typecheck, lint and the 50 tests pass; `agentq task tests affected --run` printed nothing.
+  Decided: the governor keeps a deadline (extra optional `now` dep), so a long block expires by itself; a block over `maxWaitMs` is not retried; an unreadable 2xx body or a list without `data` is transient; a `path` with `?`/`#` throws `TypeError`.
+  For T-014..T-017: through `GraphClient` an unmatched `graphFake` route shows as `MetaTransientError` (check `calls`); the governor is per client, so one page's throttle delays all pages that share it. Left: verifier to run `verify:`.
+  Denied, so the outcome block is unchecked: `agentq task outcome check --file logs/T-013-outcome.md`.
+- qa 2026-12-11: added `test/meta/http-edges.test.ts` (14 tests); 64 tests, lint and typecheck pass; no bugs, report in `reports/T-013.qa.json`. `tests affected --run` printed nothing.
+  Not a Contract breach, from reading the code (not tested): the governor keeps only the latest readable snapshot, so a low-usage response (another page, or one already in flight) can lift a longer block; check when callers run pages concurrently.
+  Left: the verifier runs `verify:`.

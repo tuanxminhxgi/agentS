@@ -1,0 +1,16 @@
+{
+  "app": {
+    "x-app-usage": "{\"call_count\":12,\"total_cputime\":3,\"total_time\":5}"
+  },
+  "business": {
+    "x-business-use-case-usage": "{\"1000000000000001\":[{\"type\":\"pages\",\"call_count\":80,\"total_cputime\":10,\"total_time\":12,\"estimated_time_to_regain_access\":0}],\"1000000000000002\":[{\"type\":\"pages\",\"call_count\":20,\"total_cputime\":96,\"total_time\":12,\"estimated_time_to_regain_access\":3}]}"
+  },
+  "page": {
+    "x-page-usage": "{\"call_count\":7,\"total_cputime\":41,\"total_time\":2}"
+  },
+  "malformed": {
+    "x-app-usage": "{not json",
+    "x-business-use-case-usage": "[]",
+    "x-page-usage": "null"
+  }
+}
