@@ -1,7 +1,7 @@
 ---
 id: T-007
 title: Add the Anthropic SDK gateway - per-role model, prompt caching, stop_reason handling, usage written to events
-status: doing
+status: done
 deps: [T-005, T-006]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/llm/anthropic-gateway.test.ts test/llm/events-usage-recorder.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w3
-updated: 2026-12-11T10:57:42.256Z
+owner: null
+updated: 2026-12-11T10:58:55.385Z
 complexity: M
 tier: standard
 domains: []
