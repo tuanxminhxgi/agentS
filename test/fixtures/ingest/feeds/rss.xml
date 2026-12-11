@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Tin thử nghiệm</title>
+    <link>https://news.example.test/</link>
+    <atom:link href="https://news.example.test/rss" rel="self" type="application/rss+xml"/>
+    <item>
+      <title><![CDATA[Giá rau tại chợ đầu mối giảm nhẹ]]></title>
+      <link>/thi-truong/gia-rau-101.html</link>
+      <pubDate>Mon, 09 Dec 2024 14:30:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Th&#432; vi&#7879;n m&#7899;i m&#7903; c&#7917;a &amp; đón khách</title>
+      <link>https://news.example.test/van-hoa/thu-vien-102.html</link>
+      <pubDate>Sun, 08 Dec 2024 08:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Mục không có đường dẫn</title>
+      <pubDate>Mon, 09 Dec 2024 09:00:00 +0700</pubDate>
+    </item>
+  </channel>
+</rss>

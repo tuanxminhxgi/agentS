@@ -130,3 +130,13 @@ links with titles and dates where the source gives them.
 ## Handoff log
 - planner 2026-12-10: split from requirement 03. Owns `src/ingest/dates.ts` (T-025 reuses it). Assumptions: day-first
   numeric dates; undated sitemap entries kept in backfill.
+- developer 2026-12-11: stopped on a denied command, no code written. Denied (part needing approval: `head -150; ls src/core; ls node_modules/fast-xml-parser node_modules/jsdom`):
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-023 && cat src/ingest/index.ts package.json tsconfig.json eslint.config.js vitest.config.ts; cat src/config/app-schema.ts 2>/dev/null | head -150; ls src/core; ls node_modules/fast-xml-parser node_modules/jsdom | head; head -30 tasks/T-023-ingest-source-readers.md`
+- Decided: followed the headless rule (stop, no workaround). It was a read-only look at config and packages. Left: all of Work; verify not run. A re-run should read files with Read/Glob.
+- developer 2026-12-11: also denied: `agentq task outcome check --file logs/T-023-developer-final.md`, so the outcome block is unchecked.
+- developer 2026-12-11 (re-run): found source, fixtures and tests already staged (supersedes "no code written" above); reviewed them against the Contract, no code changes. Typecheck, lint, the 3 vitest files (54 tests) and `tests affected --run` all exit 0.
+- Decisions in the code, for T-028: a sitemap index or unreadable document returns null validators (so it is refetched in full); child sitemaps are capped at `backfill.maxListingPages` in run mode too; a failed archive page is not reported if any other page was read. Nothing left.
+- developer 2026-12-11 (re-run): denied again, so the outcome block is unchecked: `agentq task outcome check --file logs/T-023-developer-final.md`. Not retried.
+- qa 2026-12-11: stopped on a denied command: `ls node_modules/fast-xml-parser node_modules/fast-xml-parser/src/xmlparser; grep -n '"version"' node_modules/fast-xml-parser/package.json`. Read code only; wrote no tests, ran none, filed no bugs; report is `ok: false`.
+- Unreproduced lead 1: `childSitemaps` (collect.ts) keeps the newest `maxListingPages` children, so a backfill of an old range may drop the in-range child when later children have only `lastmod`.
+- Unreproduced lead 2: `parseXml` (feed.ts) leaves the parser's entity limits at default (`maxExpandedLength` 100000); check that a large entity-encoded feed still parses. Left: all QA testing.

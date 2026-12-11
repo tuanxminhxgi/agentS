@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "checked": [
+    "Read the task contract and the diff; no tests were written or run because QA stopped on a denied command (see the task's Handoff log)"
+  ],
+  "bugs": [],
+  "rerun": []
+}

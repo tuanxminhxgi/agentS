@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://news.example.test/a/moi-nhat.html</loc>
+    <lastmod>2024-12-09T09:00:00+07:00</lastmod>
+  </url>
+  <url>
+    <loc>https://news.example.test/a/cu.html</loc>
+    <lastmod>2024-11-01</lastmod>
+  </url>
+  <url>
+    <loc>https://news.example.test/a/khong-ngay.html</loc>
+  </url>
+</urlset>
