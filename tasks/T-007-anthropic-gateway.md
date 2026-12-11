@@ -133,3 +133,7 @@ config, caches the stable page-profile prefix so 50 pages × several calls a day
   typecheck, lint, the task, edge and repro tests (36 passed) and `tests affected --run` exit 0. Left: nothing in code; the live API is still untried.
   `logs/T-007-developer-outcome.md` now holds this run's outcome instead of the stale note; it is still a scratch file, not to be committed.
   Denied ("This command requires approval"), so the outcome block is unchecked: `agentq task outcome check --file logs/T-007-developer-outcome.md`
+- qa 2026-12-11 (re-check): 36 tests passed (none skipped), typecheck, lint and `tests affected --run` exit 0; B-T007-1's repro is green, no new bug, `reports/T-007.qa.json` is `ok: true`. No new tests written; this worktree has no `tasks/B-T007-1-*.md` file.
+  Not checked, not filed (no reproduction): Node's built-in `fetch` has its own headers timeout (5 min by default, from memory), which may cut a long reply before the 30-minute client timeout. Worth one slow-server check before `llm.maxTokens` is raised far above 4096.
+  Stopped after a denied command ("requires approval"), not retried: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-007 && node --version && agentq task tests --help`
+  Left: the live API is untried; the two `logs/*outcome.md` scratch files should not be committed.
