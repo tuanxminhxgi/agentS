@@ -2,11 +2,12 @@
 
 Tasks: T-068 (seam: `analytics` config block, page `analytics.objective`, shared analytics types, playbook document
 schema), T-069 (migration 0005 + post-metrics / page-snapshots / playbooks repositories), T-070 (post attributes +
-DB playbook provider), T-071 (pipeline wiring: attributes on briefs, latest playbook in the brief prompt, experiment
-arms applied), T-072 (metrics collector: +24h / +7d post insights, daily page snapshots, deleted posts), T-073
-(aggregation per attribute, experiment comparison, markdown report), T-074 (weekly analyst + the runner's
-`AnalyticsCollector`), T-075 (`analytics:collect`, `analytics:report`, `playbook:show`, `run:daily` default,
-`src/analytics/index.ts`), T-076 (docs + full check). Requirement: `requirements/05-analytics-feedback.md`.
+DB playbook provider), T-074 (pipeline wiring: attributes on briefs, latest playbook in the brief prompt, experiment
+arms applied; first numbered T-071, renumbered by the queue), T-072 (metrics collector: +24h / +7d post insights,
+daily page snapshots, deleted posts), T-073 (aggregation per attribute, experiment comparison, markdown report),
+T-075 (weekly analyst + the runner's `AnalyticsCollector`), T-076 (`analytics:collect`, `analytics:report`,
+`playbook:show`, `run:daily` default, `src/analytics/index.ts`), T-077 (docs + full check). T-071 is an unrelated
+root-fix task. Requirement: `requirements/05-analytics-feedback.md`.
 
 ## Project conventions (fixed by requirements 01-07 - do not re-decide)
 
@@ -37,7 +38,7 @@ arms applied), T-072 (metrics collector: +24h / +7d post insights, daily page sn
 - CLI style (T-018/T-045/T-055/T-062): `create<Area>Commands(deps?)` with injectable `openDb`, `llm`, `meta`, `now`;
   `--config-dir <path>` (default `<cwd>/config`), `--json`; exit 0 ok / 1 runtime / 2 bad arguments; the DB is
   destroyed at the end; a missing `DATABASE_URL` -> exit 2 naming the variable, never a value. Registry
-  `src/cli/commands/index.ts`, chain T-009 -> T-018 -> T-029 -> T-045 -> T-055 -> T-062 -> T-063 -> **T-075**.
+  `src/cli/commands/index.ts`, chain T-009 -> T-018 -> T-029 -> T-045 -> T-055 -> T-062 -> T-063 -> **T-076**.
 
 ## What earlier requirements already give you (read the files, do not rebuild)
 
@@ -56,7 +57,7 @@ arms applied), T-072 (metrics collector: +24h / +7d post insights, daily page sn
 | brief prompt | `src/pipeline/brief-prompt.ts`, `brief.ts` (T-036) | `briefPrefix(profile)` = `cachedPrefix` (byte-identical across one page's slots); `buildBrief(deps, profile, pick, opts)`; role `planner`, schemaName `post_brief`, stage `pipeline.brief` |
 | page run | `src/pipeline/run.ts` (T-044) | `PipelineDeps.playbooks?: PlaybookProvider`; `runPipelineForPage(deps, pageId, { date })` |
 | runner port | `src/runner/types.ts` (T-057) | `AnalyticsCollectContext { db; app; profiles; pageKeys: PageId[] \| null; runId; now: Date; dryRun; logger? }`, `AnalyticsCollector { collect(ctx): Promise<{ collected; overdue; skipped; note? }> }`. Contract: collect **every** due window not collected yet however late, report how many were overdue, never call a Meta write endpoint. |
-| runner wiring | `src/runner/stages.ts` (T-059), `src/cli/commands/run-daily.ts` (T-062) | `DefaultStageDeps.analytics?: AnalyticsCollector \| null`; `createRunDailyCommands({ analytics?: (app, db, io) => AnalyticsCollector \| null })` - default returns null; **T-075 replaces that default**. |
+| runner wiring | `src/runner/stages.ts` (T-059), `src/cli/commands/run-daily.ts` (T-062) | `DefaultStageDeps.analytics?: AnalyticsCollector \| null`; `createRunDailyCommands({ analytics?: (app, db, io) => AnalyticsCollector \| null })` - default returns null; **T-076 replaces that default**. |
 | comments | `comment_moderation` (T-048) | holds raw comment `message` text - the analyst must never read this table |
 
 ## `analytics` config block (T-068; `app-schema.ts` + `config/app.yaml`; strict, `.prefault({})` everywhere)
@@ -100,7 +101,7 @@ export type AttributeKey = (typeof ATTRIBUTE_KEYS)[number];
 export const EXPERIMENT_ATTRIBUTES = ['format', 'hookStyle', 'imageTemplate'] as const;
 export type ExperimentAttribute = (typeof EXPERIMENT_ATTRIBUTES)[number];
 
-/** Stored in briefs.attributes at planning time (T-071). lengthBucket is NOT here: it is derived from the accepted caption. */
+/** Stored in briefs.attributes at planning time (T-074). lengthBucket is NOT here: it is derived from the accepted caption. */
 export interface PostAttributes {
   v: 1; format: PostFormat; hookStyle: HookStyle; hourBucket: HourBucket; imageTemplate: ImageTemplateId;
   timeliness: Timeliness; experiment: string | null; experimentArm: string | null; playbookVersion: number | null;
@@ -164,7 +165,7 @@ touches safety rules" is enforced in code. `export type PlaybookDocument = z.inf
   profile's allowed lists (formats, hook styles, image templates) and name/niche. Never captions, article text,
   comment text, or any row of `comment_moderation`. Prompt version `ANALYST_PROMPT_VERSION = 'analyst-v1'`, role
   `analyst`, schemaName `page_playbook`, stage `analytics.analyst`.
-- **Playbook use (T-070/T-071).** The provider merges the latest DB version over `profilePlaybook(profile)`: a list
+- **Playbook use (T-070/T-074).** The provider merges the latest DB version over `profilePlaybook(profile)`: a list
   is used only if it is a non-empty subset of the profile's allowed values (else the profile's list); an experiment
   whose arms are not all allowed values of its attribute is dropped. `notes` = `doMore` lines prefixed `Làm nhiều
   hơn: ` and `doLess` lines prefixed `Làm ít hơn: `. `version` = the DB version as a string. No row -> exactly
@@ -177,14 +178,15 @@ touches safety rules" is enforced in code. `export type PlaybookDocument = z.inf
 ## Dark launch
 
 No development flag: `server/src/dev-flags.mjs` does not exist in this project (same as requirements 04, 06, 07).
-T-068..T-074 merge as library code with their own tests. T-071 changes live pipeline code, but with no `playbooks`
-row its output equals today's (only `briefs.attributes` gets filled). The feature becomes reachable when T-075
+T-068..T-070, T-072, T-073 and T-075 merge as library code with their own tests. T-074 changes live pipeline code,
+but with no `playbooks` row its output equals today's (only `briefs.attributes` gets filled). The feature becomes
+reachable when T-076
 registers the CLI commands and plugs the collector into `run:daily`.
 
 ## Already known - do not search again
 
-- `src/analytics/index.ts` is T-001's placeholder (`export {};`); only T-075 replaces it.
-- `docs/` does not exist yet at planning time; T-064 creates `docs/daily-runner.md`. T-076 adds `docs/analytics.md`.
+- `src/analytics/index.ts` is T-001's placeholder (`export {};`); only T-076 replaces it.
+- `docs/` does not exist yet at planning time; T-064 creates `docs/daily-runner.md`. T-077 adds `docs/analytics.md`.
 - Engagement rate = sum of the engagement metrics (object values summed) / reach; reach 0 or missing -> no rate.
 - Follower growth is page-level (daily `page_follows` from `page_snapshots`); it cannot be attributed to one post, so
   per-attribute and per-arm comparisons fall back to `reach` when the objective is `follower-growth`

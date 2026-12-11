@@ -3,8 +3,8 @@ title: Analytics feedback loop - metrics collection, experiments, per-page playb
 priority: low
 prefer-agent: null
 draft: false
-planned: false
-tasks: []
+planned: true
+tasks: [T-068, T-069, T-070, T-072, T-073, T-074, T-075, T-076, T-077]
 ---
 
 # Analytics feedback loop - metrics collection, experiments, per-page playbook
