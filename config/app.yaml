@@ -121,3 +121,17 @@ watchdog:
     # Example entry (placeholder numbers, not real prices), in place of {}:
     #   claude-opus-5-5: { inputPerMTok: 1, outputPerMTok: 1, cacheWritePerMTok: 1, cacheReadPerMTok: 1 }
     prices: {}
+
+# Daily runner.
+runner:
+  # Pages processed at the same time (1-16).
+  concurrency: 4
+  # Single-instance lock file, absolute or relative to the repo root. null = a per-repo file in
+  # $XDG_RUNTIME_DIR, else in the system temp directory.
+  lockFile: null
+  # Times of the scheduled run.
+  schedule:
+    # 1-6 entries, "HH:MM", in the time zone above.
+    times: ["05:30"]
+    # Name of the systemd user units: lower-case letters, digits and "-", at most 40 characters.
+    unitName: agents-daily

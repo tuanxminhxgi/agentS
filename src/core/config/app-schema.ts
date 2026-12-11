@@ -157,6 +157,26 @@ export const WatchdogConfigSchema = z
 
 export type WatchdogConfig = z.infer<typeof WatchdogConfigSchema>;
 
+const RunnerConfigSchema = z
+  .strictObject({
+    concurrency: intIn(1, 16, 4),
+    lockFile: z.string().min(1).nullable().default(null),
+    schedule: z
+      .strictObject({
+        times: z
+          .array(z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'expected HH:MM'))
+          .min(1)
+          .max(6)
+          .default(['05:30']),
+        unitName: z
+          .string()
+          .regex(/^[a-z][a-z0-9-]{0,39}$/, 'expected a lower-case letter, then a-z, 0-9 or "-"')
+          .default('agents-daily'),
+      })
+      .prefault({}),
+  })
+  .prefault({});
+
 // `prefault` (not `default`) so that an omitted section still gets its field defaults.
 export const AppConfigSchema = z.strictObject({
   timezone: z.string().refine(isTimeZone, 'unknown time zone').default('Asia/Ho_Chi_Minh'),
@@ -175,6 +195,7 @@ export const AppConfigSchema = z.strictObject({
     .prefault({}),
   ingest: IngestConfigSchema,
   watchdog: WatchdogConfigSchema,
+  runner: RunnerConfigSchema,
 });
 
 export type AppConfig =z.infer<typeof AppConfigSchema>;

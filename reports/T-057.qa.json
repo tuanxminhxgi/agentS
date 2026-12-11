@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "checked": [
+    "static review only: runner schema keys, defaults, bounds and strictness against the context pack table",
+    "static review only: config/app.yaml runner block shows every key with its default",
+    "static review only: src/runner/types.ts against the 'Shared runner types' block",
+    "NOT RUN: vitest, typecheck, lint, affected tests (the command was denied; QA stopped as instructed)"
+  ],
+  "bugs": [],
+  "rerun": []
+}
