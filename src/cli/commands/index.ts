@@ -11,7 +11,9 @@ export interface CliCommand {
 }
 
 import { doctorCommand } from './doctor.js';
+import { metaCommands } from './meta.js';
 
 export const commands: Record<string, CliCommand> = {
   doctor: doctorCommand,
+  ...metaCommands,
 };

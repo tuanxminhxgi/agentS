@@ -1,0 +1,16 @@
+# The System User of the Graph fixtures has no access to this page.
+facebookPageId: "1000000000000002"
+name: "Beta Tech"
+niche: "công nghệ"
+persona: "Người mê công nghệ."
+voiceRules:
+  - "Giải thích thuật ngữ."
+sources:
+  - kind: rss
+    url: "https://example.com/tech.xml"
+postingWindows:
+  - start: "19:00"
+    end: "21:30"
+postsPerDay: 1
+imageTemplates:
+  - "basic"

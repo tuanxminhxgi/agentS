@@ -145,3 +145,8 @@ reader / publisher / moderator capabilities.
 - 2026-12-12T00:51:55.177Z · T-018: approved on dashboard by the dashboard
 - 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
 - 2026-12-12T01:03:10.446Z · T-018: approved on dashboard by the dashboard
+- developer 2026-12-11: added `createMetaClient`, the `index.ts` re-exports, the four `meta:*` commands, CLI fixtures and tests. typecheck, lint, the two test files (33/33, DB cases ran) and `agentq task tests affected --run` passed.
+- Decided: `meta:post-test` creates a missing `pages` row (`posts.page_id` refers to it); DB errors print only their code (messages can echo URL parts); the default key uses `--at` normalised to UTC; tests give `openDb` a fresh handle on the `withTestDb` schema, as the command destroys it.
+- Denied by the allow-list, not retried: `echo "exit $?"` (chained after the affected-tests run, so `npm run cli -- help` and `git status --short` in that call did not run) and, while exploring, `env | cut -d= -f1 | grep -c DATABASE; env | cut -d= -f1 | grep DATABASE`.
+- Also denied, so the outcome block went unchecked: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-018 && agentq task outcome check --file logs/T-018-final.md`.
+- Left: a real run against Meta with real tokens (`meta:pages`, `meta:post-test`, `meta:status`, `meta:insights`); no test here touches the network.
