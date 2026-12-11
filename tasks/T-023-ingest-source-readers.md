@@ -1,7 +1,7 @@
 ---
 id: T-023
 title: Add the source readers - RSS/Atom feeds, sitemaps and news sitemaps, HTML listings by CSS selector, archive mode
-status: doing
+status: done
 deps: [T-020]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/ingest/dates.test.ts test/ingest/sources.test.ts test/ingest/collect.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w3
-updated: 2026-12-11T01:22:55.110Z
+owner: null
+updated: 2026-12-11T01:25:22.569Z
 complexity: M
 tier: standard
 domains: []
