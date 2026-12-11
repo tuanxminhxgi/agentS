@@ -1,7 +1,7 @@
 ---
 id: T-010
 title: Add the Claude Code headless gateway as the default llm.auth, with batch jobs run as sequential calls
-status: todo
+status: needs-decision
 deps: [T-008]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T16:07:18.791Z
+updated: 2026-12-11T11:03:39.355Z
 complexity: M
 tier: standard
 domains: []
@@ -33,7 +33,7 @@ touches:
   - test/fixtures/llm/claude-code-refusal.json
   - test/fixtures/llm/claude-code-error.json
 locks: []
-blocked-on: []
+blocked-on: [Q-011]
 revise-for: []
 pattern: auto
 steps: []
@@ -201,3 +201,4 @@ selected with `llm.auth: api-key`.
   multi-message requests go as a tagged transcript; sequential batch results are in memory only. Left for
   later: T-011's docs describe `claude-code` as pending and need a follow-up docs task once this lands. `doctor`
   (T-009) does not check that `claude` is installed and logged in.
+- 2026-12-11 supervisor (S-017, question-with-recommendation): escalate-human — T-010: escalated to a human (no notify channel configured; the INBOX shows it)

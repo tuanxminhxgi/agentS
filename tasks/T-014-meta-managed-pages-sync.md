@@ -1,7 +1,7 @@
 ---
 id: T-014
 title: Add managed-page listing, the in-memory page token store, and the sync of matched pages into the pages table
-status: todo
+status: doing
 deps: [T-005, T-013]
 gate: none
 verify:
@@ -10,17 +10,18 @@ verify:
   - npx vitest run test/meta/pages.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:01:13.071Z
+owner: worker:w3
+updated: 2026-12-11T11:03:42.122Z
 complexity: M
 tier: standard
 prefer-agent: null
 domains: []
 risk: medium
 touches:
-  - src/meta/pages.ts
-  - test/meta/pages.test.ts
-  - test/fixtures/meta/pages/**
+  - "src/meta/pages.ts"
+  - "test/meta/pages.test.ts"
+  - "test/fixtures/meta/pages/**"
+  - "src/meta/http.ts"
 locks: []
 blocked-on: []
 revise-for: []
