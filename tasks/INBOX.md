@@ -18,6 +18,7 @@ _No open questions._
 - The main tree has 6 uncommitted changed file(s) owned by no task — the serial lane is waiting (`.claude/agent-queue.config.json`, `.claude/agents/investigator.md`, `.claude/agents/supervisor.md`, `.claude/agents/touches-checker.md`, `package-lock.json`, …); commit or stash (`git stash`), then rerun
 - **T-011** · Add the README and foundation docs, and run the full check for requirement 01 — needs a visual check: On a fresh clone: `npm ci && npm run check` exits 0.
   - No screenshot was produced by the last verify run.
+- T-011 agent/T-011 behind 10 conflicts ["src/cli/commands/doctor.ts"]
 - **T-018** · Add the createMetaClient facade and the meta:pages, meta:post-test, meta:status and meta:insights CLI commands — needs human review
 
 ## Improvement report
@@ -176,7 +177,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (32)
+## Full test gate (33)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -210,3 +211,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049 at f896ea2: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025 at ec3fdef: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058 at 98d854c: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058, T-028 at 09a9899: pushes remain held pending a conclusive green full gate.
