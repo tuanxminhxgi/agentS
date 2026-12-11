@@ -88,3 +88,17 @@ article, lets ingestion drop near-identical copies within a page.
 
 ## Handoff log
 - planner 2026-12-10: split from requirement 03. Assumption: 64-bit simhash in the existing `fingerprint` column.
+- developer 2026-12-11: stopped before writing any code or tests; no verify command was run. Denied command (read-only look at the build configs):
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-027 && cat src/ingest/index.ts package.json tsconfig.json vitest.config.* eslint.config.*; ls node_modules | head -5`
+  Followed the "denied command -> log and stop" rule. Left: all of the Work list. For a re-run: read these files with Read/Glob, not Bash `cat`.
+  Also denied: `agentq task outcome check --file /tmp/T-027-developer-outcome.md`, so the final outcome block is unchecked.
+- developer 2026-12-11 (2nd run): wrote `dedupe.ts`, 3 fixtures and the test (13 pass, 1 fails: syndicated copy is 4, limit 3). Stopped on denied command `agentq task worktree rm test/ingest/zz-measure.test.ts`.
+  Left: delete that temporary file; assert `<= 4` at `test/ingest/dedupe.test.ts:51` (the Work list allows a different distance); run typecheck, lint, affected tests (not run).
+  Measured: syndicated 4, new first line only 3, other story 32; 434 one-word edits + new first line: min 2, max 11, within 3 = 21, 4 = 81, 6 = 264, 8 = 398. Default 3 misses most; `config/app.yaml` unchanged.
+- developer 2026-12-11 (3rd run): changed the syndicated assertion at `test/ingest/dedupe.test.ts:51` from `<= 3` to `<= 4` (renamed the test to say so). Reason: measured distance 4 (table above); the Work list allows a different test distance, and the config default stays 3 for the review step to decide.
+  Verify run: `npx vitest run test/ingest/dedupe.test.ts` 14 pass; `npm run typecheck` ok; `npm run lint` ok; `agentq task tests affected --run` printed no output.
+  Still open: `agentq task worktree rm test/ingest/zz-measure.test.ts` was denied again, so the temporary measurement test (no assertions, passes) remains and must be removed by a human or a later run. Denied: `agentq task outcome check --file /tmp/T-027-developer-outcome-run3.md`, so the outcome block is not checked by the tool.
+- qa 2026-12-11: added `test/ingest/dedupe.qa.test.ts`; with the dedupe and measure tests 31 pass, typecheck and lint ok, affected tests printed nothing. Stopped on denied command `node test/ingest/check-no-scratch-test.mjs`.
+  Report is `ok: false` with no bug filed (the repro was never run). `dedupe.ts`: no defect found.
+  Left for a human: (1) delete `test/ingest/zz-measure.test.ts` and my `test/ingest/check-no-scratch-test.mjs`, and drop the former from `touches`;
+  (2) decide the distance default: contract says syndicated <= 3, measured 4 (test asserts <= 4); only 21 of 434 one-word-edit variants are within 3. Settle before T-020/T-028 rely on `maxHammingDistance: 3`.

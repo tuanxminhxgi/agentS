@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "checked": [
+    "NOT GREEN, no bug filed. Reason 1: temporary test/ingest/zz-measure.test.ts (no assertions, prints to stdout) is still in the change and must be removed before merge",
+    "Reason 2: contract validation 6 expects the syndicated fixture at distance <= 3 (config default); measured 4, and test/ingest/dedupe.test.ts asserts <= 4. Needs a human or planner decision",
+    "The repro command for reason 1 (node test/ingest/check-no-scratch-test.mjs) was denied and never run, so no bug file was written",
+    "npx vitest run on dedupe.test.ts, dedupe.qa.test.ts and zz-measure.test.ts: 3 files, 31 tests passed",
+    "Measured output: syndicated copy 4, new first line only 3, other story 32; 434 variants (new first line plus one replaced word): min 2, max 11, 21 within distance 3, 81 within 4, 398 within 8",
+    "npm run typecheck passed",
+    "npm run lint passed (after fixing an error in the QA helper script)",
+    "agentq task tests affected --run printed no output",
+    "Edge cases pass: empty and punctuation-only input, NFC stability, single shingle over UTF-8 bytes, tied and majority bit votes, zero padding, hex validation, inclusive match limit, tie order, all-malformed list",
+    "dedupe.ts has no imports and reads no config, DB or network"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/ingest/dedupe.qa.test.ts"
+  ]
+}
