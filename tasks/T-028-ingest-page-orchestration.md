@@ -1,7 +1,7 @@
 ---
 id: T-028
 title: Add per-page ingestion orchestration - sources to deduped, stored and triaged articles for run and backfill modes
-status: todo
+status: doing
 deps: [T-021, T-022, T-023, T-025, T-026, T-027]
 gate: none
 verify:
@@ -10,18 +10,21 @@ verify:
   - npx vitest run test/ingest/run.test.ts test/ingest/triage-pending.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:16:44.873Z
+owner: worker:w2
+updated: 2026-12-11T20:18:42.614Z
 complexity: L
 tier: heavy
 domains: []
 touches:
-  - src/ingest/run.ts
-  - src/ingest/triage-pending.ts
-  - src/ingest/index.ts
-  - test/ingest/run.test.ts
-  - test/ingest/triage-pending.test.ts
-  - test/fixtures/ingest/site/**
+  - "src/ingest/run.ts"
+  - "src/ingest/triage-pending.ts"
+  - "src/ingest/index.ts"
+  - "test/ingest/run.test.ts"
+  - "test/ingest/triage-pending.test.ts"
+  - "test/fixtures/ingest/site/**"
+  - "src/cli/commands/doctor.ts"
+  - "src/db/connection.ts"
+  - "test/ingest/run.qa.test.ts"
 locks: []
 blocked-on: []
 revise-for: []
