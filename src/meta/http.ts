@@ -88,6 +88,11 @@ export class GraphClient {
     this.usage = new UsageGovernor(opts.config.rateLimit, { sleep: opts.sleep });
   }
 
+  /** For the code built on this client, so that its warnings go where the request log goes. */
+  get logger(): Logger | undefined {
+    return this.#logger;
+  }
+
   async request<T>(req: GraphRequest): Promise<T> {
     if (!req.path.startsWith('/') || /[?#]/.test(req.path)) {
       throw new TypeError('a Graph path starts with "/" and has no query string');

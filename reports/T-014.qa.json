@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checked": [
+    "Contract signatures and behaviour in src/meta/pages.ts, the read-only logger getter in src/meta/http.ts, and the Do not list",
+    "npx vitest run test/meta/pages.test.ts test/meta/pages-edges.test.ts: 24 passed, none skipped, so the DB blocks ran",
+    "npm run typecheck and npm run lint exit 0",
+    "agentq task tests affected --run exited 0 with no output",
+    "listing: default cap of 500 over 100-row cursor pages, empty or missing access_token skipped with one warning per row and no token or name in the log",
+    "token store: concurrent callers share a failing listing, a failure on a later cursor page is not cached, invalidate during an in-flight listing, managed page without a token is refused",
+    "tokens do not appear in JSON.stringify or inspect output of the listed pages or the store",
+    "matchPages: empty inputs, duplicate managed rows, caller input not reordered",
+    "syncPages: nothing written without a match, non-publishable match upserted, pause flag kept, no-access page row untouched"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/meta/pages-edges.test.ts"]
+}

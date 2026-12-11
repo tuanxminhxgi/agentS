@@ -105,3 +105,11 @@ pages without a profile.
 ## Handoff log
 - planner 2026-12-10: split from requirement 02. Assumptions: page tokens in memory only; profile is the source of
   truth for name/niche; only matched pages are upserted. DB part needs `TEST_DATABASE_URL` (Q-002).
+- developer 2026-12-11: added `src/meta/pages.ts`, two fixtures and `test/meta/pages.test.ts`; typecheck, lint and 12/12 tests pass (DB block ran); `agentq task tests affected --run` exited 0 with no output.
+  Added `src/meta/http.ts` to `touches`: a read-only `GraphClient.logger` getter, because the Contract's signatures give the `no_token` warning no other way to reach the injected logger.
+  "Second run changes nothing" holds for rows and values, but `upsertPage` always moves `updated_at` (left as is; the Contract says to call it for every match).
+  Left for T-018: wiring. Not handled: two profiles with one `facebookPageId` make `syncPages` fail on the unique `fb_page_id`.
+  Denied (needs approval), so the outcome block is unchecked: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-014 && agentq task outcome check --file /tmp/T-014-outcome.md`
+- qa 2026-12-11: added `test/meta/pages-edges.test.ts` (12 edge tests); 24/24 pass with `pages.test.ts` (DB blocks ran), typecheck and lint exit 0, `agentq task tests affected --run` exited 0 with no output.
+  Verdict ok, no bugs filed (`reports/T-014.qa.json`). The `GraphClient.logger` getter is read-only and outside the original `touches`; I found no behaviour change from it.
+  Left: wiring in T-018. No verify line was left unrun by me; the verifier still decides.

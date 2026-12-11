@@ -1,0 +1,13 @@
+{
+  "data": [
+    {
+      "id": "1000000000000004",
+      "name": "Fake Delta News",
+      "access_token": "EAAB-FAKE-PAGE-TOKEN-000004",
+      "tasks": ["CREATE_CONTENT"]
+    }
+  ],
+  "paging": {
+    "cursors": { "after": "FAKE-CURSOR-2" }
+  }
+}

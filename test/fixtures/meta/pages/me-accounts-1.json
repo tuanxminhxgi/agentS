@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": "1000000000000001",
+      "name": "Fake Alpha News",
+      "access_token": "EAAB-FAKE-PAGE-TOKEN-000001",
+      "tasks": ["ADVERTISE", "ANALYZE", "CREATE_CONTENT", "MODERATE", "MANAGE"]
+    },
+    {
+      "id": "1000000000000003",
+      "name": "Fake Gamma News",
+      "access_token": "EAAB-FAKE-PAGE-TOKEN-000003",
+      "tasks": ["ANALYZE", "MODERATE"]
+    }
+  ],
+  "paging": {
+    "cursors": { "after": "FAKE-CURSOR-1" },
+    "next": "https://graph.facebook.com/v24.0/me/accounts?access_token=EAAB-FAKE-SYSTEM-TOKEN-000000&after=FAKE-CURSOR-1"
+  }
+}
