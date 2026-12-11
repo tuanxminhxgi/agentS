@@ -1,7 +1,7 @@
 ---
 id: T-062
 title: Add the run:daily CLI command and the runner module exports
-status: draft
+status: todo
 deps: [T-055, T-059, T-060]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-11T01:28:27.865Z
 complexity: M
 tier: standard
 domains: []

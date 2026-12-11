@@ -1,7 +1,7 @@
 ---
 id: T-021
 title: Add migration 0002 for ingestion state and the page-scoped sources, articles and ingest_seen repositories
-status: todo
+status: doing
 deps: [T-005]
 gate: none
 verify:
@@ -10,19 +10,20 @@ verify:
   - npx vitest run test/db/ingest-repositories.test.ts test/db/migrate.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:14:09.256Z
+owner: worker:w1
+updated: 2026-12-11T01:25:17.597Z
 complexity: M
 tier: standard
 domains: []
 touches:
-  - src/db/migrations/0002_ingest.sql
-  - src/db/schema.ts
-  - src/db/repositories/sources.ts
-  - src/db/repositories/articles.ts
-  - src/db/repositories/ingest-seen.ts
-  - test/db/ingest-repositories.test.ts
-  - test/db/migrate.test.ts
+  - "src/db/migrations/0002_ingest.sql"
+  - "src/db/schema.ts"
+  - "src/db/repositories/sources.ts"
+  - "src/db/repositories/articles.ts"
+  - "src/db/repositories/ingest-seen.ts"
+  - "test/db/ingest-repositories.test.ts"
+  - "test/db/migrate.test.ts"
+  - "test/db/migrate.edge.test.ts"
 locks: []
 blocked-on: []
 revise-for: []

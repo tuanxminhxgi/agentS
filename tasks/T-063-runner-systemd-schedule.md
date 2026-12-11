@@ -1,7 +1,7 @@
 ---
 id: T-063
 title: Add schedule:install and schedule:uninstall - a systemd user timer with boot catch-up for run:daily
-status: draft
+status: todo
 deps: [T-057, T-062]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-11T01:28:27.867Z
 complexity: M
 tier: standard
 domains: []

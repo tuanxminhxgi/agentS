@@ -1,7 +1,7 @@
 ---
 id: T-058
 title: Add the single-instance run lock and the bounded-concurrency page pool for the daily runner
-status: draft
+status: todo
 deps: [T-001]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-11T01:28:27.861Z
 complexity: S
 tier: standard
 domains: []
