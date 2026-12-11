@@ -3,7 +3,7 @@ id: B-T009-2
 parent: T-009
 title: doctor prints the database password when it holds an unencoded slash
 severity: medium
-status: open
+status: fixing
 found_by: qa
 verify:
   - npx vitest run test/cli/doctor.password.test.ts

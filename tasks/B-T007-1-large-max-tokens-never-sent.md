@@ -3,7 +3,7 @@ id: B-T007-1
 parent: T-007
 title: With llm.maxTokens (or a request maxTokens) above about 21,333 the gateway fails every call before sending it
 severity: medium
-status: fixing
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/llm/anthropic-gateway-max-tokens.test.ts
@@ -73,3 +73,4 @@ the SDK's non-streaming guard off. Streaming would change the `AnthropicLike` co
 - fixer 2026-12-11: root cause: the client had no explicit timeout, so the SDK's non-streaming guard refused a large `max_tokens`. The fix is already on `agent/T-007` (WIP bf25694): `createAnthropicClient` always passes `timeout` (default 30 min). I changed no code and not the repro test.
   Because the fix was already there, I did not see the repro fail myself. Now: repro 3/3, task tests 22/22, typecheck, lint and `tests affected --run` all exit 0. The live API is untried.
   Trade-off: a hung call waits 30 min per attempt, not 10. `logs/T-007-developer-outcome.md` is a scratch file in that WIP commit and should be dropped before integration.
+  Denied ("This command requires approval"), so the outcome block is unchecked: `agentq task outcome check --file logs/B-T007-1-fixer-outcome.md` (that file is scratch too, untracked).
