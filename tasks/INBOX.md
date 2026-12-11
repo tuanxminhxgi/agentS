@@ -15,7 +15,7 @@ _No open questions._
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
-## Supervisor proposals (9)
+## Supervisor proposals (11)
 
 - **S-002** · T-034 · environment-other · confidence medium · proposes escalate-human
   T-034 question 6 has its answer in a list below the colon. analysisGaps (../agent-tools/engine/scripts/doctor.mjs:57-58) reads only the first line, so calls it blank. Add text after that colon (task line 59) or fix the engine; see T-065. 19 tasks wait.
@@ -43,6 +43,12 @@ _No open questions._
   Apply by hand: decide by hand — `agentq task status`
 - **S-010** · T-042 · environment-other · confidence high · proposes escalate-human
   False gap: analysisGaps (agent-tools doctor.mjs) reads only each answer's first line; T-042's question 6 ends at ':' with bullets below. Add text after that colon, and fix the parser (see T-065). No listed action does either.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-011** · T-043 · environment-other · confidence high · proposes escalate-human
+  False gap: T-043 Q6 is answered in bullets, but ../agent-tools doctor.mjs analysisGaps (L57-59) reads only the first line, empty after the colon. Fix that parser, or put text after the colon on line 6. T-065 records this.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-012** · T-024 · unknown · confidence medium · proposes escalate-human
+  T-024 is a draft with no verify or touches. Its file asks for an owner-granted developer npm install/ci permission; the config now grants only npm view. Owner: grant it and add touches and a verify check, or drop T-024. No menu action does either.
   Apply by hand: decide by hand — `agentq task status`
 
 ## Supervisor decided (15)
@@ -131,7 +137,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (10)
+## Full test gate (11)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -143,3 +149,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-001, T-003, T-002, T-020, T-004, T-006 at cf26494: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at 5e2e5de: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-005 at ca766f2: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-005, T-047 at a66b559: pushes remain held pending a conclusive green full gate.
