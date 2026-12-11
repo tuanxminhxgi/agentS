@@ -1,7 +1,7 @@
 ---
 id: T-057
 title: Add the daily-runner seam - the runner config block and the shared runner types
-status: doing
+status: done
 deps: [T-002, T-003, T-004]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/core/config-runner.test.ts test/runner/types.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w3
-updated: 2026-12-11T01:25:25.662Z
+owner: null
+updated: 2026-12-11T01:27:05.868Z
 complexity: S
 tier: standard
 domains: []
