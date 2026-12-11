@@ -15,3 +15,4 @@ logs/agent-queue/
 node_modules
 coverage/
 reports/digest/
+.claude/agent-queue.local.json
