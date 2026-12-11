@@ -11,7 +11,7 @@ updated: 2026-12-11T10:56:16.278Z
 complexity: M
 touches:
 followup-of: []
-diagnosis: pending
+diagnosis: accepted
 pattern: auto
 context: null
 ---
@@ -29,6 +29,42 @@ Fix rules for the planner and the developer:
 - Fix the **whole class** of the problem, not only the lines below: search for the same pattern elsewhere.
 - Add a check that fails if it comes back (a test, or a rule in an existing CI script), and put it in `verify:`.
 - A finding that is wrong: record it as `false-positive` in `reports/resolutions.json` instead of changing code.
+
+## Diagnosis
+
+**Root cause** (`tasks/T-024-fix-at-the-root-owner-intervention-owner-interve.md:7`): The engine is outside this repo (../agent-tools), so `location` is the input here that triggers it. Planner work is one slot: engine/scripts/conductor/tick.mjs:159 takes only nextWork()'s first item, and line 179 spawns nothing if that item is held. nextWork (planner.mjs:313-335) puts requirements before unready drafts, then takes the lowest id, and cannot skip held work. So T-024 (verify: [], diagnosis accepted) heads the draft queue. When 'revise T-024' is held, later drafts are never offered to the planner, and the supervisor reports each as verify-gap. The logged hold reason is invalid-config, which may also stop other planner sessions. Fixing it alone leaves the head-of-queue block for any held item. The logs do not show what delayed these drafts before the 'revise T-024' hold; a requirement held for invalid-config is one earlier instance of a hold. T-065, T-066 and T-071 may also stay unready afterwards, since their fixes belong outside this repo.
+
+**Evidence (verbatim):**
+
+- `logs/agent-queue/conductor-2026-12-11.out`
+
+```text
+planner (claude opus): revise T-024 — verify is empty · touches is empty (and no File: line) · Orchestration analysis has blank answers to question 1, 2, 3, 4, 5, 6, 7
+```
+
+- `logs/agent-queue/conductor-2026-12-11.out`
+
+```text
+planner: "revise T-024" held — invalid-config: Planner session arguments could not be built — run `node /opt/Agent Queue Dev/resources/engine/scripts/conductor-exec.mjs claude-args planner` to see why.
+```
+
+- `logs/agent-queue/conductor-2026-12-11.out`
+
+```text
+supervisor (claude sonnet): held:draft-held:task:verify-gap:T-065:2026-12-10T23:41:04.245Z — draft-held T-065 for 11h14m (verify-gap), 0 task(s) behind
+```
+
+- `logs/agent-queue/conductor.out.log`
+
+```text
+planner: "requirement requirements/06-watchdog-digest.md" held — invalid-config: Planner session arguments could not be built — run `node /home/martin/Desktop/project/agent-tools/engine/scripts/conductor-exec.mjs claude-args planner` to see why.
+```
+
+**Reproduction:** `In agent-tools, a unit test of the conductor tick (engine/scripts/conductor/tick.mjs)` — asserts: Given two unready drafts T-024 and T-065, no open requirement, and plannerHeld containing 'revise T-024', the tick emits spawn-planner for 'revise T-065' and still reports the T-024 hold. Today it emits no spawn-planner.
+
+**Proposed contract:** A held planner item is skipped, not waited on: the conductor takes the next eligible requirement or draft and keeps showing the held item with its cause. A failure that affects every planner session, such as arguments that cannot be built, is reported once as a lane-wide stop rather than as ageing verify-gaps on individual drafts.
+
+Investigator: 2026-12-11, sonnet, $0.32
 
 ## Evidence (verbatim)
 - **I-032** · T-024 · escalate-human (medium) · T-024 is a draft with no verify or touches. Its file asks for an owner-granted developer npm install/ci permission; the config now grants only npm view. Owner: grant it and add touches and a verify c…

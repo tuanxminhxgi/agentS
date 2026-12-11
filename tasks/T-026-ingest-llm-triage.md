@@ -1,7 +1,7 @@
 ---
 id: T-026
 title: Add LLM article triage - structured relevance, timeliness, sensitivity flags and summary, with article text as delimited untrusted data
-status: todo
+status: doing
 deps: [T-006, T-020]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/ingest/triage.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:23:29.844Z
+owner: worker:w1
+updated: 2026-12-11T20:02:02.992Z
 complexity: M
 tier: standard
 domains: []

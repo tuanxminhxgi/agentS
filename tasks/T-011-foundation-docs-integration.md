@@ -1,7 +1,7 @@
 ---
 id: T-011
 title: Add the README and foundation docs, and run the full check for requirement 01
-status: todo
+status: needs-human
 deps: [T-001, T-002, T-003, T-004, T-005, T-006, T-007, T-008, T-009]
 gate: none
 verify:
@@ -18,13 +18,17 @@ manual:
   - "With Docker running: `docker compose up -d db && npm run db:migrate` lists the applied migration, and a second `npm run db:migrate` prints `no pending migrations`."
   - "`npm run cli -- doctor` exits 0 with the repo config and the migrated dev DB; copying `test/fixtures/config/broken/pages/broken-page.yaml` into `config/pages/` makes it exit 1, naming the file and `postsPerDay` (remove the copy afterwards)."
 owner: null
-updated: 2026-12-10T15:54:47.283Z
+updated: 2026-12-11T20:05:00.001Z
 complexity: S
 tier: light
 domains: []
 touches:
-  - README.md
-  - docs/foundation.md
+  - "README.md"
+  - "docs/foundation.md"
+  - "test/docs/foundation-accuracy.test.ts"
+  - "test/docs/quick-start.test.ts"
+  - "src/cli/commands/doctor.ts"
+  - "src/db/connection.ts"
 locks: []
 blocked-on: []
 revise-for: []
@@ -96,3 +100,4 @@ suite on the merged result.
 - planner 2026-12-10: the requirement's final docs task and integrating last part, so it runs the full suite.
   The clean clone, Docker migrate twice, and real doctor are `manual:` because they need the network, Docker, or
   the dev DB.
+- 2026-12-11 supervisor (S-018, out-of-scope-test): escalate-human — T-011: escalated to a human (no notify channel configured; the INBOX shows it)

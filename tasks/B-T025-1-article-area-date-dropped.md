@@ -3,7 +3,7 @@ id: B-T025-1
 parent: T-025
 title: extractArticle returns date_unknown for a date inside the article area (article under main, or the article's own footer)
 severity: medium
-status: open
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/ingest/extract.bug-date-area.test.ts
@@ -69,3 +69,6 @@ Teaser cards, comments, related blocks, `aside` and the site footer must stay ig
 
 ## Handoff log
 - qa 2026-12-11: filed with a failing repro; product code not changed.
+- fixer 2026-12-12: could not reproduce the red state. The worktree HEAD (f31f06f, "wip before fixer B-T025-1") already holds the developer's fix in `src/ingest/extract.ts`: `articleArea` and `isCard` (a nested `article` counts as a card only if it holds at most half of the area's text) and the `footer` rule in `isForeign` (a footer written inside an `article` is the story's own). The repro passed before I touched anything, so I changed no code and did not edit the repro.
+- fixer 2026-12-12: ran repro (3 pass), `npm run typecheck`, `npm run lint`, url + extract + qa + repro tests (32 pass), `agentq task tests affected --run` (no output). Whole suites left to the verifier. Open: `logs/T-025-outcome.md` is a stale scratch file outside `touches`; drop it before commit.
+- fixer 2026-12-12: outcome block unchecked, the command needs approval here: `agentq task outcome check --file /tmp/B-T025-1-fixer-outcome.md`.

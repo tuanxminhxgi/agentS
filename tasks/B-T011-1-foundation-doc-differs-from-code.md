@@ -3,7 +3,7 @@ id: B-T011-1
 parent: T-011
 title: docs/foundation.md overstates redaction and log.level, marks optional selectors as required, and does not describe four src modules
 severity: medium
-status: open
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/docs/foundation-accuracy.test.ts
@@ -64,3 +64,7 @@ test/docs/foundation-accuracy.test.ts
 
 ## Handoff log
 - qa 2026-12-11: filed. The redaction depth limit may also deserve a code change; that is outside T-011 (docs only).
+- fixer 2026-12-11: root cause: docs/foundation.md was written without checking the code. Redaction paths are `token` and `*.token` (one level down only); `createLogger` is never given `log.level`; the `sources` schema requires `url` and makes `title`/`date` optional; the four modules shared one line.
+- fixer: changed docs/foundation.md only. Redaction sentence now says "top level and one level down only" with the `{ a: { b: { token } } }` example. Log level now says it is not applied yet, and that `createLogger` falls back to `LOG_LEVEL`, then `info`. The `sources` line names `url`, required `item`/`link`, and optional `title`/`date`. Layout gives one line each for analytics, pipeline, runner, watchdog, marked not built yet. No code or test changed.
+- fixer checks: repro `test/docs/foundation-accuracy.test.ts` 7/7 pass. `npm run typecheck` and `npm run lint` exit 0. The four grep lines exit 0. `agentq task tests affected --run` exits 0 with no output. Left to the verifier: whole `npx vitest run`, and `test/docs/quick-start.test.ts` (B-T011-2, still failing, not this bug).
+- fixer: denied (permission prompt, not retried): `agentq task outcome check --file /tmp/B-T011-1-final.md`. The final message is saved at `/tmp/B-T011-1-final.md`; a human or the conductor must run the check on that file.

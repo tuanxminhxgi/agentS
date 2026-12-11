@@ -3,7 +3,7 @@ id: B-T011-2
 parent: T-011
 title: The README quick start commands fail at npm run db:migrate when run in order
 severity: medium
-status: open
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/docs/quick-start.test.ts
@@ -59,3 +59,8 @@ test/docs/quick-start.test.ts
 
 ## Handoff log
 - qa 2026-12-11: filed.
+- fixer 2026-12-12: root cause: the quick start block in README.md never loads `.env`, and `src/db/migrate.ts` reads only `process.env.DATABASE_URL`, so `npm run db:migrate` fails in a fresh shell. Repro test confirmed red before the change.
+- Changed: README.md quick start block, one added line `set -a; . ./.env; set +a` directly before `npm run db:migrate`, with a comment that db:migrate does not read .env. No code, test or other file touched.
+- Why: the bug's Expected asks for the export inside the block, and the test checks the block's lines before db:migrate. Now `npx vitest run test/docs/quick-start.test.ts` is green; typecheck, lint and the four grep lines pass.
+- Left to the verifier: whole `npx vitest run`. `agentq task tests affected --run` exited with no output, so it shows nothing. The `grep -q` and `npx vitest run` lines were not rerun by me beyond the greps listed here.
+- Denied: `agentq task outcome check --file /tmp/B-T011-2-fixer-final.md` was refused by the permission prompt (the final message is saved at that path). Outcome check not run; the next session or the conductor must run it on that file.

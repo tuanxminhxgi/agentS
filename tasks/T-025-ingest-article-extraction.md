@@ -1,7 +1,7 @@
 ---
 id: T-025
 title: Add article extraction with Readability and jsdom - title, canonical URL, date or date_unknown, author, language, text
-status: todo
+status: waiting-bugs
 deps: [T-020, T-023]
 gate: none
 verify:
@@ -10,17 +10,20 @@ verify:
   - npx vitest run test/ingest/url.test.ts test/ingest/extract.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:23:29.841Z
+owner: worker:w3
+updated: 2026-12-11T20:04:18.935Z
 complexity: M
 tier: standard
 domains: []
 touches:
-  - src/ingest/url.ts
-  - src/ingest/extract.ts
-  - test/ingest/url.test.ts
-  - test/ingest/extract.test.ts
-  - test/fixtures/ingest/articles/**
+  - "src/ingest/url.ts"
+  - "src/ingest/extract.ts"
+  - "test/ingest/url.test.ts"
+  - "test/ingest/extract.test.ts"
+  - "test/fixtures/ingest/articles/**"
+  - "test/ingest/extract.bug-date-area.test.ts"
+  - "test/ingest/extract.qa.test.ts"
+  - "test/ingest/extract.qa-probe.test.ts"
 locks: []
 blocked-on: []
 revise-for: []
