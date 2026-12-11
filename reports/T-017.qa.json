@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "checked": [
+    "INCOMPLETE: QA stopped on a denied command, so ok is false although no bug is filed",
+    "Denied command: git -C /home/martin/Desktop/project/agentS/.claude/worktrees/T-017 log --all --oneline -S pageIdOfPost -- src",
+    "Code reading only: src/meta/comments.ts against the task contract; no tests written or run, no verify command run",
+    "Unconfirmed by any run: src/meta/comments.ts:49 throws TypeError for a malformed post id, while the T-016 contract for pageIdOfPost says MetaInvalidRequestError and the T-017 contract says to reuse the same rule"
+  ],
+  "bugs": [],
+  "rerun": []
+}

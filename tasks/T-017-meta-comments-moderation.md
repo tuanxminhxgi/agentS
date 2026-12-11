@@ -85,3 +85,17 @@ only hide or unhide, nothing else.
 ## Handoff log
 - planner 2026-12-10: split from requirement 02. The moderator has only hide/unhide so requirement 06's comment
   handling cannot post. Assumption: no events here; requirement 06 records hides.
+- developer: wrote `src/meta/comments.ts` (`listComments`, `createMetaModerator`) and fixtures in `test/fixtures/meta/comments/`
+  (post-page-1/2, hide-success, hide-not-confirmed); `test/meta/comments.test.ts` has 10 tests, all passing.
+- Decided: paging uses `request` directly with `cursors.after` (not `getPaged`, which needs `paging.next` and cannot stop at `since`);
+  stops on `since`, `limit`, empty page, or no cursor. Result is sorted newest first after merging. `pageIdOfPost` is local and
+  accepts only `<digits>_<digits>`; it was not checked against T-016's version (not in this worktree).
+- Moderator: hide/unhide use `retry: 'safe'`; `{ success !== true }` throws `MetaInvalidRequestError`; ids are validated before any call.
+- Verify: `npm run typecheck` and `npm run lint` exit 0; `npx vitest run test/meta/comments.test.ts` 10/10 pass.
+  `agentq task tests affected --run` printed no output; its exit code was not visible, so the verifier should run it.
+- Left: nothing in scope; `src/meta/index.ts` and CLI registry untouched (T-018).
+- Denied by the allow-list: `agentq task outcome check --file /tmp/t017-outcome.md` (not run; the outcome block was checked by hand against the format).
+- qa: INCOMPLETE. Stopped on a denied command: `git -C /home/martin/Desktop/project/agentS/.claude/worktrees/T-017 log --all --oneline -S pageIdOfPost -- src`
+- qa: read the code only; no tests written or run, no verify line run, no bug filed. `reports/T-017.qa.json` is `ok: false` for that reason.
+- qa: to check: `src/meta/comments.ts:49` throws `TypeError` for a malformed post id, but T-016's contract says `pageIdOfPost` throws `MetaInvalidRequestError` and this contract says "same rule". The current test expects `TypeError`.
+- qa: left: settle that point, add edge-case tests, run the task's tests and `agentq task tests affected --run`.
