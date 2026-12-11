@@ -132,3 +132,16 @@ a second run inserts nothing and refetches nothing it already handled. The CLI (
   cannot be split further without a half-wired pipeline that has no meaningful test of "second run inserts 0".
 - 2026-12-10 owner (Q-006 = B, applied as the dependency edits of option A because a session may not move a task back to draft): deps
   rewritten to the new numbering from Q-006; the superseded stubs T-031 (`T-028-ingest-cli-commands.md`) and T-032 were deleted.
+- developer 2026-12-12: added `src/ingest/triage-pending.ts`, `run.ts`, `index.ts` (public API), the fixture site `test/fixtures/ingest/site/**`
+  and `test/ingest/run.test.ts` + `triage-pending.test.ts` (test DB, every scenario of the Orchestration analysis). Pattern: one sequential pipeline, no fan-out.
+- Decisions: an in-run repeat of a candidate hash (A and `A?utm_source=fb`) counts as `duplicates.url` and is not fetched; a DB-seen hash is `alreadySeen`.
+  A `parse-error` source is recorded with status `ok` (the collector returns no validators for it, so the next run refetches it) but reported as `parse-error`.
+  Marked seen: the candidate hash and the canonical hash on insert/duplicate; only the candidate hash on a skip. Blocked / failed fetches are not marked.
+- Verify: typecheck and lint exit 0; `run.test.ts` (15) and `triage-pending.test.ts` (9) pass on the test DB; `agentq task tests affected --run` prints nothing.
+  `test/db/query-boundary.test.ts` FAILS, but not because of this task: `src/cli/commands/doctor.ts:97` (T-009) uses `` sql`select 1` `` outside `src/db/`.
+  `src/ingest/**` has no violation. Left alone (outside `touches`, other task's code); the fix is a ping helper under `src/db/` that doctor.ts calls, or adding `src/cli/` to the guard's allow-list.
+- Left: the query-boundary fix above; the verifier runs no whole-suite line (none listed).
+- Denied by the allow-list (not run): `agentq task outcome check --file logs/T-028-final.md`.
+- qa 2026-12-12: read the diff against the contract, ran the verify vitest line and `agentq task tests affected --run`; wrote `test/ingest/run.qa.test.ts` (backfill after a run on a sitemap source).
+- qa: filed B-T028-1 (backfill overwrites the stored run etag with null, reproduced) and B-T028-2 (query-boundary guard fails on `src/cli/commands/doctor.ts`, which blocks the task verify line). Report `reports/T-028.qa.json`, ok=false.
+- qa: left to the verifier: `npm run typecheck`, `npm run lint`. The rest of the contract (run/backfill, seen filter, isolation, triage limits, event) looked correct and is covered by the developer tests.

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Tin A thử nghiệm</title>
+    <link>https://tin-a.example/</link>
+    <item>
+      <title>Phố đi bộ ven sông mở thêm giờ buổi tối</title>
+      <link>https://tin-a.example/doi-song/pho-di-bo-1.html</link>
+      <pubDate>Mon, 09 Dec 2024 08:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Trường học đổi giờ vào lớp trong mùa lạnh</title>
+      <link>https://tin-a.example/giao-duc/gio-vao-lop-2.html</link>
+      <pubDate>Tue, 10 Dec 2024 08:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Phố đi bộ ven sông mở thêm giờ buổi tối (chia sẻ)</title>
+      <link>https://tin-a.example/doi-song/pho-di-bo-1.html?utm_source=fb</link>
+      <pubDate>Mon, 09 Dec 2024 08:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Phố đi bộ ven sông kéo dài giờ mở cửa buổi tối</title>
+      <link>https://tin-a.example/tin-khac/pho-di-bo-sao-chep-3.html</link>
+      <pubDate>Mon, 09 Dec 2024 07:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Mẹo giữ ấm cho người lớn tuổi khi trời trở lạnh</title>
+      <link>https://tin-a.example/suc-khoe/giu-am-4.html</link>
+    </item>
+    <item>
+      <title>Nội dung nội bộ không được thu thập</title>
+      <link>https://tin-a.example/private/noi-bo-5.html</link>
+      <pubDate>Mon, 09 Dec 2024 10:00:00 +0700</pubDate>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,13 @@
+{
+  "ok": false,
+  "checked": [
+    "npx vitest run test/ingest/run.test.ts test/ingest/triage-pending.test.ts test/db/query-boundary.test.ts: 33 pass, query-boundary 'finds no query code outside the allowed modules' fails on src/cli/commands/doctor.ts",
+    "agentq task tests affected --run: no output, nothing failed",
+    "no query builder or sql code under src/ingest/**",
+    "read run.ts, triage-pending.ts, index.ts against the contract (run/backfill, seen filter, blocked vs fetch error, duplicates, triage retry limit, event)",
+    "wrote test/ingest/run.qa.test.ts: backfill after a run on a sitemap source wipes the stored etag (fails)",
+    "left to the verifier: npm run typecheck, npm run lint"
+  ],
+  "bugs": ["B-T028-1", "B-T028-2"],
+  "rerun": ["npx vitest run test/ingest/run.qa.test.ts"]
+}

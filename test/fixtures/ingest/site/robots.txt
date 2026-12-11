@@ -1,0 +1,3 @@
+# Invented robots.txt of the fixture site: the private area is closed to everyone.
+User-agent: *
+Disallow: /private/

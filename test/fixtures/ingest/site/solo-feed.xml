@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>Nguồn chỉ có một bài</title>
+    <link>https://tin-a.example/</link>
+    <item>
+      <title>Phố đi bộ ven sông kéo dài giờ mở cửa buổi tối</title>
+      <link>https://tin-a.example/tin-khac/pho-di-bo-sao-chep-3.html</link>
+      <pubDate>Mon, 09 Dec 2024 07:00:00 +0700</pubDate>
+    </item>
+  </channel>
+</rss>
