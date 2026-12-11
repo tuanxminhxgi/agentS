@@ -117,3 +117,13 @@ when the date is unknown. URL canonicalisation gives the stable key that the fir
 ## Handoff log
 - planner 2026-12-10: split from requirement 03. Depends on T-023 only for `parseLooseDate`. Assumption: visible-text
   dates only from date-named elements.
+- developer 2026-12-11: stopped before writing code (no url.ts, extract.ts, fixtures or tests) because a command was denied. Exact command:
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-025 && git check-ignore -v node_modules; ls -d node_modules/@mozilla/readability node_modules/jsdom node_modules/@types/jsdom; grep -n '"version"' node_modules/@mozilla/readability/package.json node_modules/jsdom/package.json; head -30 test/ingest/zz-measure.test.ts; head -30 test/ingest/check-no-scratch-test.mjs`
+  It was exploratory only; Read/Glob can give the same information, so a rerun does not need it. Left: the whole task; no verify command was run.
+  Also denied, so the final outcome block is unchecked: `agentq task outcome check --file /home/martin/Desktop/project/agentS/.claude/worktrees/T-025/logs/T-025-outcome.md`
+- developer 2026-12-11: implemented url.ts, extract.ts, tests and fixtures; all four verify commands exit 0. To avoid wrong dates: JSON-LD only from Article/Posting/Report then WebPage objects; header/nav/aside/footer/comment/related dates and date labels over 100 chars are ignored.
+  The Contract gives `extractArticle` no fetch argument, so the "no request" test stubs the global `fetch` (weak evidence for jsdom's own loader; it relies on `resources` being unset). Outcome check not rerun (denied above).
+- qa 2026-12-11: task tests (20), typecheck, lint and `tests affected` pass; added `test/ingest/extract.qa.test.ts` (9 pass). Filed B-T025-1 (repro `extract.bug-date-area.test.ts`, 3 fail): dates in the sole `<article>` under `<main>`, or in the article's own `<footer>`, are dropped.
+  Decided: judged against the Contract's "inside the article area"; report is `ok: false`. Left: fix B-T025-1. No whole suite run; `tests affected` was run before the QA files existed.
+- developer 2026-12-11: fixed B-T025-1 in `extract.ts` (the story's own nested `<article>` and `<footer>` now count); 32 tests incl. QA + repro, typecheck, lint, `tests affected` exit 0. The 11:10 red verify predates the implementation.
+  Left: with the visible-text fallback, a dated teaser outside the article area can still be picked up. `logs/T-025-outcome.md` is my stale scratch file (staged, outside `touches`): drop it before commit.
