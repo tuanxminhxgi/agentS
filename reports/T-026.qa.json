@@ -1,0 +1,18 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/ingest/triage.test.ts: 24 developer tests pass",
+    "npm run typecheck and npm run lint exit 0 (lint covers the new QA test file)",
+    "agentq task tests affected --run exits 0",
+    "article_data neutralisation: upper/mixed case, whitespace variants (< / article_data >, tab), repeated tags, in title, url and body; exactly one opening and one closing tag remain, at start and end",
+    "neutralisation still holds when the body is truncated around an injected closing tag",
+    "truncation edges: body exactly maxBodyChars untouched; cut at whitespace; mid-word backs up to the previous word; body without whitespace still gets the marker; closing tag stays last",
+    "published line: invalid Date and dateUnknown with a present date both give 'unknown'",
+    "prefix: empty bannedTopics gives '(none)'; cachedPrefix and system identical across different runIds and articles",
+    "TriageReplySchema boundaries: relevance 0/10/-1, summary 600, reason 300, empty reason, bad timeliness, missing field",
+    "failure mapping (parse_error, refusal, max_tokens, api_error retryable true/false, non-LlmError rethrown) covered by the developer tests and read against src/llm/errors.ts",
+    "contract: no @anthropic-ai/sdk import, no model id, no DB, no edits to src/llm, src/ingest/types.ts, src/ingest/index.ts (read from the diff)"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/ingest/triage.qa.test.ts"]
+}

@@ -114,3 +114,14 @@ so it must never be able to steer the model.
 ## Handoff log
 - planner 2026-12-10: split from requirement 03. Assumptions: one `generate` per article (no batches); flags are
   recorded, not acted on. The injection test is the guard for the requirement's untrusted-data constraint.
+- developer 2026-12-12: wrote `src/ingest/triage-prompt.ts`, `src/ingest/triage.ts`, fixtures `injection-article.txt` / `long-article.txt`
+  and `test/ingest/triage.test.ts` (24 tests, FakeLlmGateway only). typecheck, lint, the triage test and `agentq task tests affected --run` pass.
+- Decisions: the tag neutraliser also catches whitespace variants (`< /ARTICLE_DATA >`); title and url are collapsed to one line so a
+  line break cannot forge a `published:` / `text:` field; an invalid Date shows `published: unknown`; `triageArticle` maps `LlmError.kind`
+  straight to `reason`, and `retryable` is true only for an `LlmApiError` with `retryable: true`.
+- Left: nothing for this task; T-028 calls `triageArticle` and stores the result. No verify line was left to the verifier.
+- Denied command: `agentq task outcome check --file logs/T-026-final.md` (needs approval in this session), so the outcome block is unchecked.
+- qa 2026-12-12: wrote `test/ingest/triage.qa.test.ts` (23 tests: tag-neutralisation variants incl. under truncation, truncation edges, invalid/unknown dates, empty banned list, prefix stability across runs, schema boundaries). Ran it with the task test, typecheck, lint and `agentq task tests affected --run`: all exit 0, no bugs filed.
+- Decided: no bug, because I found no reproducible defect. A cut inside a surrogate pair and look-alike Unicode tags are outside the contract, so I did not test them.
+- Denied command: `npx eslint test/ingest/triage.qa.test.ts` (single-file eslint needs approval); `npm run lint` covers the file instead.
+- Left to the verifier: the `verify:` lines of the task file. Whole suites were not run by me.
