@@ -15,7 +15,7 @@ _No open questions._
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
-## Supervisor proposals (7)
+## Supervisor proposals (9)
 
 - **S-002** · T-034 · environment-other · confidence medium · proposes escalate-human
   T-034 question 6 has its answer in a list below the colon. analysisGaps (../agent-tools/engine/scripts/doctor.mjs:57-58) reads only the first line, so calls it blank. Add text after that colon (task line 59) or fix the engine; see T-065. 19 tasks wait.
@@ -37,6 +37,12 @@ _No open questions._
   Apply by hand: decide by hand — `agentq task status`
 - **S-008** · T-040 · unknown · confidence low · proposes escalate-human
   Packet omits the cause. In T-040, analysis Q6 has nothing after its colon; the answer is in bullets below. T-065 says the readiness check reads only that first line (I did not check the engine). Put answer text on the Q6 line, or fix analysisGaps in agent-tools, then run planner sync.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-009** · T-041 · environment-other · confidence medium · proposes escalate-human
+  Q-008 is closed (A, by autopilot). T-041 answers question 6 in bullets under its label; T-065's diagnosis says the readiness check reads only the label line, so sees it blank (engine not re-checked). Fix: start the answer on the '6.' line, then run planner sync. Lasting fix: analysisGaps in agent-tools. No menu action does either.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-010** · T-042 · environment-other · confidence high · proposes escalate-human
+  False gap: analysisGaps (agent-tools doctor.mjs) reads only each answer's first line; T-042's question 6 ends at ':' with bullets below. Add text after that colon, and fix the parser (see T-065). No listed action does either.
   Apply by hand: decide by hand — `agentq task status`
 
 ## Supervisor decided (15)
