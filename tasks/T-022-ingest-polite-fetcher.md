@@ -1,7 +1,7 @@
 ---
 id: T-022
 title: Add the polite fetcher - robots.txt, one request per host with delay, conditional requests, timeouts, size cap
-status: doing
+status: done
 deps: [T-002, T-020]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/ingest/robots.test.ts test/ingest/polite-fetcher.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w2
-updated: 2026-12-11T11:02:26.206Z
+owner: null
+updated: 2026-12-11T11:08:28.225Z
 complexity: M
 tier: standard
 domains: []
