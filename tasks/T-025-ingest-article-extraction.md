@@ -1,7 +1,7 @@
 ---
 id: T-025
 title: Add article extraction with Readability and jsdom - title, canonical URL, date or date_unknown, author, language, text
-status: doing
+status: done
 deps: [T-020, T-023]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/ingest/url.test.ts test/ingest/extract.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w3
-updated: 2026-12-11T20:07:15.194Z
+owner: null
+updated: 2026-12-11T20:08:47.306Z
 complexity: M
 tier: standard
 domains: []
