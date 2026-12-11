@@ -1,7 +1,7 @@
 ---
 id: T-017
 title: Add reading a post's comments and hiding or unhiding a comment, as separate reader and moderator capabilities
-status: todo
+status: doing
 deps: [T-013]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/meta/comments.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T16:02:30.623Z
+owner: worker:w3
+updated: 2026-12-11T11:07:07.608Z
 complexity: S
 tier: light
 prefer-agent: null
