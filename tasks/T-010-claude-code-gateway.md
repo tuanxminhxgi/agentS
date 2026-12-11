@@ -1,7 +1,7 @@
 ---
 id: T-010
 title: Add the Claude Code headless gateway as the default llm.auth, with batch jobs run as sequential calls
-status: needs-decision
+status: draft
 deps: [T-008]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-11T11:03:39.355Z
+updated: 2026-12-11T11:24:08.232Z
 complexity: M
 tier: standard
 domains: []
@@ -33,8 +33,8 @@ touches:
   - test/fixtures/llm/claude-code-refusal.json
   - test/fixtures/llm/claude-code-error.json
 locks: []
-blocked-on: [Q-011]
-revise-for: []
+blocked-on: []
+revise-for: [Q-011]
 pattern: auto
 steps: []
 context: foundation-llm

@@ -1,10 +1,10 @@
 ---
 id: Q-011
 title: "How should the developer get the installed Claude CLI's flag names, which the task requires before writing claude-code.…"
-status: open
+status: closed
 blocks: [T-010]
 source: worker
-updated: 2026-12-11T11:03:39.355Z
+updated: 2026-12-11T11:24:08.223Z
 ---
 
 ## Question
@@ -19,3 +19,6 @@ How should the developer get the installed Claude CLI's flag names, which the ta
 A. The task only needs the help text, and the denial named only the version command.
 
 ## Answer
+A. The task only needs the help text, and the denial named only the version command.
+
+(decided by autopilot, 2026-12-11: the question's own recommendation — review it in the pull request and change it if it is wrong)
