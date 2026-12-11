@@ -1,7 +1,7 @@
 ---
 id: T-009
 title: Add the `doctor` CLI command - config valid, database reachable, migrations applied
-status: waiting-bugs
+status: doing
 deps: [T-002, T-003, T-004]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: worker:w2
-updated: 2026-12-11T10:57:03.110Z
+updated: 2026-12-11T10:59:54.679Z
 complexity: S
 tier: light
 domains: []

@@ -3,7 +3,7 @@ id: B-T009-2
 parent: T-009
 title: doctor prints the database password when it holds an unencoded slash
 severity: medium
-status: fixing
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/cli/doctor.password.test.ts
@@ -55,3 +55,12 @@ where intended (for example, an `@` left in the path).
 
 ## Handoff log
 - qa 2026-12-11: filed with a failing repro test.
+- fixer 2026-12-11: root cause: `describeTarget` in `src/cli/commands/doctor.ts` trusted `new URL()` when an unencoded `/`
+  ends the authority early. The password then lands in the path, or in the port (digits) and host.
+- fixer change: `describeTarget` returns undefined (so the check reports "DATABASE_URL is not a valid URL") when the
+  database name holds `/` or `@`, or when the raw text between `://` and the last `@` holds `/`, `?` or `#`. The second
+  rule also covers `postgres://agents:12?secret@host/db`, where the digits `12` were printed as the port.
+- verify: repro `doctor.password` passes; `doctor.test` and `doctor.edge` pass (12/12 without TEST_DATABASE_URL);
+  `npm run typecheck` and `npm run lint` exit 0; `agentq task tests affected --run` printed nothing (ran clean).
+- left: the change is uncommitted in the T-009 worktree. Repro test not edited. Verifier to re-run the parent verify lines.
+  Denied by the allow-list (not retried): `agentq task outcome check --file logs/B-T009-2-fixer-outcome.md`. The outcome block is in that file, unchecked.
