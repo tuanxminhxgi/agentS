@@ -35,13 +35,16 @@ function errorCode(error: unknown): string {
 }
 
 // Host, port and database name only: the URL's credentials never reach the output.
-// An unencoded "/" or "@" in the password makes the parser split the URL in the wrong place, so the
-// "database name" then holds part of the password. Treat that as an invalid URL instead of printing it.
+// An unencoded "/", "?" or "#" in the password makes the parser end the authority early, so the host, port
+// or "database name" then holds part of the password. Treat that as an invalid URL instead of printing it.
 function describeTarget(url: string): string | undefined {
   try {
     const parsed = new URL(url);
     const database = parsed.pathname.slice(1);
     if (database.includes('/') || database.includes('@')) return undefined;
+    const userInfoEnd = url.lastIndexOf('@');
+    const authorityStart = url.indexOf('://') + 3;
+    if (userInfoEnd > authorityStart && /[/?#]/.test(url.slice(authorityStart, userInfoEnd))) return undefined;
     return `${parsed.hostname}:${parsed.port || '5432'}/${database}`;
   } catch {
     return undefined;

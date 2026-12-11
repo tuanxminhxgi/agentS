@@ -117,3 +117,7 @@ field. This is the requirement's main acceptance check.
   `npm run typecheck` and `npm run lint` exit 0. Repro tests were not edited.
 - left: `agentq task tests affected --run` printed nothing again, so it is unverified; the verifier should re-run it.
   Denied by the allow-list (not retried): `agentq task outcome check --file logs/T-009-developer-outcome.md`. The outcome block is in that file, unchecked.
+- qa 2026-12-11 (re-check): both bug fixes hold. Added edge tests (unencoded password forms, no tables created, CLI exits
+  on a silent server); doctor + main tests 28/28 with none skipped, typecheck and lint exit 0. `tests affected --run`
+  printed nothing. No new bug: rejecting an unencoded `@` in a query or the `user:pw@/db?host=` socket form (read, not
+  run) is noted in `reports/T-009.qa.json`. Left: the verifier runs the `verify:` lines.
