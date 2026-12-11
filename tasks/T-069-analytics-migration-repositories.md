@@ -1,7 +1,7 @@
 ---
 id: T-069
 title: Add migration 0005 for page snapshots and versioned playbooks, and the page-scoped post-metrics, page-snapshots and playbooks repositories
-status: draft
+status: todo
 deps: [T-015, T-034, T-048]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-11T10:56:09.112Z
 complexity: M
 tier: standard
 domains: []
@@ -127,3 +127,4 @@ gives all of that as page-scoped repositories, so no analytics code writes SQL o
 ## Handoff log
 - planner 2026-12-11: split from requirement 05. Assumptions: a deleted post keeps its earlier metrics; no migration
   gate (same rule as T-021/T-034/T-048). Playbook versions are immutable rows numbered per page.
+- touches-check: added 0 file(s): none

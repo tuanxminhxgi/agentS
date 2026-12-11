@@ -15,7 +15,7 @@ _No open questions._
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
-## Supervisor proposals (11)
+## Supervisor proposals (15)
 
 - **S-002** · T-034 · environment-other · confidence medium · proposes escalate-human
   T-034 question 6 has its answer in a list below the colon. analysisGaps (../agent-tools/engine/scripts/doctor.mjs:57-58) reads only the first line, so calls it blank. Add text after that colon (task line 59) or fix the engine; see T-065. 19 tasks wait.
@@ -49,6 +49,18 @@ _No open questions._
   Apply by hand: decide by hand — `agentq task status`
 - **S-012** · T-024 · unknown · confidence medium · proposes escalate-human
   T-024 is a draft with no verify or touches. Its file asks for an owner-granted developer npm install/ci permission; the config now grants only npm view. Owner: grant it and add touches and a verify check, or drop T-024. No menu action does either.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-013** · T-066 · unknown · confidence low · proposes escalate-human
+  T-066 is a draft with no verify commands or touches, and no listed action can plan it. The task file's accepted diagnosis puts the fix in agent-tools (engine/templates/agent-developer.md), outside this repo. A person should decide whether to fix it there and close T-066 here, or have the planner write a contract for the local copy. Nothing is queued behind it.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-014** · T-065 · unknown · confidence medium · proposes escalate-human
+  T-065 is a draft with no `verify:` or `touches`. Its Diagnosis puts the code fix and test in agent-tools, outside this repo, which may be why none was added (inference). Fix `analysisGaps` there and close T-065, or have the planner add a check that runs here.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-015** · T-067 · unknown · confidence medium · proposes escalate-human
+  T-067 is a draft with no verify commands, and no category fits. Its task file says the engine source (engine/scripts/) is not in this repo, so a check here may not be possible. Either have the planner add verify and analysis, or close it and fix the engine upstream. No tasks wait on it.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-016** · T-071 · unknown · confidence low · proposes escalate-human
+  T-071 is a draft with no verify or touches. Its target, analysisGaps in ../agent-tools (outside this repo), still reads only each answer's first line; T-065 covers the same defect. That may be why no check was added (inference). Owner: fix and test it there, then close T-071 and T-065, or have the planner add a check that runs here. No listed action does this.
   Apply by hand: decide by hand — `agentq task status`
 
 ## Supervisor decided (15)
@@ -137,7 +149,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (16)
+## Full test gate (17)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -155,3 +167,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-005, T-047, T-023, T-057, T-027 at 63258bd: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-005, T-047, T-023, T-057, T-027, T-021 at c35adbe: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at e25cbe4: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — Local commits at 7a0526d: pushes remain held pending a conclusive green full gate.

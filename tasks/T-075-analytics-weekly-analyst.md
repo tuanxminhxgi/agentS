@@ -1,7 +1,7 @@
 ---
 id: T-075
 title: Add the weekly analyst that turns a page's aggregates into a new playbook version, and the runner's AnalyticsCollector that collects metrics and runs the analyst when due
-status: draft
+status: todo
 deps: [T-006, T-057, T-072, T-073]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-11T10:56:32.882Z
 complexity: M
 tier: heavy
 domains: []
@@ -134,3 +134,4 @@ starting it.
   level in T-069) and "the analyst sees aggregates, not raw comments". Assumptions: the analyst runs from the daily
   analytics stage when due; single `generate` calls. Numbered T-075 because T-074 is the pipeline wiring task
   (renumbered from T-071 by the queue).
+- touches-check: added 0 file(s): none

@@ -1,7 +1,7 @@
 ---
 id: T-076
 title: Add the analytics:collect, analytics:report and playbook:show commands, plug the analytics collector into run:daily, and export the analytics API
-status: draft
+status: todo
 deps: [T-062, T-063, T-072, T-073, T-075]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-11T10:56:41.970Z
 complexity: M
 tier: standard
 domains: []
@@ -120,3 +120,4 @@ collects metrics and refreshes due playbooks every day, so the feedback loop clo
 - planner 2026-12-11: split from requirement 05; the feature becomes reachable here (no dev flag exists, see the
   context pack). `test/cli/run-daily-command.test.ts` is T-062's file: this task only adds cases to it. Assumption:
   manual collect runs the analyst only with `--analyst`.
+- touches-check: added 0 file(s): none

@@ -1,7 +1,7 @@
 ---
 id: T-072
 title: Add the metrics collector - post insights at +24h and +7d with overdue catch-up, daily page snapshots, and deleted posts marked without a crash
-status: draft
+status: todo
 deps: [T-018, T-068, T-069]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: null
+updated: 2026-12-11T10:56:20.692Z
 complexity: M
 tier: standard
 domains: []
@@ -119,3 +119,4 @@ removed on Facebook must not break collection for the other 49 pages.
 - planner 2026-12-11: split from requirement 05; carries the acceptance "collector tests with mocked Meta, including
   a post deleted remotely -> marked, no crash". Assumptions: status check before the first window and on not-found;
   completed local days only; dry-run makes no Meta call.
+- touches-check: added 0 file(s): none
