@@ -1,0 +1,12 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/meta/client.test.ts test/cli/meta-commands.test.ts test/meta/client.edge.test.ts test/cli/meta-commands.edge.test.ts: 69/69 passed, DB cases not skipped",
+    "npx vitest run test/cli/meta-commands.qa.test.ts: 4/4 passed (missing config dir, malformed --post ids, --post without value, 190 hint with echoed token and no output)",
+    "npm run typecheck and npm run lint: exit 0 (lint run again after adding the QA test file)",
+    "agentq task tests affected --run: no output, no failure reported",
+    "Diff read against the Contract: exports, exit codes 0/1/2, hints, --at offset and window rules, idempotency key shape, DB error redaction, no bulk/all-pages post command"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/cli/meta-commands.qa.test.ts"]
+}
