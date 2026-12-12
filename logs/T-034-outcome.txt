@@ -1,0 +1,6 @@
+T-034: code is in place; verify was not re-run in this session.
+
+```outcome
+outcome: done
+summary: Migration 0003 and the four repositories are already staged; no product change. Verify was not re-run: a status command was denied, so I stopped (see Handoff log). Risk: the unlisted pipeline-repositories.edge.test.ts passes a UUID as a brief id and will likely fail on bigint ids.
+```

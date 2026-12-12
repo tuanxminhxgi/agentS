@@ -10,6 +10,9 @@ type NullableTimestamp = ColumnType<
   Date | string | null
 >;
 
+type OptionalText = ColumnType<string | null, string | null | undefined, string | null>;
+type OptionalJson = ColumnType<unknown, string | null | undefined, string | null>;
+
 export interface PagesTable {
   id: string;
   fb_page_id: string | null;
@@ -83,6 +86,10 @@ export interface BriefsTable {
   content: ColumnType<unknown, string, string>;
   status: string;
   created_at: CreatedAt;
+  slot_key: OptionalText;
+  attributes: ColumnType<unknown, string | undefined, string>;
+  dropped_reason: OptionalText;
+  updated_at: UpdatedAt;
 }
 
 export interface DraftsTable {
@@ -94,6 +101,14 @@ export interface DraftsTable {
   image_path: string | null;
   status: string;
   created_at: CreatedAt;
+  caption: OptionalText;
+  hashtags: ColumnType<string[], string[] | undefined, string[]>;
+  guard: OptionalJson;
+  image: OptionalJson;
+  prompt_version: OptionalText;
+  model: OptionalText;
+  fingerprint: OptionalText;
+  updated_at: UpdatedAt;
 }
 
 export interface ReviewsTable {
@@ -104,6 +119,8 @@ export interface ReviewsTable {
   issues: ColumnType<unknown, string | undefined, string>;
   model: string;
   created_at: CreatedAt;
+  prompt_version: OptionalText;
+  passed: Generated<boolean>;
 }
 
 export interface PostsTable {

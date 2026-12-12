@@ -132,3 +132,17 @@ are not offered to it again. All of it stays strictly per page.
 ## Handoff log
 - planner 2026-12-10: split from requirement 04. Assumptions: any brief marks its articles as used; no migration
   gate (same rule as T-021). The `(page_id, slot_key)` unique index is what makes re-planning impossible.
+- developer 2026-12-12: added `0003_pipeline.sql`, the `schema.ts` columns and `briefs.ts`, `drafts.ts`, `reviews.ts`,
+  `article-picks.ts` (reads via `selectForPage`; the two cross-table reads use a subquery, not a join, because the
+  unqualified `page_id` filter of `selectForPage` would be ambiguous after a join). Tests: `pipeline-repositories.test.ts` (20, real DB).
+- Decided: `insertDraft` / `insertReview` check the parent brief/draft belongs to the page (else `not found for page`), so a
+  page cannot attach rows to another page's brief; `briefToRow` is exported from `briefs.ts` for `drafts.ts`; `listPlannableArticles` also requires `timeliness is not null`.
+- Existing tests updated because they pin the migration list/columns/constraints/status `'s'`: `test/db/migrate.test.ts`,
+  `test/db/migrate.edge.test.ts` (outside the Contract's `migrate.test.ts`, same reason).
+- Ran: typecheck, lint, the vitest line of verify (+ `migrate.edge`), `agentq task tests affected --run`. Nothing left.
+- developer 2026-12-12 (second run): code already staged, no product change. Denied, so I stopped: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-034 && agentq task status 2>&1 | grep -E "T-034" ; git diff --stat`. No verify line re-run; all left to the verifier.
+- Check (from reading the diff, not run): `pipeline-repositories.edge.test.ts` (not in `touches`, not in the entry above) passes a UUID as a brief id; with bigint ids Postgres would reject it before the expected `not found` error, failing that case.
+- Also denied, so the outcome block is unchecked: `agentq task outcome check --file logs/T-034-outcome.txt`.
+- qa 2026-12-12: ran the five `test/db` files for this area (57/57 pass), typecheck and lint (exit 0), `agentq task tests affected --run` (exit 0, no output). No product bug; report in `reports/T-034.qa.json`.
+- Decided: the one first-run failure was a test defect (UUID passed as a `bigint` brief id), so I fixed only that input (`'999999'`) and the title in `pipeline-repositories.edge.test.ts`; no bug filed. The edit is unstaged.
+- Left: the verifier runs `verify:`.

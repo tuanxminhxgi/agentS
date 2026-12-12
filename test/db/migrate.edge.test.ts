@@ -80,6 +80,10 @@ const COLUMNS: Record<string, Record<string, string>> = {
     content: 'jsonb',
     status: 'text',
     created_at: NOW,
+    slot_key: 'text null',
+    attributes: "jsonb ='{}'::jsonb",
+    dropped_reason: 'text null',
+    updated_at: NOW,
   },
   drafts: {
     id: ID,
@@ -90,6 +94,14 @@ const COLUMNS: Record<string, Record<string, string>> = {
     image_path: 'text null',
     status: 'text',
     created_at: NOW,
+    caption: 'text null',
+    hashtags: "_text ='{}'::text[]",
+    guard: 'jsonb null',
+    image: 'jsonb null',
+    prompt_version: 'text null',
+    model: 'text null',
+    fingerprint: 'text null',
+    updated_at: NOW,
   },
   reviews: {
     id: ID,
@@ -99,6 +111,8 @@ const COLUMNS: Record<string, Record<string, string>> = {
     issues: "jsonb ='[]'::jsonb",
     model: 'text',
     created_at: NOW,
+    prompt_version: 'text null',
+    passed: 'bool =false',
   },
   posts: {
     id: ID,
@@ -274,6 +288,10 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
         'articles: CHECK (((relevance >= 0) AND (relevance <= 10)))',
         "articles: CHECK ((timeliness = ANY (ARRAY['timely'::text, 'evergreen'::text])))",
         "ingest_seen: CHECK ((outcome = ANY (ARRAY['inserted'::text, 'duplicate'::text, 'skipped'::text])))",
+        'briefs: UNIQUE (page_id, slot_key)',
+        'drafts: UNIQUE (brief_id, version)',
+        "briefs: CHECK ((status = ANY (ARRAY['briefed'::text, 'accepted'::text, 'awaiting-approval'::text, 'scheduled'::text, 'dropped'::text, 'no-article'::text])))",
+        "drafts: CHECK ((status = ANY (ARRAY['pending-review'::text, 'guard-failed'::text, 'rejected'::text, 'accepted'::text])))",
       ].sort(),
     );
   });
@@ -322,12 +340,12 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
       .executeTakeFirstOrThrow();
     const brief = await db
       .insertInto('briefs')
-      .values({ page_id: 'p', article_ids: [article.id], content: '[1]', status: 's' })
+      .values({ page_id: 'p', article_ids: [article.id], content: '[1]', status: 'briefed' })
       .returningAll()
       .executeTakeFirstOrThrow();
     const draft = await db
       .insertInto('drafts')
-      .values({ page_id: 'p', brief_id: brief.id, version: 1, text: 't', status: 's' })
+      .values({ page_id: 'p', brief_id: brief.id, version: 1, text: 't', status: 'pending-review' })
       .returningAll()
       .executeTakeFirstOrThrow();
     const review = await db
@@ -372,14 +390,18 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
 
       await expect(migrateToLatest(db)).rejects.toThrow(/0001_init.*already exists/);
       expect(await tablesIn(db, schema)).toEqual(['events']);
-      expect(await pendingMigrations(db)).toEqual(['0001_init', '0002_ingest']);
+      expect(await pendingMigrations(db)).toEqual(['0001_init', '0002_ingest', '0003_pipeline']);
     });
   });
 
   it('applies each migration once when two runners start together', async () => {
     await withEmptySchema(async (db) => {
       const results = await Promise.all([migrateToLatest(db), migrateToLatest(db)]);
-      expect(results.flatMap((result) => result.applied)).toEqual(['0001_init', '0002_ingest']);
+      expect(results.flatMap((result) => result.applied)).toEqual([
+        '0001_init',
+        '0002_ingest',
+        '0003_pipeline',
+      ]);
     });
   });
 
@@ -394,7 +416,10 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
   it('entry point prints the applied names, then that nothing is pending', async () => {
     await withEmptySchema(async (db, schema) => {
       const first = await runEntryPoint(urlFor(schema));
-      expect(first).toMatchObject({ code: 0, stdout: 'applied: 0001_init, 0002_ingest' });
+      expect(first).toMatchObject({
+        code: 0,
+        stdout: 'applied: 0001_init, 0002_ingest, 0003_pipeline',
+      });
       const second = await runEntryPoint(urlFor(schema));
       expect(second).toMatchObject({ code: 0, stdout: 'no pending migrations' });
       expect(await tablesIn(db, schema)).toEqual(Object.keys(COLUMNS).sort());

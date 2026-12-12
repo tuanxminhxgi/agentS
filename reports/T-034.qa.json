@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run on pipeline-repositories.edge, pipeline-repositories, migrate, migrate.edge and query-boundary tests (real test DB): 57 of 57 pass after the test fix below",
+    "First run: 56 passed, 1 failed. pipeline-repositories.edge.test.ts passed a UUID as a brief id and Postgres rejected it (invalid input syntax for type bigint). Test defect, not a product defect: brief ids are bigint. I changed only that test's input to the unused id '999999' (as ingest-repositories.edge.test.ts does) and its title; both assertions are unchanged",
+    "npm run typecheck and npm run lint exit 0",
+    "agentq task tests affected --run: exit 0 with no output, so it does not show which tests ran",
+    "0003_pipeline.sql against the context pack's DB changes: columns, defaults, both unique constraints and both status checks match; no schema-qualified names, no change to existing columns, posts untouched",
+    "Page isolation in the diff: every read and update of briefs, drafts, reviews and articles filters by page_id, including the subqueries; insertDraft and insertReview refuse a parent row of another page; no import from src/pipeline",
+    "Edge coverage already in the tests: concurrent insertBrief and insertDraft, inclusive since/minRelevance/timelySince boundaries, multi-article briefs, cross-page isolation, second migration run applies nothing"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/db/pipeline-repositories.edge.test.ts"
+  ]
+}
