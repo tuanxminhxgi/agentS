@@ -118,3 +118,6 @@ writer can fix.
   Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-038 && agentq task tests affected --run; echo "exit=$?"; ls tasks | grep -i '^B-'; cat vitest.config.ts`
   Suspects from reading `guards.ts`, NOT reproduced, so not filed: (1) `checkContact` skips a whole digit run followed by `%` (`0912 345 678 - 50%`); (2) `HOTLINE` matches the year range `1900-1945`; (3) `openingSentence` cuts at `TP. `, so different openings can read as a repeat;
   (4) `youtu.be/...` passes `links: none` (`be` not in `TLDS`); (5) non-breaking spaces split a phone number; (6) `checkAiLabel` accepts the label mid-sentence, not only as its own line. Left: reproduce these and file bugs for the confirmed ones.
+- qa 2026-12-12 (reproduction pass): all four reviewer findings reproduced (18/18 new cases fail); filed B-T038-1..4, one repro test each in `test/pipeline/guards-*.test.ts`; verdict in `reports/T-038.qa-repro.json`; typecheck and lint pass.
+  Decided: `found_by: security` (the reviewer's role), severity medium as claimed. No product code changed. The `verify:` task list and `agentq task tests affected --run` were not rerun in this pass (left to the verifier).
+  Left: fix the four bugs. Suspects (2), (3) and (6) of the earlier QA entry were outside this pass and remain unverified.

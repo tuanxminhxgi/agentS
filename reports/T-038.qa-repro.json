@@ -1,0 +1,1 @@
+{"reproduced": [{"rule": "injection", "file": "src/pipeline/guards.ts", "bug": "B-T038-1"}, {"rule": "injection", "file": "src/pipeline/guards.ts", "bug": "B-T038-2"}, {"rule": "injection", "file": "src/pipeline/guards.ts", "bug": "B-T038-3"}, {"rule": "injection", "file": "src/pipeline/guards.ts", "bug": "B-T038-4"}], "notReproduced": []}
