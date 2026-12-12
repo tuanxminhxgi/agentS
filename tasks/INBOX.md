@@ -72,9 +72,9 @@ _Nothing awaiting approval._
 - **S-073** · conductor · dirty-tree-unowned · confidence medium · ran escalate-human (automatic)
   escalate-human: conductor: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
-- **TR-043** · T-078 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-047 already open
-  Cannot be undone: an incident record is history
+- **S-074** · T-019 · out-of-scope-test · confidence medium · ran escalate-human (automatic)
+  escalate-human: T-019: escalated to a human (no notify channel configured; the INBOX shows it)
+  Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **TR-044** · B-T011-4 · held-too-long · confidence measured · ran incident (automatic)
   incident I-044 already open
   Cannot be undone: an incident record is history

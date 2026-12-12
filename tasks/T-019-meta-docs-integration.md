@@ -107,3 +107,4 @@ retry, secrets). This task is also the integrating last part: it runs the full s
   owner's Meta setup and the real post/status/insights runs are `manual:` (they need the owner's account); a refused
   post goes to the INBOX, as the requirement's open question asks.
 - 2026-12-12 conductor: verify red on HEAD too: npx vitest run — not caused by this task (root fix: T-090) — the parent stays stopped until a person releases it
+- 2026-12-12 supervisor (S-074, out-of-scope-test): escalate-human — T-019: escalated to a human (no notify channel configured; the INBOX shows it)
