@@ -104,7 +104,43 @@
   "//workers": "Number of parallel workers (each with its own worktree, test-DB schema and e2e ports). Size it to your machine's RAM. AGENT_QUEUE_WORKERS overrides it.",
   "resources": {},
   "//resources": "COUNTABLE shared resources: limit how many tasks hold one at the same time, without forcing the serial lane (unlike `locks`). A task holds a resource when one of its verify commands matches a regex in `verify`. Add \"serial\": true to also run those tasks in the serial lane. Example, one browser e2e stack at a time: {\"e2e-stack\": {\"verify\": [\"playwright\"], \"limit\": 1}}.",
-  "roles": {},
+  "roles": {
+    "developer": {
+      "bash": [
+        "Bash(npm view:*)"
+      ]
+    },
+    "fixer": {
+      "kind": "fixer",
+      "agent": "claude",
+      "model": "sonnet",
+      "when": {
+        "openBugs": true
+      },
+      "skills": [],
+      "writes": [
+        "**"
+      ],
+      "bash": [
+        "Bash(npm run:*)",
+        "Bash(npm test:*)",
+        "Bash(npx:*)",
+        "Bash(node:*)",
+        "Bash(cd:*)",
+        "Bash(npm install:*)",
+        "Bash(npm ci:*)",
+        "Bash(npm view:*)"
+      ],
+      "modelByRound": [
+        {
+          "from": 2,
+          "model": "opus"
+        }
+      ],
+      "effort": null,
+      "maxBudgetUsd": null
+    }
+  },
   "//roles": "Orchestration roles, merged with the built-in ones (developer, qa, security, planner, reflector). Each role: {kind: developer|evaluator|reviewer|fixer|planner, when: {domains?, riskAtLeast?, touches?, locks?, openBugs?, always?, diff?}, skills: [..], writes: [globs], model: opus|sonnet|haiku, bash?: [\"Bash(npx vitest:*)\"], modelByRound?: [{from: 2, model: \"opus\"}], maxBudgetUsd?: number, effort?: low|medium|high|xhigh|max|null}. `effort` is passed as --effort to every session of the role; leave it out and sessions follow the effortLevel in your own Claude Code settings. The `when` keys are ORed; `diff` ({paths, added?}, reviewers only) is an extra check on the real diff. Each role needs a prompt file .claude/agents/<role>.md - start reviewers from the engine's templates/agent-reviewer.md. Example: {\"docs-reviewer\": {\"kind\": \"reviewer\", \"when\": {\"touches\": [\"docs/**\"]}, \"writes\": [], \"model\": \"haiku\"}}.",
   "headings": {
     "handoff": "Handoff log",
@@ -147,6 +183,10 @@
   "//followups": "Follow-up tasks from reviewer findings. Findings never block merging; with this on, once a task is done its open findings are grouped by role + rule (the same issue in five places = ONE task that fixes the whole class) and become `draft` tasks the planner completes. A group qualifies when its highest severity is >= minSeverity OR it occurs >= recurringAt times. Each covered finding gets a `tracked` entry in reports/resolutions.json, so it is never turned into a task twice; findings on a follow-up task never create another one. Bugs filed after their parent was merged take the same path (bug status `moved`). mode: off | dry-run (only `task followups` prints the plan) | on (the conductor creates up to maxPerRound per round). roles: reviewer roles to use, null = all. AGENT_QUEUE_FOLLOWUPS overrides mode for one run.",
   "lessons": {
     "mode": "on",
+    "metric": "utility",
+    "evaluation": "library",
+    "libraryHoldout": 0.2,
+    "dormantAfterDays": 30,
     "maxPerRound": 1,
     "maxPromptChars": 3000,
     "promoteAt": 3,
@@ -162,9 +202,7 @@
     "mode": "on",
     "model": "haiku",
     "include": [
-      "engine/**",
-      "server/src/**",
-      "web/src/**"
+      "src/**"
     ],
     "exclude": [
       "**/*.json"
@@ -207,12 +245,16 @@
         },
         "supervisorMode": "act",
         "notifyMinLevel": "blocking",
-        "maxCostUsd": 10
+        "maxCostUsd": 1000
       }
     }
   },
   "supervisor": {
-    "mode": "act"
+    "mode": "act",
+    "minConfidence": "medium",
+    "idleMinutes": 2,
+    "maxPerHour": 40,
+    "resolveRebase": "on"
   },
   "gates": {
     "moneyMigration": "off"
@@ -244,14 +286,124 @@
     "apply-config-patch": "supervisor-auto"
   },
   "reviewerBugs": {
-    "mode": "on"
+    "mode": "on",
+    "minSeverity": "medium",
+    "maxRounds": 1,
+    "roles": null,
+    "reproducer": "qa"
   },
   "skipUnchangedEvaluators": true,
   "attempts": {
-    "maxSessions": 20,
+    "ladder": [
+      "retry",
+      "escalate-model",
+      "replan",
+      "supervisor"
+    ],
+    "maxSessions": 30,
     "maxCostUsd": 10
   },
   "context": {
+    "hotspotDays": 14,
+    "compactWindowByModel": {
+      "haiku": 90000
+    },
     "warnAt": 300000
-  }
+  },
+  "workflows": [
+    {
+      "name": "default",
+      "stages": [
+        {
+          "name": "develop",
+          "roles": [],
+          "fallback": "developer"
+        },
+        {
+          "name": "stage-1",
+          "roles": [
+            {
+              "role": "qa"
+            }
+          ]
+        },
+        {
+          "verify": true
+        },
+        {
+          "name": "stage-2",
+          "roles": [
+            {
+              "role": "security",
+              "when": {
+                "riskAtLeast": "high"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "escalation": {
+    "onRepeatedFailure": {
+      "model": "opus"
+    }
+  },
+  "rag": {
+    "planner": {
+      "mode": "on",
+      "holdout": 0.2
+    },
+    "lessons": {
+      "mode": "on",
+      "minScore": 0.5
+    }
+  },
+  "digest": {
+    "dailyAt": "08:00",
+    "maxChars": 3500
+  },
+  "utility": {
+    "weights": {
+      "cost": 0.02,
+      "leadHour": 0.01,
+      "humanStop": 0.2
+    },
+    "maxLeadHours": 24
+  },
+  "router": {
+    "retryEscalates": true
+  },
+  "experiments": {
+    "requireBench": true,
+    "metric": "utility"
+  },
+  "pool": [
+    {
+      "id": "claude-haiku",
+      "agent": "claude",
+      "model": "haiku",
+      "effort": null,
+      "tiers": [
+        "light"
+      ],
+      "maxRisk": "low",
+      "maxConcurrent": 4,
+      "cost": 0.25
+    },
+    {
+      "id": "claude-sonnet",
+      "agent": "claude",
+      "model": "sonnet",
+      "effort": "high",
+      "tiers": [
+        "light",
+        "standard",
+        "heavy"
+      ],
+      "maxRisk": "high",
+      "maxConcurrent": 8,
+      "cost": 1
+    }
+  ]
 }

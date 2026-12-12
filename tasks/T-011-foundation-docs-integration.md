@@ -1,7 +1,7 @@
 ---
 id: T-011
 title: Add the README and foundation docs, and run the full check for requirement 01
-status: needs-human
+status: done
 deps: [T-001, T-002, T-003, T-004, T-005, T-006, T-007, T-008, T-009]
 gate: none
 verify:
@@ -18,7 +18,7 @@ manual:
   - "With Docker running: `docker compose up -d db && npm run db:migrate` lists the applied migration, and a second `npm run db:migrate` prints `no pending migrations`."
   - "`npm run cli -- doctor` exits 0 with the repo config and the migrated dev DB; copying `test/fixtures/config/broken/pages/broken-page.yaml` into `config/pages/` makes it exit 1, naming the file and `postsPerDay` (remove the copy afterwards)."
 owner: null
-updated: 2026-12-12T01:21:48.616Z
+updated: 2026-12-12T01:48:40.995Z
 complexity: S
 tier: light
 domains: []
@@ -116,3 +116,7 @@ suite on the merged result.
 - qa 2026-12-12 (second pass): the B-T011-5 fix in `src/db/migrate.ts` holds. `test/db/migrate-concurrent-schema-drop.test.ts` passes (it failed twice before), and `npx vitest run test/db test/llm` passes (17 files, 162 tests). Typecheck, lint, the four greps and `agentq task tests affected --run` pass.
 - qa 2026-12-12: added `test/db/migrate-fresh-schema-churn.test.ts` (25 fresh-schema migrations next to schema churn, the transaction path). It passes. I did not check that it fails without the fix, because QA may not change code. The fix wraps `db` in a Proxy; if a Kysely upgrade changes how the Migrator reads `db.introspection`, these two tests will show it.
 - qa 2026-12-12: `ok: true`, `bugs: []`. Left to the verifier: the full `npx vitest run` line and the three `manual:` items (clean clone, Docker migrate twice, real doctor). `tasks/B-T011-5-*.md` is not in the worktree, so the fixer's bug file may need closing outside this task.
+- 2026-12-12 supervisor (S-072, manual-check): escalate-human — T-011: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-12T01:45:26.280Z · T-011: confirmed the manual checks of on dashboard by the dashboard
+- 2026-12-12T01:45:26.280Z · T-011: the dashboard answer of the dashboard was NOT applied — done T-011 --manual-ok failed (exit 1): [2m   Duration [22m 60.36s[2m (tests 85%, import 10%, transform 5%)[22m | full output: logs/agent-queue/T-011/verify-full-2026-12-12T01-45-26-429Z-3.log | Not passed: 1 verify command(s) failed — NOT marking done.
+- 2026-12-12T01:47:56.466Z · T-011: confirmed the manual checks of on dashboard by the dashboard

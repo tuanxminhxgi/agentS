@@ -15,13 +15,16 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",
+    "@fontsource/be-vietnam-pro": "^5.3.1",
     "@mozilla/readability": "^0.6.0",
+    "@resvg/resvg-js": "^2.6.2",
     "fast-xml-parser": "^5.12.1",
     "jsdom": "^31.1.0",
     "kysely": "^0.29.9",
     "pg": "^8.23.1",
     "pino": "^10.4.0",
     "robots-parser": "^3.1.2",
+    "satori": "^0.64.3",
     "yaml": "^2.9.1",
     "zod": "^4.6.7"
   },
