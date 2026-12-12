@@ -110,3 +110,14 @@ rendered from a template at the configured size and under the configured byte li
 - planner 2026-12-10: split from requirement 04; carries the acceptance "a template renders a PNG of the configured
   size under the configured byte limit". Assumptions: AI images posted untouched; background kind chosen at planning
   time with gradient fallback. Manual check for glyphs/layout (text rendering cannot be judged by a test).
+- developer 2026-12-12: renderer, fixtures and tests are in place; `npm run typecheck`, `npm run lint` and
+  `npx vitest run test/pipeline/image.test.ts` (21 tests) pass. Each font subset has its own family name, because satori
+  picks one font per family and weight.
+  Denied, so I stopped here: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-040 && cat tasks/T-040-pipeline-image-renderer.md | head -20; ls test/.output/pipeline/image; agentq task worktree --help 2>&1 | head`
+  Left: `agentq task tests affected --run` (not run, verifier); the manual PNG look (I did not view them); staged scratch
+  script `logs/debug-image.ts` is outside the Contract and `touches`, and should be removed before merge.
+  Also denied: `agentq task outcome check --file /tmp/T-040-developer-outcome.md`, so the outcome block is unchecked.
+- qa 2026-12-12: INCOMPLETE, `reports/T-040.qa.json` is ok=false. Ran `npx vitest run test/pipeline/image.test.ts` (21 pass) and read the diff; no bug filed (none reproduced). Stopped on a denied command:
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-040 && git diff --cached --name-only && git check-ignore -v --no-index logs/debug-image.ts test/.output/pipeline/image/quote-card-1080.png; ls logs test/pipeline; cat vitest.config.ts tsconfig.json .gitignore`
+  Left: edge-case tests, `agentq task tests affected --run`, typecheck/lint, the manual PNG look. Staged `logs/debug-image.ts` is a scratch script outside `touches`; remove it before merge.
+  Untested risks: NFD Vietnamese headline, corrupt stock JPEG with a valid signature (gradient fallback?), all-caps headline clipping at 1200x630, solid re-render when only the gradient exceeds `maxBytes`, JPEG AI output.

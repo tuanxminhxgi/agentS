@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "checked": [
+    "npx vitest run test/pipeline/image.test.ts: 21 tests passed",
+    "read the diff against the task Contract and Do not sections (reading only, no extra tests)",
+    "INCOMPLETE: stopped on a denied command; no edge-case tests written; tests affected, typecheck, lint and the manual PNG check not run. ok=false means QA is unfinished, not that a defect was reproduced",
+    "observation: staged logs/debug-image.ts is a scratch script outside the task's touches and should be removed before merge"
+  ],
+  "bugs": [],
+  "rerun": []
+}
