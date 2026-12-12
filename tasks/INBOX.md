@@ -25,12 +25,11 @@ No option is recommended: test/core/config.test.ts is not in both the bug's and 
 
 Answer:
 
-## Awaiting approval (4)
+## Awaiting approval (3)
 
 - The main tree has 6 uncommitted changed file(s) owned by no task — the serial lane is waiting (`.claude/agent-queue.config.json`, `.claude/agents/investigator.md`, `.claude/agents/supervisor.md`, `.claude/agents/touches-checker.md`, `package-lock.json`, …); commit or stash (`git stash`), then rerun
 - **T-011** · Add the README and foundation docs, and run the full check for requirement 01 — needs a visual check: On a fresh clone: `npm ci && npm run check` exits 0.
 - T-011 agent/T-011 behind 10 conflicts ["src/cli/commands/doctor.ts"]
-- **T-018** · Add the createMetaClient facade and the meta:pages, meta:post-test, meta:status and meta:insights CLI commands — needs human review
 - **B-T011-4** (bug of T-011, medium) · test/core/config.test.ts pins an app config without the meta, runner and watchdog sections — fix rounds exhausted
 
 ## Improvement report
@@ -105,9 +104,9 @@ Answer:
 - **S-060** · T-080 · data-dependent-question · confidence medium · proposes escalate-human
   Q-013 lists options A, B and C and says "None" for its recommendation. Both rejected diagnoses failed only on `location.file: no such file`. They agree that conductor `agent.end` events land in `roles:(unknown)`. A person should pick A (use diagnosis 2) or B (cancel the draft).
   Apply by hand: decide by hand — `agentq task status`
-- **S-062** · T-018 · environment-limit · confidence medium · proposes release
-  All 21 sessions ended on the weekly usage limit before the model ran, so the packet shows no code defect. The limit reset at 3am Asia/Ho_Chi_Minh, which is 20:00 UTC, and the latest stop was at 00:45Z (07:45 local), so a retry should work. The attempt budget is spent, so a human may need to raise attempts.maxSessions or maxCostUsd. The worktree and commit are kept.
-  Apply by hand: `agentq task release T-018`
+- **S-065** · T-011 (bug B-T011-4) · question-with-recommendation · confidence high · proposes answer-recommended
+  B-T011-4 waits on Q-014. The fixer found the repro test stale, because AppConfigSchema defines meta, runner and watchdog on purpose. Q-014 lists a recommendation (A: set test-defect: true and let the fixer update the test). Answering it reopens the bug.
+  Apply by hand: write the recommended option on the answer line of B-T011-4 in the INBOX, then `agentq task planner sync`
 
 ## Supervisor decided (15)
 
@@ -195,7 +194,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (36)
+## Full test gate (37)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -233,3 +232,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058, T-028, T-018 at acffb34: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058, T-028, T-018, T-018 at 102b010: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058, T-028, T-018, T-018, T-018 at cb7400a: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — Local commits at e99c688: pushes remain held pending a conclusive green full gate.
