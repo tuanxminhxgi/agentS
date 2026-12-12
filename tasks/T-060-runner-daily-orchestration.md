@@ -1,7 +1,7 @@
 ---
 id: T-060
 title: Add the runDaily orchestration - lock, stage order, bounded page pool, pause handling, stage events and run summary
-status: todo
+status: doing
 deps: [T-005, T-035, T-043, T-057, T-058]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/runner/daily.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-10T17:03:12.691Z
+owner: worker:w2
+updated: 2026-12-12T06:18:26.754Z
 complexity: M
 tier: standard
 domains: []
