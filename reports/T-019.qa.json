@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "checked": [
+    "npm run typecheck and npm run lint: exit 0 (lint run again after adding the QA test file)",
+    "the five grep -q lines (META_SYSTEM_USER_TOKEN, pages_manage_posts, meta:post-test, graphApiVersion in docs; docs/meta-graph.md in README.md): all pass",
+    "agentq task tests affected --run: no output, no failure reported",
+    "docs/meta-graph.md read against src/cli/commands/meta.ts: options, exit codes 0/1/2, hints for auth and permission, --at offset rule, default idempotency key, reused suffix, status lines, --no-sync",
+    "docs read against src/meta/client.ts, errors.ts, retry.ts, usage.ts, http.ts, publish.ts, insights.ts and the meta block of config/app.yaml: capabilities, error kinds and retryable ones, backoff formula, retry modes, usage thresholds and waits, Bearer header and appsecret_proof, paging by cursors.after, token redaction, REJECTED kinds and the pending/uncertain rule, config keys and defaults all match",
+    "README.md: new Meta Graph API section links docs/meta-graph.md and names meta:pages; T-011 content kept",
+    "No real token, app secret or page id found in the docs (only 1000000000000001-style fake ids)",
+    "test/docs/meta-graph-insights-example.test.ts: the meta:insights example prints post_clicks as a value and as unsupported, which the command cannot do (B-T019-1)"
+  ],
+  "bugs": ["B-T019-1"],
+  "rerun": ["npx vitest run test/docs/meta-graph-insights-example.test.ts"]
+}

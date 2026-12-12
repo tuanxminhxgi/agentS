@@ -107,3 +107,19 @@ retry, secrets). This task is also the integrating last part: it runs the full s
 - 2026-12-12 conductor: verify red on HEAD too: npx vitest run — not caused by this task (root fix: T-090) — the parent stays stopped until a person releases it
 - 2026-12-12 supervisor (S-074, out-of-scope-test): escalate-human — T-019: escalated to a human (no notify channel configured; the INBOX shows it)
 - 2026-12-12 conductor: baseline green again (command green on HEAD 96596bd6) — retried
+- developer: wrote `docs/meta-graph.md` (owner setup, the four commands with output examples and exit codes, the
+  `meta` config block, how the client works) from the merged `src/meta/*.ts`, `src/cli/commands/meta.ts` and the
+  `meta` block of `config/app.yaml`; added a "Meta Graph API" section to `README.md` after the quick start, keeping
+  T-011's content. Only fake ids and tokens appear in the docs.
+- developer: code differs from the Contract in one place, documented as the code: `--now` is not checked against
+  test pages (the docs say "test pages only" as an owner rule). Not changed here, per "Do not change code". A bug or
+  a code guard is for the owner to decide. The insights fallback, usage waits and error kinds are described as merged.
+- developer: ran `npm run typecheck` and `npm run lint` (both clean), the five `grep -q` lines (pass), and
+  `agentq task tests affected --run` (no output, no affected tests). Left `npx vitest run` to the verifier: it is a
+  whole-suite line and the role rules forbid running it here. The four `manual:` items need the owner's Meta account.
+- denied by the allow-list, not run: `agentq task outcome check --file /tmp/T-019-outcome.md`. The outcome block
+  in my final message was not validated by that command; the verifier or owner should run it.
+- left: verifier runs `npx vitest run` (with `TEST_DATABASE_URL`) and the owner confirms the four `manual:` items.
+- qa: read the docs against the merged `src/meta`, `src/cli/commands/meta.ts` and `config/app.yaml`; ran typecheck, lint, the five greps and `agentq task tests affected --run` (all clean). Everything matches the code except one example: the `meta:insights` output shows `post_clicks` as a value and as `unsupported`. Filed B-T019-1 (docs only, low) with the repro `test/docs/meta-graph-insights-example.test.ts`.
+- qa: small gaps, not filed as bugs: `meta:status` has a third `local:` reason (`no profile for Facebook page <id>`) that the docs omit; `--now` is not guarded by code (the docs say so).
+- qa: left to the verifier: `npx vitest run` (whole suite) and the four `manual:` items. `ok` is false until B-T019-1 is fixed.

@@ -26,6 +26,12 @@ npm run cli -- doctor             # checks config, database and migrations
 `npm run cli -- doctor` loads `.env` itself. `npm run db:migrate` does not, which is why the quick start
 sources `.env` first. A second `npm run db:migrate` prints `no pending migrations`.
 
+## Meta Graph API
+
+agentS talks to Facebook Pages through the Meta Graph API. The owner's Meta setup (Business Portfolio, System User,
+token) and the `meta:*` commands are described in [docs/meta-graph.md](docs/meta-graph.md). The first check, once
+`META_SYSTEM_USER_TOKEN` and `META_APP_SECRET` are in `.env`, is `npm run cli -- meta:pages`.
+
 ## Scripts
 
 | Script               | What it does                                             |
