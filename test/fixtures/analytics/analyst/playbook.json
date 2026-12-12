@@ -1,0 +1,17 @@
+{
+  "summary": "Bài mở đầu bằng con số đang có lượt tiếp cận cao hơn.",
+  "doMore": ["Mở đầu bằng một con số cụ thể", "Đăng thêm bản tin ngắn"],
+  "doLess": ["Hạn chế mở đầu bằng câu hỏi chung chung"],
+  "timelyShare": 0.7,
+  "formats": null,
+  "hookStyles": ["number", "question"],
+  "imageTemplates": null,
+  "experiments": [
+    {
+      "name": "hook-test",
+      "attribute": "hookStyle",
+      "arms": ["question", "number"],
+      "hypothesis": "Con số ở câu đầu giúp tăng lượt tiếp cận."
+    }
+  ]
+}

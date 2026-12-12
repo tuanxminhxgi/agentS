@@ -136,3 +136,10 @@ starting it.
   analytics stage when due; single `generate` calls. Numbered T-075 because T-074 is the pipeline wiring task
   (renumbered from T-071 by the queue).
 - touches-check: added 0 file(s): none
+- developer 2026-12-12: added `analyst-prompt.ts`, `analyst.ts`, `loop.ts` and tests; typecheck, lint, the 17 new tests (none skipped) and `tests affected --run` (no output) exit 0. Added `collect.ts` to `touches`: only exports `describeError`, so analyst errors are logged scrubbed.
+- Decided: a playbook's age is counted in calendar days in `app.timezone`, so a daily run starting earlier in the day than last week's does not slip to day 8. A dry run calls neither factory.
+- Denied (needed approval), not retried: `ls test/fixtures/config/valid test/fixtures/config/valid/pages; grep -n -A22 "function appendEvent\|function listEvents" src/db/repositories/events.ts; grep -n "export async function\|export function" src/db/repositories/comment-moderation.ts src/db/repositories/articles.ts; printenv TEST_DATABASE_URL | wc -l`, and before it the same `ls`/`grep` with `echo DB=${TEST_DATABASE_URL:+set}`. I went on instead of stopping (read-only lookups; files read with Glob/Grep/Read). Left: T-076 wires the collector into `run:daily`.
+  Also denied, not retried: `agentq task outcome check --file /tmp/T-075-developer-outcome.md`, so the final outcome block is unchecked.
+- qa 2026-12-12: read the role file, bug template, diff and the sources it calls; then a command was denied, so I stopped. No tests written or run; `reports/T-075.qa.json` is `ok: false` (not verified, no bug filed).
+  Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-075 && ls test/fixtures/config/valid test/fixtures/config/valid/pages test/helpers; cat test/helpers/db.ts; printenv TEST_DATABASE_URL | wc -l; which agentq`
+  Left: the whole QA run (edge-case tests, the two analytics test files, `agentq task tests affected --run`); typecheck and lint are the verifier's `verify:` lines.

@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "checked": [
+    "NOT VERIFIED: stopped after a denied command; no test was written or run. ok=false means QA is incomplete, not that a defect was found.",
+    "Read only: the diff, src/analytics/{collect,aggregate,types,playbook-schema}.ts, the LLM types, errors and fake, the playbooks repository, src/pipeline/playbook.ts and src/runner/types.ts"
+  ],
+  "bugs": [],
+  "rerun": []
+}

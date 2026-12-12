@@ -257,7 +257,7 @@ export async function collectPage(
 }
 
 /** One line without secrets, fit for a report. */
-function describeError(error: unknown): string {
+export function describeError(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   return secretValues()
     .sort((a, b) => b.length - a.length)
