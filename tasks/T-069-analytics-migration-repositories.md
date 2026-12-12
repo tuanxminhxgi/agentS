@@ -1,7 +1,7 @@
 ---
 id: T-069
 title: Add migration 0005 for page snapshots and versioned playbooks, and the page-scoped post-metrics, page-snapshots and playbooks repositories
-status: doing
+status: done
 deps: [T-015, T-034, T-048]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/db/analytics-repositories.test.ts test/db/migrate.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-12T06:15:26.551Z
+owner: null
+updated: 2026-12-12T06:23:09.545Z
 complexity: M
 tier: standard
 domains: []
