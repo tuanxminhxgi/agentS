@@ -56,3 +56,7 @@ AssertionError: expected [ { key: '2026-12-12#1', …(2) }, …(1) ] to have a l
 `test/pipeline/slots-adjacent-windows.qa.test.ts`
 
 ## Handoff log
+- fixer 2026-12-12: root cause - `placePage` skipped the whole window when its allocated count did not fit after the previous window's last slot (`room < 0`).
+- Changed only `src/pipeline/slots.ts`: the count is now capped to what fits from `low` to `win.last` (possibly 0). `n` still advances by the allocated count, so other slot numbers do not move; windows that already fit place as before. Dropped slots are not moved to later windows.
+- Repro was red before and is green now. typecheck, lint, the slots/pick tests, the invariants QA test and `agentq task tests affected --run` pass. The B-T035-2 and B-T035-3 repro tests were not run (separate bugs).
+- Denied command (needs approval, not retried): `agentq task outcome check --file /tmp/B-T035-1-outcome.md` - the outcome block was not machine-checked.

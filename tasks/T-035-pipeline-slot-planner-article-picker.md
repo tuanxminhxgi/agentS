@@ -16,11 +16,15 @@ complexity: M
 tier: standard
 domains: []
 touches:
-  - src/pipeline/slots.ts
-  - src/pipeline/pick.ts
-  - src/pipeline/playbook.ts
-  - test/pipeline/slots.test.ts
-  - test/pipeline/pick.test.ts
+  - "src/pipeline/slots.ts"
+  - "src/pipeline/pick.ts"
+  - "src/pipeline/playbook.ts"
+  - "test/pipeline/slots.test.ts"
+  - "test/pipeline/pick.test.ts"
+  - "test/pipeline/slots-adjacent-windows.qa.test.ts"
+  - "test/pipeline/slots-bad-month.qa.test.ts"
+  - "test/pipeline/slots-dst.qa.test.ts"
+  - "test/pipeline/slots-invariants.qa.test.ts"
 locks: []
 blocked-on: []
 revise-for: []

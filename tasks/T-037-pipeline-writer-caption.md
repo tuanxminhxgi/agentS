@@ -1,7 +1,7 @@
 ---
 id: T-037
 title: Add the writer - Vietnamese post prompt in the page voice, batch items for first drafts and rewrites, and code-built captions with source credit
-status: draft
+status: doing
 deps: [T-006, T-033]
 gate: none
 verify:
@@ -10,18 +10,19 @@ verify:
   - npx vitest run test/pipeline/writer.test.ts test/pipeline/caption.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w4
+updated: 2026-12-12T06:02:01.836Z
 complexity: M
 tier: standard
 domains: []
 touches:
-  - src/pipeline/writer.ts
-  - src/pipeline/writer-prompt.ts
-  - src/pipeline/caption.ts
-  - test/pipeline/writer.test.ts
-  - test/pipeline/caption.test.ts
-  - test/fixtures/pipeline/writer/**
+  - "src/pipeline/writer.ts"
+  - "src/pipeline/writer-prompt.ts"
+  - "src/pipeline/caption.ts"
+  - "test/pipeline/writer.test.ts"
+  - "test/pipeline/caption.test.ts"
+  - "test/fixtures/pipeline/writer/**"
+  - "test/pipeline/writer-edge.test.ts"
 locks: []
 blocked-on: []
 revise-for: []

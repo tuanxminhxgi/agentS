@@ -121,3 +121,5 @@ rendered from a template at the configured size and under the configured byte li
   `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-040 && git diff --cached --name-only && git check-ignore -v --no-index logs/debug-image.ts test/.output/pipeline/image/quote-card-1080.png; ls logs test/pipeline; cat vitest.config.ts tsconfig.json .gitignore`
   Left: edge-case tests, `agentq task tests affected --run`, typecheck/lint, the manual PNG look. Staged `logs/debug-image.ts` is a scratch script outside `touches`; remove it before merge.
   Untested risks: NFD Vietnamese headline, corrupt stock JPEG with a valid signature (gradient fallback?), all-caps headline clipping at 1200x630, solid re-render when only the gradient exceeds `maxBytes`, JPEG AI output.
+- 2026-12-12 supervisor (S-108, manual-check): escalate-human — T-040: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-12 supervisor (S-109, manual-check): escalate-human — T-040: escalated to a human (no notify channel configured; the INBOX shows it)
