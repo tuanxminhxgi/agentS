@@ -1,7 +1,7 @@
 ---
 id: T-070
 title: Add post attributes (hour and length buckets, planning attributes, objective per page) and the DB playbook provider that merges the latest version over the profile
-status: draft
+status: todo
 deps: [T-035, T-068, T-069]
 gate: none
 verify:

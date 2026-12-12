@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-11T11:24:08.232Z
+updated: 2026-12-12T04:51:50.658Z
 complexity: M
 tier: standard
 domains: []
@@ -34,7 +34,7 @@ touches:
   - test/fixtures/llm/claude-code-error.json
 locks: []
 blocked-on: []
-revise-for: [Q-011]
+revise-for: [Q-011, Q-015]
 pattern: auto
 steps: []
 context: foundation-llm
@@ -202,3 +202,4 @@ selected with `llm.auth: api-key`.
   later: T-011's docs describe `claude-code` as pending and need a follow-up docs task once this lands. `doctor`
   (T-009) does not check that `claude` is installed and logged in.
 - 2026-12-11 supervisor (S-017, question-with-recommendation): escalate-human — T-010: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-12 supervisor (S-085, question-with-recommendation): answer-recommended — Q-015 answered with its own recommendation

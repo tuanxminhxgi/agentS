@@ -1,7 +1,7 @@
 ---
 id: T-083
 title: "Fix at the root: time - verify:npm run lint"
-status: draft
+status: todo
 deps: []
 gate: none
 verify: []

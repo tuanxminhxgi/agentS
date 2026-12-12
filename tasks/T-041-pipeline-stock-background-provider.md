@@ -1,7 +1,7 @@
 ---
 id: T-041
 title: Add the Pexels stock-photo background provider (Q-008 = A), with attribution stored for every image
-status: draft
+status: todo
 deps: [T-040]
 gate: none
 verify:

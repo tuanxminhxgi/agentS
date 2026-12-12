@@ -1,7 +1,7 @@
 ---
 id: T-089
 title: "Fix at the root: environment-other — needs human attempt budget exhausted sessions never reached the model check the"
-status: draft
+status: todo
 deps: []
 gate: none
 verify: []

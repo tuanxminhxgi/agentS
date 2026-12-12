@@ -1,7 +1,7 @@
 ---
 id: T-042
 title: Add the resumable batch runner and the write-guard-review loop with at most two rewrites per slot
-status: draft
+status: todo
 deps: [T-008, T-010, T-034, T-037, T-038, T-039]
 gate: none
 verify:

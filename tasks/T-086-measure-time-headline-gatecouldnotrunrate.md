@@ -1,7 +1,7 @@
 ---
 id: T-086
 title: "Measure: time - headline:gateCouldNotRunRate"
-status: draft
+status: todo
 deps: []
 gate: none
 verify: []

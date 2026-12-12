@@ -1,7 +1,7 @@
 ---
 id: T-024
 title: "Fix at the root: owner-intervention — owner-intervention:answer-sync:question:open"
-status: draft
+status: todo
 deps: []
 gate: none
 verify: []

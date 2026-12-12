@@ -1,7 +1,7 @@
 ---
 id: T-084
 title: "Measure: time - headline:idleSlotHoursWhileReady"
-status: draft
+status: todo
 deps: []
 gate: none
 verify: []

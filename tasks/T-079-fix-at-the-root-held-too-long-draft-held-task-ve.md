@@ -1,7 +1,7 @@
 ---
 id: T-079
 title: "Fix at the root: held-too-long — draft-held:task:verify-gap"
-status: draft
+status: todo
 deps: []
 gate: none
 verify: []

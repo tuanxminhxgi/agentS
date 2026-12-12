@@ -1,7 +1,7 @@
 ---
 id: T-043
 title: Add the schedule stage - global and per-page pause checked right before the Meta call, shadow mode, idempotent slot keys and owner approval
-status: draft
+status: todo
 deps: [T-005, T-015, T-034]
 gate: none
 verify:

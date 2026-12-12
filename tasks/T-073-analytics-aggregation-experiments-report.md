@@ -1,7 +1,7 @@
 ---
 id: T-073
 title: Add per-page aggregation by attribute, the experiment arm comparison with sample counts, and the markdown analytics report
-status: draft
+status: todo
 deps: [T-068, T-069, T-070]
 gate: none
 verify:

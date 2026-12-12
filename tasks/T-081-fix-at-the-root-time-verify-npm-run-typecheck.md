@@ -1,7 +1,7 @@
 ---
 id: T-081
 title: "Fix at the root: time - verify:npm run typecheck"
-status: draft
+status: todo
 deps: []
 gate: none
 verify: []
