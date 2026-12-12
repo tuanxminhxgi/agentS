@@ -3,7 +3,7 @@ id: B-T035-3
 parent: T-035
 title: On a spring-forward day two pages can get slots at the same instant
 severity: low
-status: open
+status: fixing
 found_by: qa
 verify:
   - npx vitest run test/pipeline/slots-dst.qa.test.ts

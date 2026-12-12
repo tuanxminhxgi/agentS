@@ -3,7 +3,7 @@ id: B-T035-2
 parent: T-035
 title: zonedMinuteToUtc accepts month 00 and 13 and silently returns a time in another year
 severity: low
-status: open
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/pipeline/slots-bad-month.qa.test.ts
@@ -49,3 +49,7 @@ AssertionError: expected function to throw an error, but it didn't
 `test/pipeline/slots-bad-month.qa.test.ts`
 
 ## Handoff log
+- fixer 2026-12-12: root cause - `zonedMinuteToUtc` compared only the day of the built date, so month 00/13 rolled into another year.
+- Changed `src/pipeline/slots.ts`: the calendar check now compares month and day (month + day is enough; a two-digit month or day cannot roll over and match both). Repro test not edited.
+- Repro test failed 2/2 before, passes 2/2 after. typecheck, lint, `slots.test.ts` + `pick.test.ts` (37 tests) pass; `agentq task tests affected --run` exited 0 with no output. No commit.
+- Denied command (needs approval, not retried): `agentq task outcome check --file /tmp/B-T035-2-outcome.md` - the outcome block was not machine-checked.

@@ -3,7 +3,7 @@ id: B-T035-1
 parent: T-035
 title: A window starting soon after the previous window's last slot loses all its slots, although some still fit
 severity: medium
-status: fixing
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/pipeline/slots-adjacent-windows.qa.test.ts

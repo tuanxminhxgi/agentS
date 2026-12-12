@@ -1,7 +1,7 @@
 ---
 id: T-038
 title: Add the code guards - length, banned words and topics, link policy, phone numbers and emails, repetition, old-news year, verbatim copy, source credit, hashtags, AI label
-status: draft
+status: waiting-bugs
 deps: [T-027, T-033]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/pipeline/guards.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w5
+updated: 2026-12-12T06:13:51.154Z
 complexity: M
 tier: standard
 domains: []
