@@ -57,6 +57,9 @@ describe('loadConfig', () => {
       },
       log: { level: 'info' },
       ingest: AppConfigSchema.parse({}).ingest,
+      watchdog: AppConfigSchema.parse({}).watchdog,
+      runner: AppConfigSchema.parse({}).runner,
+      meta: AppConfigSchema.parse({}).meta,
     });
     expect([...pages.keys()]).toEqual(['alpha-news', 'beta-tech']);
     expect(pages.get(asPageId('alpha-news'))).toMatchObject({

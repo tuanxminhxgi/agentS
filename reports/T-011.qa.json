@@ -1,0 +1,19 @@
+{
+  "ok": false,
+  "checked": [
+    "npm run typecheck: exit 0, no errors",
+    "npm run lint: exit 0, no errors",
+    "the four grep -q lines on README.md and docs/foundation.md: all exit 0",
+    "agentq task tests affected --run: no output, no error",
+    "npx vitest run test/core/config.test.ts test/db/query-boundary.test.ts: 24 passed",
+    "README.md and docs/foundation.md read against the code: package.json scripts, doctor options and checks, migrate.ts messages, app-schema defaults and llm.models, page-schema fields, ConfigError format, logger redaction, secrets list, createLlmGateway claude-code error text, LlmError classes, usage event payload, eslint import boundaries, table list, PAGE_OWNED_TABLES: all match the code",
+    "npx vitest run test/db and test/db + test/llm, repeated: intermittent failure `schema \"t_...\" does not exist` in test/db/migrate.test.ts; reproduced on demand with the new test/db/migrate-concurrent-schema-drop.test.ts (fails twice in a row)",
+    "Left to the verifier: the full `npx vitest run` line (it is flaky because of B-T011-5) and the three manual: items (clean clone, Docker migrate twice, real doctor)"
+  ],
+  "bugs": [
+    "B-T011-5"
+  ],
+  "rerun": [
+    "npx vitest run test/db/migrate-concurrent-schema-drop.test.ts"
+  ]
+}
