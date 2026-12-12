@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/watchdog/audit-qa.test.ts test/watchdog/audit.test.ts test/db/query-boundary.test.ts: 3 files, 37 tests passed, none skipped",
+    "npm run typecheck: passed",
+    "npm run lint: passed",
+    "agentq task tests affected --run: completed with no output",
+    "added test: reviewer score equal to the threshold is lenient; owner 3 is not",
+    "added test: calibration window keeps a 29-day-old score and drops a 31-day-old one",
+    "added test: the latest passing review is compared, not an earlier one or a later failing one",
+    "added test: tied scores get the mean rank in the Spearman correlation",
+    "added test: NaN, -1 and Infinity are rejected and store nothing",
+    "added test: local day bounds across a daylight saving change and at a year end",
+    "read the diff against the contract and the Do not list",
+    "not checked: Prettier formatting (command denied)"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/watchdog/audit-qa.test.ts"]
+}

@@ -103,3 +103,14 @@ that passes posts the owner finds bad.
 ## Handoff log
 - planner 2026-12-10: split from requirement 06. Assumptions: date-seeded sample from posts scheduled that day;
   owner score scaled `(s - 1) * 2.5` + Spearman; `audit:score` takes the local post id.
+- developer 2026-12-12: stopped on a denied command, as the permission rule requires; no source or test written, no verify run.
+  Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-053 && cat package.json; cat .env.example 2>/dev/null; printenv TEST_DATABASE_URL | wc -c; cat .claude/agent-queue.config.json`
+  It was only exploration (I did not learn whether `TEST_DATABASE_URL` is set). Left: all of `audit.ts` and its test.
+  Also denied: `agentq task outcome check --file /tmp/T-053-developer-outcome.md` (the final outcome block is unchecked).
+  For the next run: `upsertAuditScore` is in `src/db/repositories/audit-scores.ts`; `zonedTimeToUtc` (`src/ingest/dates.ts`) gives the day bounds.
+- developer 2026-12-12 (rerun): fixed the red verify by writing `audit.ts` + `audit.test.ts`; typecheck, lint, 30/30 tests green, `tests affected --run` printed nothing.
+  For T-054: scored posts leave the candidates, so a digest rebuilt after scoring can show a replacement post; `share: 0` samples nothing; calibration age is the score's `updated_at`.
+- qa 2026-12-12: added `test/watchdog/audit-qa.test.ts` (7 edge cases); 37/37 (with `audit.test.ts`, query-boundary), typecheck and lint pass; `tests affected --run` printed nothing. No bugs filed; report in `reports/T-053.qa.json`.
+  Decided not a bug: scored posts are excluded before sizing (as the validation list says), so a rebuild after scoring can draw a replacement, against the "same sample" assumption - T-054 should decide.
+  Denied, so stopped: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-053 && npx prettier --check src/watchdog/audit.ts test/watchdog/audit.test.ts test/watchdog/audit-qa.test.ts`
+  Left: formatting unchecked (one `toEqual` line in the threshold test of `audit-qa.test.ts` may be over the print width).
