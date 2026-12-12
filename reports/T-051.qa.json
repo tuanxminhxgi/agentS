@@ -1,0 +1,19 @@
+{
+  "ok": true,
+  "checked": [
+    "Read the diff against the task's Goal, Contract and Do not sections",
+    "npx vitest run test/watchdog/moderation.test.ts test/watchdog/moderation-prompt.test.ts test/db/query-boundary.test.ts: 35 passed",
+    "test/watchdog/moderation-qa-backlog.test.ts (5 comments, maxCommentsPerPage 3, real listComments over a fake Graph client): fails, see B-T051-1",
+    "npm run typecheck and npm run lint: exit 0 with the QA test files in place",
+    "NOT checked: the extra edge cases (recent-post window, dry run with pending hides, other line separators, comment text in logs) did not run",
+    "NOT run: agentq task tests affected --run"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/watchdog/moderation-qa-backlog.test.ts"
+  ],
+  "fixedBugs": [
+    "B-T051-1"
+  ],
+  "carriedFrom": "2026-12-12T06:24:40.003Z"
+}

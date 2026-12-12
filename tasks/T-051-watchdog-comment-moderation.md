@@ -121,3 +121,13 @@ instructions, and the code that reacts to them can hide a comment but cannot pos
 ## Handoff log
 - planner 2026-12-10: split from requirement 06; untrusted input next to a Meta write capability, so `tier: heavy`.
   Assumptions: category + sentiment in one call; synchronous batches of 50; abusive counted, not hidden.
+- developer 2026-12-12: stopped during exploration, no code written. Denied (needs approval), not retried:
+  `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-051 && cat test/watchdog/trip.test.ts test/helpers/db.ts; cat test/db/query-boundary.test.ts; cat src/watchdog/trip.ts; grep -n -A25 "moderation" src/config/app-schema.ts; grep -rn "moderator" src --include=*.ts | head -30; env | grep -c TEST_DATABASE_URL; ls .env*`
+  The flagged part was `head -30; env`, my own probe, not a verify command. Next run: read files with Read/Grep and skip the env probe.
+  Also denied, so the outcome block is unchecked: `agentq task outcome check --file /home/martin/Desktop/project/agentS/.claude/worktrees/T-051/logs/T-051-outcome.md`
+  Design notes: `insertClassifications` returns only a count, so get row ids from `listPendingHides` (also covers retries); collapse newlines in comment text before `dataBlock`, or a comment can fake a `c2:` line.
+- developer 2026-12-12 (after red verify): wrote both modules, tests and fixtures; typecheck, lint, the 35 named tests and `tests affected` pass. Nothing left in this task.
+  Decided: `moderation.enabled: false` returns an empty summary; empty comments count as `skipped`; API errors are thrown (refusal, parse, cut-off skip the batch); one unreadable post does not stop the rest; `maxTokens` scales with batch size.
+- qa 2026-12-12: named tests 35 passed, typecheck and lint pass. Filed B-T051-1 (comments past the newest `maxCommentsPerPage` are never classified); report `ok: false`.
+  Denied, then stopped (to fix a parse error in my own test; I should have used Edit): `sed -i -e '45d' -e "s/^\(    \['line separator', \).*\],$/\1String.fromCharCode(0x2028)],/" -e "s/^\(    \['paragraph separator', \).*\],$/\1String.fromCharCode(0x2029)],/" test/watchdog/moderation-qa-edges.test.ts && npx vitest run test/watchdog/moderation-qa-edges.test.ts`
+  Left: `test/watchdog/moderation-qa-edges.test.ts` is now a `describe.todo` placeholder, so its edge cases are unchecked; `agentq task tests affected --run` not run by me.
