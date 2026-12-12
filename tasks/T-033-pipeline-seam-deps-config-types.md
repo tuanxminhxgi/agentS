@@ -1,7 +1,7 @@
 ---
 id: T-033
 title: Add the content-pipeline seam - npm dependencies, the pipeline config block, the page content block, shared pipeline types and the untrusted-data helper
-status: todo
+status: done
 deps: [T-002, T-003, T-020]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-10T17:04:17.180Z
+updated: 2026-12-12T01:52:42.252Z
 complexity: S
 tier: standard
 domains: []
@@ -145,3 +145,11 @@ pipeline behaviour, so T-034..T-045 never touch these files.
   `cd /home/martin/Desktop/project/agentS && git diff --stat && git diff package.json && npm ls --all >/dev/null; echo "ls exit $?"; grep -rn "from ['\"]react" node_modules/satori/dist/*.d.ts | head; ls node_modules/satori/dist; ls node_modules/@fontsource/be-vietnam-pro/files | grep vietnamese`
   Left: everything else (config blocks, `_template.yaml`, types, `untrusted.ts`, secrets, `.env.example`, `.gitignore`, tests, the `@types/react` check); no `verify:` line was run. It was one long chained command; next session should run steps one per call and use Read/Grep for `node_modules`.
   Also denied (so the final outcome block is unchecked): `agentq task outcome check --file /tmp/t033-developer-final.md`
+- developer 2026-12-12: the three packages were already in `package.json`/lockfile; satori's `.d.ts` imports `react` types, so added `@types/react` (dev, types only). Added `PipelineConfigSchema` (+ `pipeline:` in `config/app.yaml`), the page `content` block (`PageContentPolicy`, `maxChars >= minChars` at `content.maxChars`), `_template.yaml` example, the two secret names, `.env.example`, `.gitignore`, `src/pipeline/types.ts`, `src/pipeline/untrusted.ts`.
+  Tests: `test/core/config-pipeline.test.ts`, `test/pipeline/untrusted.test.ts` (51 pass); `npm ls --all`, typecheck, lint and `agentq task tests affected --run` all exit 0.
+  Decided: the format/hook arrays use a factory default so parses never share one array; `formats`/`hookStyles` have no `min(1)` (not in the Contract). Nothing is left; no whole-suite line ran, no file edited outside `touches`.
+  Denied again (outcome block unchecked): `agentq task outcome check --file /tmp/t033-developer-final.md`
+- qa 2026-12-12: read the contract and diff, ran `npm ls --all`, typecheck, lint and the 51 task tests (all pass); wrote `test/core/config-pipeline.qa.test.ts` and `test/pipeline/untrusted.qa.test.ts` (30 edge tests: range limits, minChars/maxChars rule, colours, null/empty values, `$` patterns and tag rebuilding in `dataBlock`), all pass. No bug found; `reports/T-033.qa.json` has ok: true.
+  Decided: no bug filed, since every edge case behaved as the contract says (my one failing assertion was a wrong expected string in my own test, fixed).
+  `agentq task tests affected --run` printed nothing and I could not see its exit status (a compound form with `&&`/redirect was refused), so I did not count it as a pass.
+  Left to the verifier: all five `verify:` lines, in particular `agentq task tests affected --run`. Only test files and `reports/` were added; no product code changed.

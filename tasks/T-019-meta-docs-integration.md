@@ -1,7 +1,7 @@
 ---
 id: T-019
 title: Add the Meta Graph setup and usage docs, and run the full check for requirement 02
-status: todo
+status: waiting-bugs
 deps: [T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018]
 gate: none
 verify:
@@ -19,15 +19,16 @@ manual:
   - "`npm run cli -- meta:pages` lists the owner's test pages and maps each to its profile key."
   - "`npm run cli -- meta:post-test --page <test-page-key> --image <jpeg> --at <time 30+ minutes ahead, with offset>` prints a post id; the post appears in Meta Business Suite's scheduled list and is published at that time; `meta:status --post <id>` then shows `published` and a permalink. If Meta refuses the post (App Review / Business Verification), put the printed error in tasks/INBOX.md."
   - "A day later, `npm run cli -- meta:insights --post <id>` prints numbers; any metric listed under `unsupported:` is replaced in `config/app.yaml` (`meta.insights`)."
-owner: null
-updated: 2026-12-10T16:03:39.781Z
+owner: worker:w1
+updated: 2026-12-12T01:51:33.483Z
 complexity: S
 tier: light
 prefer-agent: null
 domains: []
 touches:
-  - docs/meta-graph.md
-  - README.md
+  - "docs/meta-graph.md"
+  - "README.md"
+  - "test/docs/meta-graph-insights-example.test.ts"
 locks: []
 blocked-on: []
 revise-for: []

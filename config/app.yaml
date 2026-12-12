@@ -179,3 +179,58 @@ meta:
   insights:
     postMetrics: [post_media_view, post_clicks, post_reactions_by_type_total]
     pageMetrics: [page_media_view, page_post_engagements, page_follows]
+
+# Content pipeline: planning, writing, guards, review, images.
+pipeline:
+  # Global kill switch. The environment variable AGENTS_PAUSE=1 pauses as well.
+  paused: false
+
+  # Slot planning and article picking.
+  planning:
+    # Minimum distance between two slots of one page (15-720).
+    minGapMinutes: 90
+    # Articles with a lower triage relevance (0-10) are not picked.
+    minRelevance: 6
+    # A timely article older than this is not picked.
+    timelyMaxAgeDays: 3
+    # Older articles must state their date in the text.
+    datingAfterDays: 7
+
+  # Reviewer gate.
+  review:
+    # Q-007: threshold 8. A draft passes with score >= threshold and no blocking issue (0-10).
+    threshold: 8
+    # Rewrites after a failed guard or review (0-2); then the slot is dropped.
+    maxRewrites: 2
+
+  # Waiting for model batches.
+  batch:
+    pollIntervalMs: 30000
+    maxWaitMinutes: 60
+
+  # Code checks on the caption.
+  guards:
+    # Caption repetition against the page's recent posts.
+    repetitionLookbackDays: 30
+    repetitionMaxHamming: 4
+    # Longest run of words copied from the source.
+    verbatimMaxWords: 12
+    # Banned words for every page, added to each profile's own list.
+    bannedWords: []
+
+  # Post images; outputDir is relative to the repo root and git-ignored.
+  image:
+    width: 1080
+    height: 1080
+    # Meta accepts up to 4 MB.
+    maxBytes: 3000000
+    outputDir: data/images
+    # Stock backgrounds. Q-008: Pexels. none, pexels or unsplash; the key comes from the
+    # environment variable PEXELS_API_KEY or UNSPLASH_ACCESS_KEY.
+    stock:
+      provider: none
+    # AI backgrounds: none, or fake (tests only). No real provider exists yet.
+    ai:
+      provider: none
+      # Caption line added when an AI image is used.
+      label: "Ảnh minh họa được tạo bằng AI."

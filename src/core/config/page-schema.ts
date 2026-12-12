@@ -1,4 +1,6 @@
 import { z } from 'zod';
+import { SENSITIVITY_FLAGS } from '../../ingest/types.js';
+import { HOOK_STYLES, POST_FORMATS } from '../../pipeline/types.js';
 
 const TIME_PATTERN = /^([01]\d|2[0-3]):[0-5]\d$/;
 
@@ -49,6 +51,39 @@ const postingWindow = z.strictObject({ start: time, end: time }).refine(
   { path: ['end'], message: 'end must be later than start' },
 );
 
+const hexColour = z.string().regex(/^#[0-9A-Fa-f]{6}$/, 'expected a colour like #0B5FFF');
+
+const PageContentSchema = z
+  .strictObject({
+    minChars: z.int().min(50).max(3000).default(300),
+    maxChars: z.int().min(100).max(5000).default(1500),
+    hashtags: z
+      .strictObject({
+        max: z.int().min(0).max(10).default(3),
+        always: z.array(z.string()).default([]),
+      })
+      .prefault({}),
+    links: z.enum(['none', 'source']).default('none'),
+    timelyShare: z.number().min(0).max(1).default(0.6),
+    formats: z.array(z.enum(POST_FORMATS)).default(() => [...POST_FORMATS]),
+    hookStyles: z.array(z.enum(HOOK_STYLES)).default(() => [...HOOK_STYLES]),
+    sensitivityAllowed: z.array(z.enum(SENSITIVITY_FLAGS)).default([]),
+    branding: z
+      .strictObject({
+        primary: hexColour.default('#0B5FFF'),
+        secondary: hexColour.default('#00C2A8'),
+        text: hexColour.default('#FFFFFF'),
+        handle: z.string().min(1).nullable().default(null),
+      })
+      .prefault({}),
+  })
+  .refine((content) => content.maxChars >= content.minChars, {
+    path: ['maxChars'],
+    message: 'maxChars must not be less than minChars',
+  });
+
+export type PageContentPolicy = z.infer<typeof PageContentSchema>;
+
 export const PageProfileSchema = z.strictObject({
   facebookPageId: z.string().regex(/^\d+$/, 'expected digits only'),
   name: z.string().min(1),
@@ -62,6 +97,7 @@ export const PageProfileSchema = z.strictObject({
   postsPerDay: z.int().min(0).max(10),
   imageTemplates: z.array(z.string()).min(1),
   autoPublish: z.boolean().default(false),
+  content: PageContentSchema.prefault({}),
 });
 
 export type PageProfile = z.infer<typeof PageProfileSchema>;

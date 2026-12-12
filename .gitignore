@@ -15,4 +15,7 @@ logs/agent-queue/
 node_modules
 coverage/
 reports/digest/
+# rendered post images and test renders kept for manual checks
+data/
+test/.output/
 .claude/agent-queue.local.json

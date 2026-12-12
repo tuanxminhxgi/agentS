@@ -51,8 +51,34 @@ postingWindows:
     end: "21:30"
 # Posts per day, 0-10.
 postsPerDay: 3
-# Image template names (at least one).
+# Image template names (at least one). Built in: headline-card, quote-card.
 imageTemplates:
-  - "tieu-de-lon"
+  - headline-card
+  - quote-card
 # false = shadow mode: nothing is published.
 autoPublish: false
+# Optional content policy of the pipeline; every field below is optional and shows its default.
+# content:
+#   # Caption length in characters; maxChars is at least minChars.
+#   minChars: 300      # 50-3000
+#   maxChars: 1500     # 100-5000
+#   hashtags:
+#     max: 3           # 0-10
+#     always: []       # hashtags added to every post
+#   # none = no link in the caption, source = the source link may be added.
+#   links: none
+#   # Share of timely (news) posts against evergreen ones, 0-1.
+#   timelyShare: 0.6
+#   # Allowed post formats: news-brief, explainer, listicle, quote.
+#   formats: [news-brief, explainer, listicle, quote]
+#   # Allowed hook styles: question, number, surprising-fact, quote, direct.
+#   hookStyles: [question, number, surprising-fact, quote, direct]
+#   # Sensitive articles are skipped unless their flag is listed: politics, crime_victims,
+#   # health_claims, finance_advice, minors.
+#   sensitivityAllowed: []
+#   # Colours of the image templates (#RRGGBB); handle is printed on the image, null = none.
+#   branding:
+#     primary: "#0B5FFF"
+#     secondary: "#00C2A8"
+#     text: "#FFFFFF"
+#     handle: null

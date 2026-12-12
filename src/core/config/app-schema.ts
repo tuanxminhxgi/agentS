@@ -243,6 +243,59 @@ export const MetaConfigSchema = z
 
 export type MetaConfig = z.infer<typeof MetaConfigSchema>;
 
+export const PipelineConfigSchema = z
+  .strictObject({
+    paused: z.boolean().default(false),
+    planning: z
+      .strictObject({
+        minGapMinutes: intIn(15, 720, 90),
+        minRelevance: intIn(0, 10, 6),
+        timelyMaxAgeDays: intIn(1, 30, 3),
+        datingAfterDays: intIn(1, 365, 7),
+      })
+      .prefault({}),
+    review: z
+      .strictObject({
+        threshold: intIn(0, 10, 8),
+        maxRewrites: intIn(0, 2, 2),
+      })
+      .prefault({}),
+    batch: z
+      .strictObject({
+        pollIntervalMs: intIn(1000, 600_000, 30_000),
+        maxWaitMinutes: intIn(1, 1440, 60),
+      })
+      .prefault({}),
+    guards: z
+      .strictObject({
+        repetitionLookbackDays: intIn(1, 365, 30),
+        repetitionMaxHamming: intIn(0, 16, 4),
+        verbatimMaxWords: intIn(6, 50, 12),
+        bannedWords: z.array(z.string().min(1)).default([]),
+      })
+      .prefault({}),
+    image: z
+      .strictObject({
+        width: intIn(320, 2048, 1080),
+        height: intIn(320, 2048, 1080),
+        maxBytes: intIn(100_000, 4_000_000, 3_000_000),
+        outputDir: z.string().min(1).default('data/images'),
+        stock: z
+          .strictObject({ provider: z.enum(['none', 'pexels', 'unsplash']).default('none') })
+          .prefault({}),
+        ai: z
+          .strictObject({
+            provider: z.enum(['none', 'fake']).default('none'),
+            label: z.string().min(1).default('Ảnh minh họa được tạo bằng AI.'),
+          })
+          .prefault({}),
+      })
+      .prefault({}),
+  })
+  .prefault({});
+
+export type PipelineConfig = z.infer<typeof PipelineConfigSchema>;
+
 // `prefault` (not `default`) so that an omitted section still gets its field defaults.
 export const AppConfigSchema = z.strictObject({
   timezone: z.string().refine(isTimeZone, 'unknown time zone').default('Asia/Ho_Chi_Minh'),
@@ -263,6 +316,7 @@ export const AppConfigSchema = z.strictObject({
   watchdog: WatchdogConfigSchema,
   runner: RunnerConfigSchema,
   meta: MetaConfigSchema,
+  pipeline: PipelineConfigSchema,
 });
 
 export type AppConfig =z.infer<typeof AppConfigSchema>;

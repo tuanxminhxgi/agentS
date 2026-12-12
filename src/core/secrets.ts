@@ -4,6 +4,8 @@ export const SECRET_ENV_NAMES = [
   'TEST_DATABASE_URL',
   'META_SYSTEM_USER_TOKEN',
   'META_APP_SECRET',
+  'PEXELS_API_KEY',
+  'UNSPLASH_ACCESS_KEY',
 ] as const;
 
 // Shorter values would blank out ordinary words in the logs.

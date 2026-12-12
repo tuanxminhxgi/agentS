@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "checked": [
+    "npm ls --all exits 0 (package.json, lockfile and node_modules agree; satori, @resvg/resvg-js, @fontsource/be-vietnam-pro are in dependencies, @types/react in devDependencies)",
+    "npm run typecheck and npm run lint exit 0, also with my two extra test files present",
+    "npx vitest run test/core/config-pipeline.test.ts test/pipeline/untrusted.test.ts: 51 tests pass",
+    "Own edge tests (30 pass): inclusive limits and out-of-range values of every pipeline field, non-integer threshold, empty outputDir/label/bannedWords entry, null planning block, bannedWords default not shared between parses",
+    "Own edge tests: content minChars == maxChars accepted; minChars above or maxChars below the other's default rejected at content.maxChars; hex colour case, 8-digit hex, empty handle, minChars 49 and 300.5, negative timelyShare and hashtags.max, unknown key under branding, content: null; unknown top-level profile key and empty imageTemplates still rejected",
+    "Own edge tests for dataBlock: $-replacement patterns in a value stay literal, a longer tag name with the tag as prefix is neutralised, tags cannot be rebuilt from neutralised text, underscore-only tag, empty value, fields array not mutated",
+    "Contract review of the diff: SECRET_ENV_NAMES, .env.example, .gitignore, config/app.yaml (Q-007 and Q-008 comments, all defaults written out), _template.yaml (built-in templates, commented content example), types.ts (types and const tuples only), untrusted.ts (TypeError on bad tag, case-insensitive neutralisation); index.ts re-exports the new schema and types; changes stay inside the allowed files, no llm/meta/ingest block touched",
+    "agentq task tests affected --run: ran and printed nothing; the shell showed no error, but the exit status was not visible to me, so I do not claim a pass from it. The verifier runs it again."
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/core/config-pipeline.qa.test.ts test/pipeline/untrusted.qa.test.ts"
+  ]
+}
