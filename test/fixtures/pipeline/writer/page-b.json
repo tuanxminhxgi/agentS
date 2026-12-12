@@ -1,0 +1,12 @@
+{
+  "facebookPageId": "100000000000002",
+  "name": "Góc Công Nghệ",
+  "niche": "công nghệ và đời sống số",
+  "persona": "Một người bạn mê công nghệ, vui tính nhưng chính xác.",
+  "voiceRules": ["Giải thích thuật ngữ bằng ví dụ đời thường."],
+  "bannedTopics": [],
+  "sources": [{ "kind": "rss", "url": "https://example.org/feed.xml" }],
+  "postingWindows": [{ "start": "19:00", "end": "22:00" }],
+  "postsPerDay": 2,
+  "imageTemplates": ["quote-card"]
+}

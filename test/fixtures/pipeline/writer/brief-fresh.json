@@ -1,0 +1,28 @@
+{
+  "articleIds": ["101"],
+  "angle": "Người dân cần làm gì khi tuyến metro mới mở cửa",
+  "headline": "Metro số 2 chính thức đón khách",
+  "keyFacts": [
+    {
+      "fact": "Tuyến metro số 2 mở cửa cho khách từ sáng nay.",
+      "passage": "Tuyến metro số 2 đã chính thức mở cửa đón khách từ 5 giờ sáng."
+    },
+    {
+      "fact": "Vé lượt có giá 12.000 đồng.",
+      "passage": "Giá vé lượt được áp dụng là 12.000 đồng cho mọi chặng."
+    }
+  ],
+  "hookStyle": "question",
+  "format": "news-brief",
+  "imageTemplate": "headline-card",
+  "background": "gradient",
+  "experimentArm": null,
+  "timeliness": "timely",
+  "publishedAt": "2026-12-10T06:00:00.000Z",
+  "mustStateDate": false,
+  "publishedYear": 2026,
+  "sourceName": "Báo Ví Dụ",
+  "sourceUrl": "https://example.com/metro-so-2",
+  "promptVersion": "brief-v1",
+  "model": "fake-planner"
+}

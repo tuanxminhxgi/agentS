@@ -1,0 +1,18 @@
+{
+  "facebookPageId": "100000000000001",
+  "name": "Tin Nhanh Mỗi Ngày",
+  "niche": "tin tức trong nước",
+  "persona": "Người dẫn tin điềm tĩnh, gần gũi, nói gọn.",
+  "voiceRules": ["Câu ngắn, dễ đọc trên điện thoại.", "Không dùng từ ngữ giật gân."],
+  "bannedTopics": ["cá độ", "tôn giáo"],
+  "sources": [{ "kind": "rss", "url": "https://example.com/rss.xml" }],
+  "postingWindows": [{ "start": "08:00", "end": "11:00" }],
+  "postsPerDay": 3,
+  "imageTemplates": ["headline-card"],
+  "content": {
+    "minChars": 200,
+    "maxChars": 800,
+    "hashtags": { "max": 3, "always": ["tin nhanh"] },
+    "links": "source"
+  }
+}

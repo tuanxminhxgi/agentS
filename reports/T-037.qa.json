@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "checked": [
+    "npm run typecheck exits 0",
+    "npm run lint exits 0",
+    "npx vitest run test/pipeline/writer.test.ts test/pipeline/caption.test.ts: 30 passed",
+    "npx vitest run test/pipeline/writer-edge.test.ts: 17 passed",
+    "agentq task tests affected --run exits without error and prints no output",
+    "item schema converts with z.toJSONSchema (fields text, hashtags)",
+    "cachedPrefix carries no run id, source URL, source name or old-brief passage link",
+    "cachedPrefix states each instruction listed in the contract; hashtags.max = 0 asks for an empty field",
+    "rewrite cannot close or reopen <previous_draft> via previousText or issue detail in any letter case",
+    "no Date: line for fresh news; the old-news date line is outside <source_data> and holds no facts",
+    "WriterReplySchema: hashtag 60/61 chars, tab and newline inside a hashtag, missing fields, non-string items, maxChars+200 boundary on the item schema",
+    "assembleCaption: order of credit, URL and AI label; always-tags beyond max; punctuation-only tags; NFD/NFC duplicate tags; blank AI label; input not mutated",
+    "note, not a bug: the exported WriterReplySchema caps text at 5200 (a const cannot know a page's maxChars); only each item's request.schema caps at maxChars+200, and fetchBatch validates with the schema passed to it, so T-042 relies on the length guard for the per-page limit"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/pipeline/writer-edge.test.ts"]
+}
