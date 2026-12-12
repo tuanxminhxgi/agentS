@@ -98,3 +98,18 @@ and issues decide between scheduling, a rewrite and dropping the slot.
 ## Handoff log
 - planner 2026-12-10: split from requirement 04. Assumptions: hard-constraint issue kinds always block; reviewer
   sees passages + a 6000-char excerpt. The threshold value is config (Q-007).
+- developer 2026-12-12: added `src/pipeline/reviewer-prompt.ts` (prefix, user message, `reviewer-v1`) and `src/pipeline/reviewer.ts`
+  (schema, `reviewerCustomId`, `reviewerBatchItem`, `toReviewResult`, `reviewPasses`), plus `test/pipeline/reviewer.test.ts` (41 tests)
+  and `test/fixtures/pipeline/reviewer/brief.json`. Pattern: single sequential developer pass; pure builders, no fan-out needed.
+- Decisions: the 6000-char cut is applied inside `reviewerUserMessage` (surrogate-safe). Both data blocks also neutralise the *other*
+  block's tag, since `dataBlock` only guards its own. `reviewPasses` re-applies the hard-kind rule, so a `ReviewResult` read back from
+  the DB (not built by `toReviewResult`) still cannot pass with `ungrounded`/`old-news-dating`/`sensitivity`. `reviewerCustomId` throws on an invalid id.
+  Score is not rounded; the prompt asks for at most one decimal, the schema only bounds 0..10.
+- Ran: typecheck, lint, `npx vitest run test/pipeline/reviewer.test.ts` and `agentq task tests affected --run` - all exit 0.
+  Denied (needs approval): `agentq task outcome check --file /tmp/T-039-final.md` - the outcome block was not machine-checked.
+  Nothing left for the verifier beyond re-running `verify:`. T-042 still has to submit the item and call `toReviewResult`/`reviewPasses`.
+- qa 2026-12-12: read the task + diff against the Contract and added `test/pipeline/reviewer.qa.test.ts` (12 tests: custom-id length and character
+  boundaries, excerpt cut at exactly 6000 and at a surrogate pair, hostile block tags in every brief field, a forged old-news line in the caption,
+  a prefix that does not depend on brief or caption, NaN/threshold edges in `reviewPasses`). All 53 reviewer tests, typecheck and lint pass; no bug filed.
+- Decided: `reviewerCustomId('')` returns `r-` (valid by the pattern) - an empty id is a caller error for T-042, not a contract violation, so no bug.
+  `agentq task tests affected --run` printed nothing (read as no failure). Left to the verifier: the `verify:` lines, which it re-runs.

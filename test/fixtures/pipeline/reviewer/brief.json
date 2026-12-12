@@ -1,0 +1,28 @@
+{
+  "articleIds": ["101"],
+  "angle": "Giá xăng giảm lần thứ hai liên tiếp",
+  "headline": "Giá xăng giảm lần thứ hai liên tiếp",
+  "keyFacts": [
+    {
+      "fact": "Giá xăng RON 95 giảm 300 đồng mỗi lít",
+      "passage": "Giá xăng RON 95-III giảm 300 đồng, còn 23.500 đồng mỗi lít."
+    },
+    {
+      "fact": "Giá dầu diesel giảm 150 đồng mỗi lít",
+      "passage": "Dầu diesel 0,05S giảm 150 đồng, còn 20.100 đồng mỗi lít."
+    }
+  ],
+  "hookStyle": "number",
+  "format": "news-brief",
+  "imageTemplate": "headline-card",
+  "background": "gradient",
+  "experimentArm": null,
+  "timeliness": "timely",
+  "publishedAt": "2019-05-02T03:00:00.000Z",
+  "mustStateDate": true,
+  "publishedYear": 2019,
+  "sourceName": "Báo Ví Dụ",
+  "sourceUrl": "https://example.com/gia-xang-giam",
+  "promptVersion": "brief-v1",
+  "model": "fake-planner"
+}

@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/pipeline/reviewer.test.ts test/pipeline/reviewer.qa.test.ts: 53/53 passed (41 developer tests + 12 QA tests)",
+    "npm run typecheck and npm run lint: exit 0 (lint run after adding the QA test file)",
+    "agentq task tests affected --run: no output, no failure reported (exit code not read directly; piped through tail)",
+    "Contract vs diff: customId r-<draftId> (boundary 62/63 chars, bad characters rejected), role/schemaName/stage, cachedPrefix byte-identical across drafts and independent of brief/caption, no draft or article text in prefix or system",
+    "Injection: block tags in caption, excerpt and every brief field (mixed case) cannot open or close either block; a forged Old-news line in the caption stays inside <draft_data>",
+    "Excerpt cut: exactly 6000 kept whole, over 6000 cut, surrogate pair split at the cut dropped, whole pair ending at the cut kept",
+    "Schema: score bounds 0/10, out-of-range, NaN, string, unknown kind, detail 1..400, max 10 issues, required blocking flag",
+    "Decision: 8/8 pass, 7.9 and 7.99 fail, 9 + ungrounded fails, hard kinds forced blocking (also in reviewPasses for results that skipped toReviewResult), NaN score fails, hard issue among soft ones fails"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/pipeline/reviewer.qa.test.ts"]
+}
