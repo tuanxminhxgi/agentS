@@ -1,5 +1,5 @@
 {
-  "ok": false,
+  "ok": true,
   "checked": [
     "npm run typecheck and npm run lint: exit 0 (lint run again after adding the QA test file)",
     "the five grep -q lines (META_SYSTEM_USER_TOKEN, pages_manage_posts, meta:post-test, graphApiVersion in docs; docs/meta-graph.md in README.md): all pass",
@@ -10,6 +10,12 @@
     "No real token, app secret or page id found in the docs (only 1000000000000001-style fake ids)",
     "test/docs/meta-graph-insights-example.test.ts: the meta:insights example prints post_clicks as a value and as unsupported, which the command cannot do (B-T019-1)"
   ],
-  "bugs": ["B-T019-1"],
-  "rerun": ["npx vitest run test/docs/meta-graph-insights-example.test.ts"]
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/docs/meta-graph-insights-example.test.ts"
+  ],
+  "fixedBugs": [
+    "B-T019-1"
+  ],
+  "carriedFrom": "2026-12-12T01:51:32.009Z"
 }

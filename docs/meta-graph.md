@@ -107,7 +107,6 @@ When the post has no local row, the output adds `local: not updated (no local ro
 ```
 $ npm run cli -- meta:insights --post 1000000000000001_2000000000000002
 post_media_view  120
-post_clicks  7
 post_reactions_by_type_total  like=3 love=1
 unsupported: post_clicks
 ```
