@@ -1,15 +1,14 @@
 {
   "ok": false,
   "checked": [
-    "npx vitest run test/pipeline/image.test.ts: 23 passed",
-    "npx vitest run test/pipeline/image-qa.test.ts (new): 12 passed, 2 failed (broken stock JPEG, B-T040-1)",
-    "solid re-render when only the gradient or photo render exceeds maxBytes",
-    "JPEG AI output: bytes unchanged, .jpg, size read from the frame header, earlier PNG removed",
-    "90-char headlines in capitals, both templates, 1080x1080 and 1200x630: the last word changes the picture; viewed the 4 renders of the wide headline and saw nothing cut off",
+    "npx vitest run test/pipeline/image.test.ts test/pipeline/image-qa.test.ts: 37 passed, including the B-T040-1 cases (JPEG signature only, cut before the frame header)",
+    "read render.ts, templates.ts, backgrounds.ts and png.ts against the task Contract",
+    "npx vitest run test/pipeline/image-truncated.qa.test.ts (new): 1 passed (whole photo visible), 2 failed (stock JPEG cut after its header, B-T040-2)",
     "npm run typecheck and npm run lint: exit 0",
-    "agentq task tests affected --run: exit 0, printed no output",
-    "not a product defect, remove before merge: test/pipeline/image-probe.test.ts (temporary probe without assertions) and the scratch script logs/debug-image.ts named in the handoff log"
+    "agentq task tests affected --run: exit 0, printed no output (run before image-truncated.qa.test.ts was added)",
+    "not checked: a truncated stock PNG; the human manual look",
+    "not a product defect, remove before merge: test/pipeline/image-probe.test.ts (temporary probe without assertions) and the scratch script logs/debug-image.ts"
   ],
-  "bugs": ["B-T040-1"],
-  "rerun": ["npx vitest run test/pipeline/image-qa.test.ts"]
+  "bugs": ["B-T040-2"],
+  "rerun": ["npx vitest run test/pipeline/image-qa.test.ts", "npx vitest run test/pipeline/image-truncated.qa.test.ts"]
 }

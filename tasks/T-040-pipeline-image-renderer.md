@@ -136,3 +136,6 @@ rendered from a template at the configured size and under the configured byte li
 - qa 2026-12-12 (rerun): added `test/pipeline/image-qa.test.ts`; `image.test.ts` 23/23, typecheck, lint exit 0; `tests affected --run` exit 0 with no output. New file: 12 pass, 2 fail.
   Filed B-T040-1 (medium): a truncated stock JPEG throws `Invalid JPEG` instead of falling back to the gradient. JPEG AI output, solid re-render and capital headlines (both sizes) passed.
   Left: fix B-T040-1; remove `test/pipeline/image-probe.test.ts` and `logs/debug-image.ts` before merge; the human manual look.
+- qa 2026-12-12 (rerun after B-T040-1 fix): `image.test.ts` + `image-qa.test.ts` 37/37, typecheck, lint, `tests affected --run` exit 0. Added `test/pipeline/image-truncated.qa.test.ts` (separate, so B-T040-1's repro stays green): 2 fail.
+  Filed B-T040-2 (medium): a stock JPEG cut after its header does not throw; the photo is missing but the result says `stock` with attribution.
+  Left: fix B-T040-2; remove the probe test and `logs/debug-image.ts` before merge; the human manual look.

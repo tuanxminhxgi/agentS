@@ -95,12 +95,23 @@ async function renderTemplateImage(deps: ImageDeps, args: RenderArgs, dir: strin
     pageName: nfc(pageName),
   };
 
+  const render = (chosen: ResolvedBackground): Promise<Buffer> =>
+    toPng(buildTemplate(template, { ...input, background: chosen }), deps.size);
+
   let background = await chooseBackground(deps, args);
-  let png = await toPng(buildTemplate(template, { ...input, background }), deps.size);
+  let png: Buffer;
+  try {
+    png = await render(background);
+  } catch (error) {
+    if (background.kind !== 'stock') throw error;
+    // Good magic bytes do not make a readable photo (e.g. a truncated download).
+    background = gradientBackground(branding);
+    png = await render(background);
+  }
   if (png.length > deps.maxBytes && background.kind !== 'solid') {
     // One retry with the cheapest background to encode.
     background = solidBackground(branding);
-    png = await toPng(buildTemplate(template, { ...input, background }), deps.size);
+    png = await render(background);
   }
   if (png.length > deps.maxBytes) {
     throw new ImageTooLargeError(
