@@ -1,7 +1,7 @@
 ---
 id: T-019
 title: Add the Meta Graph setup and usage docs, and run the full check for requirement 02
-status: doing
+status: needs-human
 deps: [T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018]
 gate: none
 verify:
@@ -19,8 +19,8 @@ manual:
   - "`npm run cli -- meta:pages` lists the owner's test pages and maps each to its profile key."
   - "`npm run cli -- meta:post-test --page <test-page-key> --image <jpeg> --at <time 30+ minutes ahead, with offset>` prints a post id; the post appears in Meta Business Suite's scheduled list and is published at that time; `meta:status --post <id>` then shows `published` and a permalink. If Meta refuses the post (App Review / Business Verification), put the printed error in tasks/INBOX.md."
   - "A day later, `npm run cli -- meta:insights --post <id>` prints numbers; any metric listed under `unsupported:` is replaced in `config/app.yaml` (`meta.insights`)."
-owner: worker:w1
-updated: 2026-12-12T01:52:51.597Z
+owner: null
+updated: 2026-12-12T01:53:40.858Z
 complexity: S
 tier: light
 prefer-agent: null
@@ -36,6 +36,8 @@ pattern: auto
 steps: []
 context: meta-graph
 workflow: null
+baseline-fingerprint: dd935f1bd7c9
+parked-on: T-090
 ---
 
 # T-019 · Add the Meta Graph setup and usage docs, and run the full check for requirement 02
@@ -104,3 +106,4 @@ retry, secrets). This task is also the integrating last part: it runs the full s
 - planner 2026-12-10: the requirement's final docs task and integrating last part, so it runs the full suite. The
   owner's Meta setup and the real post/status/insights runs are `manual:` (they need the owner's account); a refused
   post goes to the INBOX, as the requirement's open question asks.
+- 2026-12-12 conductor: verify red on HEAD too: npx vitest run — not caused by this task (root fix: T-090) — the parent stays stopped until a person releases it
