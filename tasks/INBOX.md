@@ -171,15 +171,13 @@ Last 7 day(s); all of it: `agentq task policy log`.
 - .claude/agents/investigator.md line 4: (unset) → tools: Read, Glob, Grep, Bash · by T-011 · 76ebc1d
 - … and 100 more
 
-## Reviewer findings (5)
+## Reviewer findings (0)
 
 Resolved: 1 — see `reports/resolutions.json`
 
-- **T-038** · security · medium · injection · `src/pipeline/guards.ts:291` — Already reproduced as B-T038-2 and, by reading, still unfixed. `if (numbers[(match.index ?? 0) + match[0].length] === '%') continue;` skips the whole digit run, not only the percentage. NUMBER_RUN includes spaces, `-` and `()`, so in `Liên hệ 0912 345 678 - 50% hôm nay` or `Liên hệ 0912345678 (50%) hôm nay` the phone number is in the skipped run and checkContact returns no finding. test/pipeline/guards-phone-percent.test.ts expects ['contact'].
-- **T-038** · security · medium · injection · `src/pipeline/guards.ts:236` — Already reproduced as B-T038-3 and, by reading, still unfixed. `const NUMBER_RUN = /[+(]?\d(?:[\d ().-]*\d)?\)?/gu;` and the phone shapes (`[ .-]?`) accept only the ASCII space, dot and hyphen. A number separated by U+00A0, U+202F or U+2013 is split into short runs and none has a phone shape, so checkContact returns no finding. test/pipeline/guards-phone-separators.test.ts expects ['contact'].
-- **T-038** · security · medium · injection · `src/pipeline/guards.ts:186` — The lookbehind `'(?<![\\p{L}\\p{N}@._-])(?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}-]*[\\p{L}\\p{N}])?\\.)+'` rejects a bare domain that directly follows `.`, `_`, `-` or `@`. With `links: none`, `Xem tại...abc.vn`, `-abc.vn` (bullet without a space) and `Theo dõi @abc.vn` produce no links finding: the domain cannot start after those characters, and starting at `tại` fails because `..` is not a label. EMAIL_PATTERN needs a local part, so `@abc.vn` passes the contact rule too. Traced by hand, not run. The contract requires any URL or bare domain to fail.
-- **T-038** · security · low · injection · `src/pipeline/guards.ts:239` — `const MOBILE_OR_LANDLINE = /^\(?0\d{1,3}\)?(?:[ .-]?\d{2,4}){2,3}$/u;` allows at most three groups after the prefix. `09 12 34 56 78` or `09.12.34.56.78` needs four, and every shorter window has fewer than 10 digits, so checkContact returns no finding. Traced by hand, not run.
-- **T-038** · security · low · injection · `src/pipeline/guards.ts:526` — `const present = squashSpaces(caption.normalize('NFC')).includes(squashSpaces(image.aiLabel.normalize('NFC')));` accepts the label text anywhere, including mid-sentence or negated by the words before it. An AI image can then pass without a label line. The contract says `aiGenerated` and the label line missing must fail, and checkSourceCredit does match a whole line.
+Tracked by follow-up tasks: 5 — T-092 (draft)
+
+_No findings._
 
 ## Requirements that could not be read (0)
 
@@ -189,7 +187,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (55)
+## Full test gate (56)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -246,3 +244,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048 at 0cc355f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035 at 2dd447d: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043 at 4ebb13d: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038 at 10ff444: pushes remain held pending a conclusive green full gate.
