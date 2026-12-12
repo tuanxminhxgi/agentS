@@ -1,7 +1,7 @@
 ---
 id: T-018
 title: Add the createMetaClient facade and the meta:pages, meta:post-test, meta:status and meta:insights CLI commands
-status: needs-human
+status: doing
 deps: [T-009, T-014, T-015, T-016, T-017]
 gate: none
 verify:
@@ -10,21 +10,23 @@ verify:
   - npx vitest run test/meta/client.test.ts test/cli/meta-commands.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-12T00:52:35.160Z
+owner: worker:w1
+updated: 2026-12-12T01:03:14.406Z
 complexity: M
 tier: standard
 prefer-agent: null
 domains: []
 risk: medium
 touches:
-  - src/meta/client.ts
-  - src/meta/index.ts
-  - src/cli/commands/meta.ts
-  - src/cli/commands/index.ts
-  - test/meta/client.test.ts
-  - test/cli/meta-commands.test.ts
-  - test/fixtures/meta/cli/**
+  - "src/meta/client.ts"
+  - "src/meta/index.ts"
+  - "src/cli/commands/meta.ts"
+  - "src/cli/commands/index.ts"
+  - "test/meta/client.test.ts"
+  - "test/cli/meta-commands.test.ts"
+  - "test/fixtures/meta/cli/**"
+  - "test/cli/meta-commands.edge.test.ts"
+  - "test/meta/client.edge.test.ts"
 locks: []
 blocked-on: []
 revise-for: []
@@ -142,3 +144,4 @@ reader / publisher / moderator capabilities.
 - 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
 - 2026-12-12T00:51:55.177Z · T-018: approved on dashboard by the dashboard
 - 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
+- 2026-12-12T01:03:10.446Z · T-018: approved on dashboard by the dashboard
