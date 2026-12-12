@@ -1,7 +1,7 @@
 ---
 id: T-048
 title: Add migration 0004 for comment moderation and owner audit scores, with their page-scoped repositories
-status: doing
+status: done
 deps: [T-034]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/db/watchdog-repositories.test.ts test/db/migrate.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-12T06:08:41.345Z
+owner: null
+updated: 2026-12-12T06:15:20.123Z
 complexity: M
 tier: standard
 domains: []
