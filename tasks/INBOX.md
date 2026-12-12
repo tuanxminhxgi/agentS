@@ -22,15 +22,16 @@ approve T-024, T-065, T-066, T-067, T-071, T-078, T-079, T-080, +2: releases 10 
 
 _No open questions._
 
-## Awaiting approval (0)
+## Awaiting approval (1)
 
-_Nothing awaiting approval._
+- **T-041** · Add the Pexels stock-photo background provider (Q-008 = A), with attribution stored for every image — needs a visual check: Once T-045 is merged: with `PEXELS_API_KEY` in `.env` and `image.stock.provider: pexels`, run `npm run cli -- pipeline:run --page <test-page-key> --dry-run` and check that the rendered background is a Pexels photo and the stored attribution names the photographer and links the photo page on pexels.com.
+  - No screenshot was produced by the last verify run.
 
 ## Improvement report
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
-## Supervisor proposals (21)
+## Supervisor proposals (22)
 
 - **S-051** · T-070 · unknown · confidence low · proposes escalate-human
   T-070 is a draft held with an analysis-gap reason. Its file has a full Orchestration analysis. Its deps T-068 and T-069 are todo and T-035 is draft. The packet doesn't show what the gate checks. The same signature recurs on T-034 to T-043 and is already tracked in T-065. A person should handle it.
@@ -92,18 +93,15 @@ _Nothing awaiting approval._
 - **S-106** · T-089 · environment-other · confidence medium · proposes escalate-human
   The title names an environment-other cause: the attempt budget was exhausted and sessions never reached the model. The task has no verify command and still waits for a planner. Environment-other causes go to a human.
   Apply by hand: decide by hand — `agentq task status`
-- **S-110** · conductor idle · environment-other · confidence high · proposes escalate-human
-  From reading the code (not run): run-planner.sh:32 stores EXEC as a string and :109 expands it unquoted, so the spaces in '/opt/Agent Queue Dev' split the path. Exit 2 is then read as invalid-config. Fix the engine (arrays, also for TASK and CLAUDE_RUN) or install it on a space-free path, then restart the conductor. Listed approvals still wait separately.
+- **S-117** · conductor idle · environment-other · confidence medium · proposes escalate-human
+  Likely cause (read, not run): run-planner.sh:32 puts $HERE in EXEC and line 109 expands it unquoted. "/opt/Agent Queue Dev" has spaces, so node gets a split path, reported as invalid-config. Fix the quoting or move the engine to a space-free path. Listed tasks also still await approval.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-118** · T-092 · unknown · confidence medium · proposes escalate-human
+  T-092 waits for planning: `verify:` is empty and all seven analysis lines are blank, so this is not the parser bug in similar incidents. No category fits. Run the planner; test/pipeline/guards*.test.ts are candidate checks.
   Apply by hand: decide by hand — `agentq task status`
 
 ## Supervisor decided (15)
 
-- **S-072** · T-011 · manual-check · confidence medium · ran escalate-human (automatic)
-  escalate-human: T-011: escalated to a human (no notify channel configured; the INBOX shows it)
-  Cannot be undone: escalate-human: a message that was sent cannot be taken back
-- **S-073** · conductor · dirty-tree-unowned · confidence medium · ran escalate-human (automatic)
-  escalate-human: conductor: escalated to a human (no notify channel configured; the INBOX shows it)
-  Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **S-074** · T-019 · out-of-scope-test · confidence medium · ran escalate-human (automatic)
   escalate-human: T-019: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
@@ -125,6 +123,9 @@ _Nothing awaiting approval._
 - **S-115** · T-040 · manual-check · confidence high · ran escalate-human (automatic)
   escalate-human: T-040: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
+- **S-116** · T-041 · manual-check · confidence high · ran escalate-human (automatic)
+  escalate-human: T-041: escalated to a human (no notify channel configured; the INBOX shows it)
+  Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **TR-052** · T-081 · held-too-long · confidence measured · ran incident (automatic)
   incident I-085
   Cannot be undone: an incident record is history
@@ -142,6 +143,9 @@ _Nothing awaiting approval._
   Cannot be undone: an incident record is history
 - **TR-057** · T-086 · held-too-long · confidence measured · ran incident (automatic)
   incident I-090
+  Cannot be undone: an incident record is history
+- **TR-058** · T-092 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-130
   Cannot be undone: an incident record is history
 
 ## Policy changed (120)
@@ -186,7 +190,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (66)
+## Full test gate (67)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -254,3 +258,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070, T-072, T-073, T-075 at 70ebe8c: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070, T-072, T-073, T-075, T-040 at 45a4bfa: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070, T-072, T-073, T-075, T-040, T-040 at ac24c1a: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070, T-072, T-073, T-075, T-040, T-040, T-041 at 6423c32: pushes remain held pending a conclusive green full gate.

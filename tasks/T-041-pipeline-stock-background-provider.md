@@ -1,7 +1,7 @@
 ---
 id: T-041
 title: Add the Pexels stock-photo background provider (Q-008 = A), with attribution stored for every image
-status: needs-human
+status: done
 deps: [T-040]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
 manual:
   - "Once T-045 is merged: with `PEXELS_API_KEY` in `.env` and `image.stock.provider: pexels`, run `npm run cli -- pipeline:run --page <test-page-key> --dry-run` and check that the rendered background is a Pexels photo and the stored attribution names the photographer and links the photo page on pexels.com."
 owner: null
-updated: 2026-12-12T11:23:47.270Z
+updated: 2026-12-12T13:07:11.360Z
 complexity: M
 tier: standard
 domains: []
@@ -112,3 +112,5 @@ photographer's attribution stored next to every image. The owner chose Pexels (Q
 - qa 2026-12-12: added `test/pipeline/stock.qa.test.ts`; typecheck, lint, 63 tests (stock, stock.qa, image) and `tests affected --run` (printed nothing) exit 0; report in `reports/T-041.qa.json`.
 - qa decided: no bug filed. Seed = query is forced by `find(query, size)`. The Contract's niche-keyword/English query is NOT met: `render.ts` passes only the angle or headline, so it is outside this provider.
 - qa left: a planner or T-044 decision on that query gap; T-044 should pass `maxBytes` and `logger` to `createStockProvider`. Real Pexels API not called (fake `fetch` only).
+- 2026-12-12 supervisor (S-116, manual-check): escalate-human — T-041: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-12T13:06:42.629Z · T-041: confirmed the manual checks of on dashboard by the dashboard
