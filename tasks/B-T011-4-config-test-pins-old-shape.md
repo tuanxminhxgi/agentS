@@ -3,15 +3,16 @@ id: B-T011-4
 parent: T-011
 title: test/core/config.test.ts pins an app config without the meta, runner and watchdog sections
 severity: medium
-status: needs-human
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/core/config.test.ts
 touches: [test/core/config.test.ts]
-rounds: 1
+rounds: 0
 owner: null
-updated: 2026-12-11T20:05:12.231Z
-blocked-on: [Q-014]
+updated: 2026-12-12T01:07:27.771Z
+blocked-on: []
+test-defect: true
 ---
 
 # B-T011-4 · config test pins the old app config shape
@@ -77,3 +78,12 @@ test/core/config.test.ts (existing test)
   (The repro test is stale: AppConfigSchema defines meta, runner and watchdog on purpose, and the test at lines 50-60 omits them. Nothing was changed because the bug front-matter lacks the test-defect marker that Q-012 answer A calls for. Handoff log updated in the bug file.)
 - 2026-12-12T00:47:51.104Z · B-T011-4: approved (fresh fixer rounds) on dashboard by the dashboard
 - 2026-12-12T00:47:51.104Z · B-T011-4: the dashboard answer of the dashboard was NOT applied — bug reopen B-T011-4 failed (exit 1): B-T011-4 waits on Q-014 — answer it in the INBOX; the answer reopens the bug
+- 2026-12-12T01:06:23.269Z · B-T011-4: approved (fresh fixer rounds) on dashboard by the dashboard
+- 2026-12-12T01:06:23.269Z · B-T011-4: the dashboard answer of the dashboard was NOT applied — bug reopen B-T011-4 failed (exit 1): B-T011-4 waits on Q-014 — answer it in the INBOX; the answer reopens the bug
+- Q-014 answered: A (decided by autopilot, 2026-12-12: no usable recommendation, the first option — review it in the pull request and change it if it is wrong)
+- Q-014 answered A: test-defect: true set (T-1043)
+- fixer 2026-12-12 (round 4): root cause is the stale test, not the product: `AppConfigSchema` (src/core/config/app-schema.ts:262-265) defines `watchdog`, `runner` and `meta` as strict sections with defaults, on purpose.
+- Changed (test-defect: true, the only permitted edit): test/core/config.test.ts:60-62 added `watchdog: AppConfigSchema.parse({}).watchdog`, `runner: AppConfigSchema.parse({}).runner`, `meta: AppConfigSchema.parse({}).meta` after the `ingest` line (59). No existing assertion line was changed or removed.
+- Checked: `npx vitest run test/core/config.test.ts` 14/14 green (was 1 failed, 13 passed); `npm run typecheck` and `npm run lint` exit 0; the four `grep -q` lines in the parent verify pass; `agentq task tests affected --run` printed nothing, as before.
+- Left to the verifier: the whole `npx vitest run` suite (role rule: fixers do not run whole suites). Not run here: the DB-backed tests and the three manual items.
+- Denied (permission prompt, not retried): `agentq task outcome check --file logs/B-T011-4-final.md` (final message saved at worktree logs/B-T011-4-final.md). A human or the next round must run it.
