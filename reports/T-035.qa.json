@@ -1,0 +1,20 @@
+{
+  "ok": false,
+  "checked": [
+    "read the Goal, Contract, Do not sections and the diff of slots.ts, pick.ts, playbook.ts and their tests",
+    "npx vitest run test/pipeline: 60 passed, 4 failed (all 4 failures are the repro tests of B-T035-1..3)",
+    "npm run typecheck and npm run lint: no errors, with the QA test files present",
+    "agentq task tests affected --run: run once before the QA tests were written, printed nothing; exit code not confirmed",
+    "slot invariants over 150 random configs: inside window, gap, distinct instants, key numbers, at most postsPerDay (Asia/Ho_Chi_Minh)",
+    "picker invariants over 300 random inputs: one article per slot, blocked flags never picked, fills every slot it can, timely mix",
+    "adjacent windows, out-of-range month, DST spring-forward collision",
+    "not filed: publishedYear is the UTC year, so an article published 00:00-06:59 on 1 January Vietnam time gets the previous year (from reading pick.ts, no test; the contract passes no time zone to pickArticles)"
+  ],
+  "bugs": ["B-T035-1", "B-T035-2", "B-T035-3"],
+  "rerun": [
+    "npx vitest run test/pipeline/slots-invariants.qa.test.ts",
+    "npx vitest run test/pipeline/slots-adjacent-windows.qa.test.ts",
+    "npx vitest run test/pipeline/slots-bad-month.qa.test.ts",
+    "npx vitest run test/pipeline/slots-dst.qa.test.ts"
+  ]
+}
