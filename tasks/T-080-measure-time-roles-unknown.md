@@ -7,13 +7,15 @@ gate: none
 verify: []
 manual: []
 owner: null
-updated: 2026-12-11T20:19:41.394Z
+updated: 2026-12-12T00:45:30.569Z
 complexity: M
 touches:
 followup-of: []
-diagnosis: pending
+diagnosis: rejected
 pattern: auto
 context: null
+blocked-on: []
+revise-for: [Q-013]
 ---
 
 # T-080 · Measure: time - roles:(unknown)

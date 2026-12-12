@@ -18,7 +18,7 @@ manual:
   - "With Docker running: `docker compose up -d db && npm run db:migrate` lists the applied migration, and a second `npm run db:migrate` prints `no pending migrations`."
   - "`npm run cli -- doctor` exits 0 with the repo config and the migrated dev DB; copying `test/fixtures/config/broken/pages/broken-page.yaml` into `config/pages/` makes it exit 1, naming the file and `postsPerDay` (remove the copy afterwards)."
 owner: null
-updated: 2026-12-11T20:05:00.001Z
+updated: 2026-12-12T00:46:56.916Z
 complexity: S
 tier: light
 domains: []
@@ -102,3 +102,4 @@ suite on the merged result.
   the dev DB.
 - 2026-12-11 supervisor (S-018, out-of-scope-test): escalate-human — T-011: escalated to a human (no notify channel configured; the INBOX shows it)
 - 2026-12-11 supervisor (S-053, out-of-scope-test): escalate-human — T-011: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-12 supervisor (S-061, out-of-scope-test): escalate-human — T-011: escalated to a human (no notify channel configured; the INBOX shows it)

@@ -3,15 +3,15 @@ id: B-T011-4
 parent: T-011
 title: test/core/config.test.ts pins an app config without the meta, runner and watchdog sections
 severity: medium
-status: open
+status: needs-human
 found_by: qa
 verify:
   - npx vitest run test/core/config.test.ts
 touches: [test/core/config.test.ts]
-rounds: 0
+rounds: 1
 owner: null
 updated: 2026-12-11T20:05:12.231Z
-blocked-on: []
+blocked-on: [Q-014]
 ---
 
 # B-T011-4 · config test pins the old app config shape
@@ -66,3 +66,14 @@ test/core/config.test.ts (existing test)
   recommendation: A, so the change goes through the normal fixer path.
   (The repro test is stale, not the product. Its expected app config omits the meta, runner and watchdog sections that AppConfigSchema defines on purpose. Nothing was changed, since the test may not be edited without a test-defect marker.)
 - Q-012 answered: A, so the change goes through the normal fixer path.
+- fixer 2026-12-12 (round 3): repro still red, `npx vitest run test/core/config.test.ts` gives 1 failed, 13 passed. The received app config has `meta`, `runner` and `watchdog`; the expected object at test/core/config.test.ts:50-60 lists only timezone, llm, log and ingest. The product is right: `AppConfigSchema` defines those sections as strict, with defaults, on purpose.
+- The Q-012 answer A asks for a marker, but the front-matter has neither `test-defect` nor `stale-test` (status: fixing, touches: test/core/config.test.ts). The fixer may not edit the repro test without it, so nothing was changed.
+- Blocked: needs test-defect: true on B-T011-4. QA or a human sets it in the front-matter; the next round may then edit test/core/config.test.ts:50-60 to add `meta`, `runner` and `watchdog` the way the `ingest` line does.
+- Not run: the parent's verify lines (typecheck, lint, full vitest, the greps, `agentq task tests affected --run`). The change set is empty, so they would only repeat the parent's state.
+- fixer blocked on a decision (Q-014): Should QA or a human set test-defect: true on B-T011-4 so a fixer can add meta, runner and watchdog to the expected object in test/core/config.test.ts?
+  - A: Set test-defect: true on B-T011-4 and let the next fixer round update test/core/config.test.ts:50-60.
+  - B: A human edits test/core/config.test.ts:50-60 directly to add meta, runner and watchdog, as the ingest line does.
+  recommendation: A, so the change goes through the normal fixer path and is recorded.
+  (The repro test is stale: AppConfigSchema defines meta, runner and watchdog on purpose, and the test at lines 50-60 omits them. Nothing was changed because the bug front-matter lacks the test-defect marker that Q-012 answer A calls for. Handoff log updated in the bug file.)
+- 2026-12-12T00:47:51.104Z · B-T011-4: approved (fresh fixer rounds) on dashboard by the dashboard
+- 2026-12-12T00:47:51.104Z · B-T011-4: the dashboard answer of the dashboard was NOT applied — bug reopen B-T011-4 failed (exit 1): B-T011-4 waits on Q-014 — answer it in the INBOX; the answer reopens the bug
