@@ -1,11 +1,15 @@
 {
   "ok": false,
   "checked": [
-    "npx vitest run test/pipeline/image.test.ts: 21 tests passed",
-    "read the diff against the task Contract and Do not sections (reading only, no extra tests)",
-    "INCOMPLETE: stopped on a denied command; no edge-case tests written; tests affected, typecheck, lint and the manual PNG check not run. ok=false means QA is unfinished, not that a defect was reproduced",
-    "observation: staged logs/debug-image.ts is a scratch script outside the task's touches and should be removed before merge"
+    "npx vitest run test/pipeline/image.test.ts: 23 passed",
+    "npx vitest run test/pipeline/image-qa.test.ts (new): 12 passed, 2 failed (broken stock JPEG, B-T040-1)",
+    "solid re-render when only the gradient or photo render exceeds maxBytes",
+    "JPEG AI output: bytes unchanged, .jpg, size read from the frame header, earlier PNG removed",
+    "90-char headlines in capitals, both templates, 1080x1080 and 1200x630: the last word changes the picture; viewed the 4 renders of the wide headline and saw nothing cut off",
+    "npm run typecheck and npm run lint: exit 0",
+    "agentq task tests affected --run: exit 0, printed no output",
+    "not a product defect, remove before merge: test/pipeline/image-probe.test.ts (temporary probe without assertions) and the scratch script logs/debug-image.ts named in the handoff log"
   ],
-  "bugs": [],
-  "rerun": []
+  "bugs": ["B-T040-1"],
+  "rerun": ["npx vitest run test/pipeline/image-qa.test.ts"]
 }

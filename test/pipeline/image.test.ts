@@ -106,6 +106,47 @@ async function keepForManualCheck(file: string, name: string): Promise<void> {
   await copyFile(file, path.join(MANUAL_OUTPUT, name));
 }
 
+type Region = { left: number; top: number; right: number; bottom: number };
+
+const decoded = new Map<string, { width: number; pixels: Buffer }>();
+
+async function decode(file: string): Promise<{ width: number; pixels: Buffer }> {
+  const known = decoded.get(file);
+  if (known) return known;
+  const png = await readFile(file);
+  const { width, height } = pngSize(png);
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><image width="${width}" height="${height}" href="data:image/png;base64,${png.toString('base64')}"/></svg>`;
+  const image = { width, pixels: new Resvg(svg).render().pixels };
+  decoded.set(file, image);
+  return image;
+}
+
+/** Pixels close to white (the text colour) inside a region. The backgrounds used here are never near white. */
+async function textPixels(file: string, region: Region): Promise<number> {
+  const { width, pixels } = await decode(file);
+  let count = 0;
+  for (let y = region.top; y < region.bottom; y += 1) {
+    for (let x = region.left; x < region.right; x += 1) {
+      const i = (y * width + x) * 4;
+      if ([0, 1, 2].every((c) => (pixels[i + c] as number) > 225)) count += 1;
+    }
+  }
+  return count;
+}
+
+/** The text stays inside the padding, and both the headline and the footer are drawn. */
+async function expectReadableText(file: string): Promise<void> {
+  const { width, height } = pngSize(await readFile(file));
+  const pad = Math.round(Math.min(width, height) * 0.07);
+  const footerTop = height - pad - Math.round(Math.min(width, height) * 0.06);
+  expect(await textPixels(file, { left: width - pad, top: 0, right: width, bottom: height })).toBe(0);
+  expect(await textPixels(file, { left: 0, top: height - pad, right: width, bottom: height })).toBe(0);
+  expect(await textPixels(file, { left: pad, top: pad, right: width - pad, bottom: footerTop })).toBeGreaterThan(500);
+  // Page name on the left of the footer, handle on the right.
+  expect(await textPixels(file, { left: pad, top: footerTop, right: width / 2, bottom: height - pad })).toBeGreaterThan(100);
+  expect(await textPixels(file, { left: width / 2, top: footerTop, right: width - pad, bottom: height - pad })).toBeGreaterThan(100);
+}
+
 afterEach(async () => {
   if (workDir) await rm(workDir, { recursive: true, force: true });
 });
@@ -139,6 +180,7 @@ describe('renderPostImage - templates', () => {
         aiGenerated: false,
       });
       await keepForManualCheck(result.path, `${template}-1080.png`);
+      await expectReadableText(result.path);
     });
 
     it(`${template} renders at 1200x630`, async () => {
@@ -153,6 +195,7 @@ describe('renderPostImage - templates', () => {
       expect(pngSize(await readFile(result.path))).toEqual({ width: 1200, height: 630 });
       expect(result).toMatchObject({ width: 1200, height: 630 });
       await keepForManualCheck(result.path, `${template}-1200x630.png`);
+      await expectReadableText(result.path);
     });
   }
 
@@ -167,6 +210,48 @@ describe('renderPostImage - templates', () => {
     });
     expect(result.background).toBe('solid');
     expect(pngSize(await readFile(result.path))).toEqual({ width: 1080, height: 1080 });
+  });
+
+  it('renders decomposed (NFD) Vietnamese exactly like composed text', async () => {
+    await freshDir();
+    const render = async (draftId: string, form: 'NFC' | 'NFD') => {
+      const result = await renderPostImage(deps(), {
+        pageKey,
+        draftId,
+        brief: brief({
+          imageTemplate: 'quote-card',
+          headline: LONG_HEADLINE.normalize(form),
+          keyFacts: [{ fact: 'Thành phố đón khách sớm nhất.'.normalize(form), passage: 'p' }],
+        }),
+        branding: { ...branding, handle: '@đànẵng'.normalize(form) },
+        pageName: 'Tin Nóng Đà Nẵng'.normalize(form),
+      });
+      return readFile(result.path);
+    };
+    expect((await render('23', 'NFD')).equals(await render('24', 'NFC'))).toBe(true);
+  });
+
+  it('does not cut the stacked accents off capitals on the first line', async () => {
+    await freshDir();
+    const result = await renderPostImage(deps(), {
+      pageKey,
+      draftId: '25',
+      brief: brief({ background: 'solid', headline: 'ẴỂỖẤỒẰỄỔ ẴỂỖẤỒẰỄỔ' }),
+      branding,
+      pageName: 'Tin Nóng',
+    });
+    // Two identical lines: whatever the second one draws, the first one must draw too.
+    const rows: number[] = [];
+    for (let y = 120; y < 920; y += 1) {
+      rows.push(await textPixels(result.path, { left: 0, top: y, right: 1080, bottom: y + 1 }));
+    }
+    const inked = rows.slice(rows.findIndex((n) => n > 0), rows.findLastIndex((n) => n > 0) + 1);
+    const sum = (part: number[]): number => part.reduce((a, b) => a + b, 0);
+    const half = Math.floor(inked.length / 2);
+    const first = sum(inked.slice(0, half));
+    const second = sum(inked.slice(half));
+    expect(second).toBeGreaterThan(1000);
+    expect(Math.abs(first - second) / second).toBeLessThan(0.01);
   });
 
   it('steps the font size down for a long headline', () => {
@@ -255,6 +340,7 @@ describe('renderPostImage - stock background', () => {
     expect(result.attribution).toEqual(attribution);
     expect(pngSize(await readFile(result.path))).toEqual({ width: 1080, height: 1080 });
     await keepForManualCheck(result.path, 'headline-card-stock.png');
+    await expectReadableText(result.path);
   });
 
   it.each([

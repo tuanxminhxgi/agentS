@@ -81,6 +81,11 @@ function footer(input: TemplateInput, fontSize: number): Node {
 
 function root(input: TemplateInput, pad: number, children: Node[]): Node {
   const { size, background } = input;
+  // Positioned elements paint above the others, so without this the stock photo and its overlay would cover the text.
+  const content = children.map((child) => ({
+    ...child,
+    props: { ...child.props, style: { ...child.props.style, position: 'relative' } },
+  }));
   return {
     type: 'div',
     props: {
@@ -91,23 +96,29 @@ function root(input: TemplateInput, pad: number, children: Node[]): Node {
         position: 'relative',
         width: size.width,
         height: size.height,
+        boxSizing: 'border-box', // the padding is inside the canvas, not added to it
         padding: pad,
         fontFamily: FONT_FAMILY,
         ...background.style,
       },
-      children: [...background.layers, ...children],
+      children: [...background.layers, ...content],
     },
   };
 }
 
 function textBox(text: string, fontSize: number, input: TemplateInput, weight: 400 | 700, height: number): Node {
+  // Stacked accents on capitals (Ẵ, Ổ) rise above the first line box: move the clip edge up, not the text.
+  const headroom = Math.round(fontSize * 0.25);
   return {
     type: 'div',
     props: {
       style: {
         display: 'flex',
         width: '100%',
-        maxHeight: height,
+        boxSizing: 'border-box',
+        paddingTop: headroom,
+        marginTop: -headroom,
+        maxHeight: height + headroom,
         overflow: 'hidden',
         fontSize,
         fontWeight: weight,

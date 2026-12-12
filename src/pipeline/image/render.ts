@@ -84,13 +84,15 @@ async function renderTemplateImage(deps: ImageDeps, args: RenderArgs, dir: strin
   if (!isTemplateId(template)) {
     throw new ImageTemplateError(`page ${args.pageKey}: unknown image template ${JSON.stringify(template)}`);
   }
-  const support = brief.keyFacts[0]?.fact.trim() ?? '';
+  // The fonts cannot compose decomposed (NFD) Vietnamese: the accents would land beside their letters.
+  const nfc = (text: string): string => text.normalize('NFC');
+  const support = nfc(brief.keyFacts[0]?.fact.trim() ?? '');
   const input = {
     size: deps.size,
-    headline: brief.headline,
+    headline: nfc(brief.headline),
     support: support !== '' && support.length <= SUPPORT_MAX_CHARS ? support : null,
-    branding,
-    pageName,
+    branding: { ...branding, handle: branding.handle === null ? null : nfc(branding.handle) },
+    pageName: nfc(pageName),
   };
 
   let background = await chooseBackground(deps, args);
