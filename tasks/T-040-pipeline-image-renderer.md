@@ -1,7 +1,7 @@
 ---
 id: T-040
 title: Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider metadata
-status: doing
+status: needs-human
 deps: [T-033]
 gate: none
 verify:
@@ -11,8 +11,8 @@ verify:
   - agentq task tests affected --run
 manual:
   - "Open the PNGs that `test/pipeline/image.test.ts` writes to `test/.output/pipeline/image/` (one per template, with a long Vietnamese headline full of diacritics): text is readable, no missing glyph boxes, nothing cut off, page colours and handle visible."
-owner: worker:w3
-updated: 2026-12-12T06:02:01.766Z
+owner: null
+updated: 2026-12-12T06:06:11.660Z
 complexity: M
 tier: standard
 domains: []
