@@ -101,3 +101,20 @@ writer can fix.
 - planner 2026-12-10: split from requirement 04; carries the acceptance "guard tests for each rule" and the year
   check of "an old article produces a post containing its year". Assumptions: phrase matching + reviewer for
   paraphrases; 12-word verbatim limit with a quote exemption.
+- developer 2026-12-12: wrote `src/pipeline/guards.ts` (`runGuards`, `captionFingerprint`, one `check*` per rule, findings
+  in `GUARD_RULES` order, no early exit) and `test/pipeline/guards.test.ts` (116 tests) + fixtures in `test/fixtures/pipeline/guards/`.
+- Decisions: banned/length/year/verbatim/repetition look at `body`; links/contact at the caption minus the code-built
+  `Nguồn:` line (a source name like `vnexpress.net` is not a link). Bare domains need a known TLD list. Phones are matched by
+  shape (0-prefixed 10-11 digits, +84/0084, 1800/1900 hotlines), so years, dates, prices, percentages pass; 8-digit local numbers without area code are not caught.
+  Repetition: simhash via `findNearDuplicate`; a null/malformed stored fingerprint is recomputed from the stored caption with credit/label/hashtag lines removed;
+  opening-sentence repeat needs >= 3 words (avoids "Chào bạn."). Hashtag banned check splits camelCase/underscore, or matches the whole tag with spaces removed.
+- Verified: vitest guards 116/116, typecheck, lint exit 0; `agentq task tests affected --run` printed nothing and did not fail. No whole suite run (verifier's).
+  Left: T-042 must pass `recent` (within `repetitionLookbackDays`) and store `captionFingerprint(body)`.
+- developer 2026-12-12 (self-review): fixed missed phones in brackets or joined by `/`, dotted date + number read as a phone,
+  numeric ids in URLs read as phones (contact now skips http/www URLs), `.me`/`.co`/`.gle` links, and `tuý`/`túy` tone placement in banned words.
+  Verified: guards 124/124, typecheck, lint exit 0. Known limit: a run like `0912 345 678 - 0987 654 321` fails but names only the first number.
+  Denied (needs approval), so the outcome block is unchecked: `agentq task outcome check --file /tmp/T-038-developer-outcome.md`.
+- qa 2026-12-12 (INCOMPLETE, stopped on a denial): guards test 124/124; typecheck, lint and `agentq task tests affected --run` printed no errors (exit codes not captured). No QA tests or bug files written; no whole suite run.
+  Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-038 && agentq task tests affected --run; echo "exit=$?"; ls tasks | grep -i '^B-'; cat vitest.config.ts`
+  Suspects from reading `guards.ts`, NOT reproduced, so not filed: (1) `checkContact` skips a whole digit run followed by `%` (`0912 345 678 - 50%`); (2) `HOTLINE` matches the year range `1900-1945`; (3) `openingSentence` cuts at `TP. `, so different openings can read as a repeat;
+  (4) `youtu.be/...` passes `links: none` (`be` not in `TLDS`); (5) non-breaking spaces split a phone number; (6) `checkAiLabel` accepts the label mid-sentence, not only as its own line. Left: reproduce these and file bugs for the confirmed ones.

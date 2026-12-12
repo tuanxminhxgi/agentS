@@ -1,0 +1,12 @@
+{
+  "ok": false,
+  "checked": [
+    "INCOMPLETE: QA stopped after a denied command (recorded in the task's Handoff log); ok=false means not verified, not a confirmed defect",
+    "npx vitest run test/pipeline/guards.test.ts: 124/124 passed",
+    "npm run typecheck and npm run lint: no errors printed (exit codes not captured)",
+    "agentq task tests affected --run: no output (exit code not captured)",
+    "read src/pipeline/guards.ts against the task contract; suspected defects are listed in the Handoff log, none reproduced"
+  ],
+  "bugs": [],
+  "rerun": []
+}
