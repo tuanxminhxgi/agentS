@@ -16,9 +16,13 @@ complexity: M
 tier: standard
 domains: []
 touches:
-  - src/pipeline/guards.ts
-  - test/pipeline/guards.test.ts
-  - test/fixtures/pipeline/guards/**
+  - "src/pipeline/guards.ts"
+  - "test/pipeline/guards.test.ts"
+  - "test/fixtures/pipeline/guards/**"
+  - "test/pipeline/guards-bare-domain.test.ts"
+  - "test/pipeline/guards-invisible-chars.test.ts"
+  - "test/pipeline/guards-phone-percent.test.ts"
+  - "test/pipeline/guards-phone-separators.test.ts"
 locks: []
 blocked-on: []
 revise-for: []

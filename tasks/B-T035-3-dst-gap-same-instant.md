@@ -3,7 +3,7 @@ id: B-T035-3
 parent: T-035
 title: On a spring-forward day two pages can get slots at the same instant
 severity: low
-status: fixing
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/pipeline/slots-dst.qa.test.ts
@@ -56,3 +56,8 @@ AssertionError: expected 1 to be 2 // Object.is equality
 `test/pipeline/slots-dst.qa.test.ts`
 
 ## Handoff log
+- fixer 2026-12-12: root cause: `planDaySlots` used wall minutes that a DST gap skips; they convert to the same instant as later minutes. Fix (`src/pipeline/slots.ts`): a skipped minute is never used (new `onClock` check in `fits`); such a slot moves inside its window and gap, or is dropped.
+- Also `zonedMinuteToUtc` returned a time before the gap east of UTC; it now lands after it. Checked for Europe/Berlin and Australia/Lord_Howe with a temporary probe in `slots.test.ts`, then removed (no permanent test).
+- Repro, typecheck, lint, `slots.test.ts` + `pick.test.ts` pass; `agentq task tests affected --run` printed nothing.
+- Not changed (from reading the code, untested): `minGapMinutes` is measured in wall minutes, so across a spring-forward gap two slots of one page can be closer in real time.
+- Denied command (needs approval, not retried): `agentq task outcome check --file /tmp/B-T035-3-outcome.md` - the outcome block was not machine-checked.

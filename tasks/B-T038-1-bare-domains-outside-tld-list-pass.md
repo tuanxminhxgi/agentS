@@ -67,3 +67,7 @@ src/pipeline/guards.ts:168-179 (`TLDS` and `LINK_PATTERN`). A fix must keep the 
 test/pipeline/guards-bare-domain.test.ts
 
 ## Handoff log
+- fixer 2026-12-12: root cause: `LINK_PATTERN` took bare domains only from a fixed TLD list. Now `src/pipeline/guards.ts` matches any lower-case TLD (and `xn--`); listed TLDs (plus `gg be cc vip bet win live`) match in any case, so `TP.HCM` and `rồi.Sau` still pass. Email local parts are skipped (left to `checkContact`; reasoned, no test).
+- Verified: repro + guards tests 131/131, typecheck, lint exit 0; `agentq task tests affected --run` printed nothing and did not fail. No whole suite run.
+- Trade-offs: lower-case `tp.hcm`, `Node.js` or `file.pdf` now count as links; an unlisted TLD in upper case (`ABC.LOL`) still passes.
+- Denied (needs approval), so the outcome block is unchecked: `agentq task outcome check --file /tmp/B-T038-1-fixer-outcome.md`.

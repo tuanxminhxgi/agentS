@@ -1,7 +1,7 @@
 ---
 id: T-035
 title: Add the slot planner and article picker - jittered deterministic slots per page with no shared minute, and a timely/evergreen article mix per the playbook
-status: waiting-bugs
+status: doing
 deps: [T-033]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: worker:w2
-updated: 2026-12-12T06:05:09.789Z
+updated: 2026-12-12T06:16:08.100Z
 complexity: M
 tier: standard
 domains: []
