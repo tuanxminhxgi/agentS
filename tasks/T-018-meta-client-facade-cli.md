@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-12T00:50:27.171Z
+updated: 2026-12-12T00:52:35.160Z
 complexity: M
 tier: standard
 prefer-agent: null
@@ -139,4 +139,6 @@ reader / publisher / moderator capabilities.
 - 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
 - 2026-12-12T00:49:52.678Z · T-018: approved on dashboard by the dashboard
 - 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
+- 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
+- 2026-12-12T00:51:55.177Z · T-018: approved on dashboard by the dashboard
 - 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
