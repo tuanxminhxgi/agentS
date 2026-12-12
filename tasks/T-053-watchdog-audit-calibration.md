@@ -1,7 +1,7 @@
 ---
 id: T-053
 title: Add owner audit - a deterministic ~5% sample of yesterday's posts, owner scores and the reviewer calibration report
-status: doing
+status: done
 deps: [T-047, T-048]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/watchdog/audit.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w4
-updated: 2026-12-12T06:16:22.294Z
+owner: null
+updated: 2026-12-12T06:24:20.257Z
 complexity: M
 tier: standard
 domains: []
