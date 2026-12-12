@@ -1,7 +1,7 @@
 ---
 id: T-018
 title: Add the createMetaClient facade and the meta:pages, meta:post-test, meta:status and meta:insights CLI commands
-status: doing
+status: done
 deps: [T-009, T-014, T-015, T-016, T-017]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/meta/client.test.ts test/cli/meta-commands.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-12T01:03:14.406Z
+owner: null
+updated: 2026-12-12T01:05:23.258Z
 complexity: M
 tier: standard
 prefer-agent: null
