@@ -1,7 +1,7 @@
 ---
 id: T-034
 title: Add migration 0003 for pipeline state and the page-scoped briefs, drafts, reviews and article-picks repositories
-status: doing
+status: done
 deps: [T-021]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/db/pipeline-repositories.test.ts test/db/migrate.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-12T06:02:01.609Z
+owner: null
+updated: 2026-12-12T06:07:30.909Z
 complexity: M
 tier: standard
 domains: []
