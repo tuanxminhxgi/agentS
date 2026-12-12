@@ -1,7 +1,7 @@
 ---
 id: T-040
 title: Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider metadata
-status: needs-human
+status: doing
 deps: [T-033]
 gate: none
 verify:
@@ -11,19 +11,22 @@ verify:
   - agentq task tests affected --run
 manual:
   - "Open the PNGs that `test/pipeline/image.test.ts` writes to `test/.output/pipeline/image/` (one per template, with a long Vietnamese headline full of diacritics): text is readable, no missing glyph boxes, nothing cut off, page colours and handle visible."
-owner: null
-updated: 2026-12-12T07:25:55.111Z
+owner: worker:w1
+updated: 2026-12-12T08:09:38.876Z
 complexity: M
 tier: standard
 domains: []
 touches:
-  - src/pipeline/image/render.ts
-  - src/pipeline/image/templates.ts
-  - src/pipeline/image/fonts.ts
-  - src/pipeline/image/backgrounds.ts
-  - src/pipeline/image/png.ts
-  - test/pipeline/image.test.ts
-  - test/fixtures/pipeline/image/**
+  - "src/pipeline/image/render.ts"
+  - "src/pipeline/image/templates.ts"
+  - "src/pipeline/image/fonts.ts"
+  - "src/pipeline/image/backgrounds.ts"
+  - "src/pipeline/image/png.ts"
+  - "test/pipeline/image.test.ts"
+  - "test/fixtures/pipeline/image/**"
+  - "test/pipeline/image-probe.test.ts"
+  - "test/pipeline/image-qa.test.ts"
+  - "test/pipeline/image-truncated.qa.test.ts"
 locks: []
 blocked-on: []
 revise-for: []
