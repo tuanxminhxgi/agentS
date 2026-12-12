@@ -85,7 +85,15 @@ export function zonedMinuteToUtc(date: string, minuteOfDay: number, timezone: st
     if (next === guess) break;
     guess = next;
   }
-  return new Date(guess);
+  // In a gap no instant shows `wall`, and east of UTC the loop can end before the gap: move over it.
+  const shown = wallClockAsUtc(new Date(guess), timezone).ms;
+  return new Date(shown < wall ? guess + wall - shown : guess);
+}
+
+/** False for a wall minute the clock skips (DST gap): it has no instant of its own. */
+function onClock(date: string, minuteOfDay: number, timezone: string): boolean {
+  const shown = wallClockAsUtc(zonedMinuteToUtc(date, minuteOfDay, timezone), timezone);
+  return shown.ms === Date.parse(date) + minuteOfDay * MINUTE_MS;
 }
 
 /** FNV-1a, 32 bit. */
@@ -212,6 +220,7 @@ function placePage(profile: PlanProfile, date: string, gap: number): Placed[] {
  *   gap holds fewer slots; the number of the slot that did not fit is not reused.
  * - Pages are handled in page-key order. A slot on a minute another page already has moves +1, -1, +2,
  *   -2 ... minutes, inside its window and gap; if no minute is free the slot is dropped.
+ * - A minute the clock skips (DST gap) is never used: a slot there moves the same way.
  * - Slots earlier than `now + minLeadMinutes` are left out after placement; the others keep their number.
  */
 export function planDaySlots(
@@ -238,7 +247,8 @@ export function planDaySlots(
         minute <= slot.win.last &&
         !taken.has(minute) &&
         minute - before >= gap &&
-        after - minute >= gap;
+        after - minute >= gap &&
+        onClock(date, minute, opts.timezone);
       let minute: number | null = null;
       const span = slot.win.last - slot.win.start;
       for (let step = 0; step <= span && minute === null; step += 1) {
