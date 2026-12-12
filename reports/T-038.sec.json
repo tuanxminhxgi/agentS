@@ -1,0 +1,59 @@
+{
+  "role": "security",
+  "task": "T-038",
+  "ok": false,
+  "checked": [
+    "Read .claude/agents/security.md, src/pipeline/guards.ts and the normalisation and simhash functions in src/ingest/dedupe.ts",
+    "NOT RUN: `npx vitest run test/pipeline/guards` was denied (\"This command requires approval\"); no tests, typecheck or lint were run, and every finding below comes from reading the code. The command is recorded here because this review may not edit the task file",
+    "Injection / guard bypass in the links, contact, banned, hashtags and ai-label rules",
+    "Regex construction: banned phrases and the publication year are escaped before going into RegExp",
+    "Regex backtracking: read the link, email and phone patterns; no problem found at caption-sized input (not measured)",
+    "Exposed configuration, secrets in logs, DB, network and LLM access: none in guards.ts",
+    "Access control, XSS, file uploads, SSRF, session handling, rate limits: no such surface in this diff",
+    "B-T038-1 change (any lower-case TLD) is present in LINK_PATTERN (read, not run)"
+  ],
+  "findings": [
+    {
+      "severity": "medium",
+      "rule": "injection",
+      "file": "src/pipeline/guards.ts",
+      "line": 291,
+      "detail": "Already reproduced as B-T038-2 and, by reading, still unfixed. `if (numbers[(match.index ?? 0) + match[0].length] === '%') continue;` skips the whole digit run, not only the percentage. NUMBER_RUN includes spaces, `-` and `()`, so in `Liên hệ 0912 345 678 - 50% hôm nay` or `Liên hệ 0912345678 (50%) hôm nay` the phone number is in the skipped run and checkContact returns no finding. test/pipeline/guards-phone-percent.test.ts expects ['contact']."
+    },
+    {
+      "severity": "medium",
+      "rule": "injection",
+      "file": "src/pipeline/guards.ts",
+      "line": 236,
+      "detail": "Already reproduced as B-T038-3 and, by reading, still unfixed. `const NUMBER_RUN = /[+(]?\\d(?:[\\d ().-]*\\d)?\\)?/gu;` and the phone shapes (`[ .-]?`) accept only the ASCII space, dot and hyphen. A number separated by U+00A0, U+202F or U+2013 is split into short runs and none has a phone shape, so checkContact returns no finding. test/pipeline/guards-phone-separators.test.ts expects ['contact']."
+    },
+    {
+      "severity": "medium",
+      "rule": "injection",
+      "file": "src/pipeline/guards.ts",
+      "line": 40,
+      "detail": "Already reproduced as B-T038-4 and, by reading, still unfixed. `fold()` only does `.normalize('NFD').toLowerCase()...normalize('NFC')`, and neither it, checkLinks nor checkContact removes format characters (`\\p{Cf}`). A U+200B or U+00AD inside `cờ bạc`, `abc.vn` or `0912345678` hides it from the banned, links and contact rules. The character is invisible in the published caption. test/pipeline/guards-invisible-chars.test.ts expects a finding in all three cases."
+    },
+    {
+      "severity": "medium",
+      "rule": "injection",
+      "file": "src/pipeline/guards.ts",
+      "line": 186,
+      "detail": "The lookbehind `'(?<![\\\\p{L}\\\\p{N}@._-])(?:[\\\\p{L}\\\\p{N}](?:[\\\\p{L}\\\\p{N}-]*[\\\\p{L}\\\\p{N}])?\\\\.)+'` rejects a bare domain that directly follows `.`, `_`, `-` or `@`. With `links: none`, `Xem tại...abc.vn`, `-abc.vn` (bullet without a space) and `Theo dõi @abc.vn` produce no links finding: the domain cannot start after those characters, and starting at `tại` fails because `..` is not a label. EMAIL_PATTERN needs a local part, so `@abc.vn` passes the contact rule too. Traced by hand, not run. The contract requires any URL or bare domain to fail."
+    },
+    {
+      "severity": "low",
+      "rule": "injection",
+      "file": "src/pipeline/guards.ts",
+      "line": 239,
+      "detail": "`const MOBILE_OR_LANDLINE = /^\\(?0\\d{1,3}\\)?(?:[ .-]?\\d{2,4}){2,3}$/u;` allows at most three groups after the prefix. `09 12 34 56 78` or `09.12.34.56.78` needs four, and every shorter window has fewer than 10 digits, so checkContact returns no finding. Traced by hand, not run."
+    },
+    {
+      "severity": "low",
+      "rule": "injection",
+      "file": "src/pipeline/guards.ts",
+      "line": 526,
+      "detail": "`const present = squashSpaces(caption.normalize('NFC')).includes(squashSpaces(image.aiLabel.normalize('NFC')));` accepts the label text anywhere, including mid-sentence or negated by the words before it. An AI image can then pass without a label line. The contract says `aiGenerated` and the label line missing must fail, and checkSourceCredit does match a whole line."
+    }
+  ]
+}
