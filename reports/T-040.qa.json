@@ -1,5 +1,5 @@
 {
-  "ok": false,
+  "ok": true,
   "checked": [
     "npx vitest run test/pipeline/image.test.ts test/pipeline/image-qa.test.ts: 37 passed, including the B-T040-1 cases (JPEG signature only, cut before the frame header)",
     "read render.ts, templates.ts, backgrounds.ts and png.ts against the task Contract",
@@ -9,6 +9,13 @@
     "not checked: a truncated stock PNG; the human manual look",
     "not a product defect, remove before merge: test/pipeline/image-probe.test.ts (temporary probe without assertions) and the scratch script logs/debug-image.ts"
   ],
-  "bugs": ["B-T040-2"],
-  "rerun": ["npx vitest run test/pipeline/image-qa.test.ts", "npx vitest run test/pipeline/image-truncated.qa.test.ts"]
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/pipeline/image-qa.test.ts",
+    "npx vitest run test/pipeline/image-truncated.qa.test.ts"
+  ],
+  "fixedBugs": [
+    "B-T040-2"
+  ],
+  "carriedFrom": "2026-12-12T08:08:06.616Z"
 }

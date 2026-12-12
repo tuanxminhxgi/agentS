@@ -138,12 +138,24 @@ async function chooseBackground(deps: ImageDeps, args: RenderArgs): Promise<Reso
   if (background === 'stock' && deps.stock) {
     try {
       const found = await deps.stock.find(args.brief.angle || args.brief.headline, deps.size);
-      if (found && sniffImage(found.bytes)) return stockBackground(found, args.branding, deps.size);
+      if (found && sniffImage(found.bytes) && isDrawable(found)) {
+        return stockBackground(found, args.branding, deps.size);
+      }
     } catch {
       // A stock outage must not stop a post: fall through to the gradient.
     }
   }
   return gradientBackground(args.branding);
+}
+
+/**
+ * resvg silently leaves out an image it cannot decode (e.g. a download cut off after the header), so draw the photo
+ * alone on an empty canvas first: nothing painted means it must not be used, let alone credited.
+ */
+function isDrawable(image: { bytes: Uint8Array; mime: string }): boolean {
+  const href = `data:${image.mime};base64,${Buffer.from(image.bytes).toString('base64')}`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="8" height="8"><image width="8" height="8" preserveAspectRatio="none" href="${href}"/></svg>`;
+  return new Resvg(svg).render().pixels.some((value, index) => index % 4 === 3 && value > 0);
 }
 
 async function toPng(tree: ReturnType<typeof buildTemplate>, size: { width: number; height: number }): Promise<Buffer> {

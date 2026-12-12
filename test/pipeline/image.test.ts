@@ -361,6 +361,24 @@ describe('renderPostImage - stock background', () => {
     expect(result.attribution).toBeNull();
   });
 
+  it.each([
+    ['before the pixel data', (whole: Buffer) => whole.indexOf(Buffer.from('ffda', 'hex'))],
+    ['halfway through the pixel data', (whole: Buffer) => (whole.indexOf(Buffer.from('ffda', 'hex')) + whole.length) >> 1],
+  ])('falls back to the gradient for a JPEG cut off %s', async (_name, end) => {
+    await freshDir();
+    const whole = Buffer.from(await stockJpeg());
+    const bytes = whole.subarray(0, end(whole));
+    const stock = stockProvider(() => Promise.resolve({ bytes, mime: 'image/jpeg', attribution }));
+    const result = await renderPostImage(deps({ stock }), {
+      pageKey,
+      draftId: '33',
+      brief: brief({ background: 'stock' }),
+      branding,
+      pageName: 'Tin Nóng',
+    });
+    expect(result).toMatchObject({ background: 'gradient', attribution: null });
+  });
+
   it('falls back to the gradient when no stock provider is configured', async () => {
     await freshDir();
     const result = await renderPostImage(deps(), {
