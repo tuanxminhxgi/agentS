@@ -15,7 +15,7 @@ _Nothing awaiting approval._
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
-## Supervisor proposals (13)
+## Supervisor proposals (17)
 
 - **S-013** · T-066 · unknown · confidence low · proposes escalate-human
   T-066 is a draft with no verify commands or touches, and no listed action can plan it. The task file's accepted diagnosis puts the fix in agent-tools (engine/templates/agent-developer.md), outside this repo. A person should decide whether to fix it there and close T-066 here, or have the planner write a contract for the local copy. Nothing is queued behind it.
@@ -55,6 +55,18 @@ _Nothing awaiting approval._
   Apply by hand: decide by hand — `agentq task status`
 - **S-077** · T-082 · unknown · confidence medium · proposes escalate-human
   T-082 is a draft with empty `verify:` and `touches:`, and its orchestration analysis is blank. The planner has not filled it in, and no task is blocked behind it. The diagnosis calls the finding a likely false alarm but says it did not read the engine code. A person should either mark TB-26391770 `false-positive` or have the planner write the verify.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-078** · T-083 · unknown · confidence medium · proposes escalate-human
+  T-083 is a draft with empty `verify:` and `touches:`, so the task has no command that can check it. The diagnosis in the task file calls the finding a false positive: lint ran once per done task, so there is no rerun to skip. Someone must choose between recording it as false-positive and a fix for the engine's time-budget share rule. No listed category fits.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-079** · T-084 · unknown · confidence low · proposes escalate-human
+  T-084 is a draft with empty verify and touches, so it was held for a verify-gap. The planner has not filled it in. The task file's diagnosis says the engine source is missing from this checkout, so no verify or touches can be derived. No listed category or safe action fits, so a person must decide.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-080** · T-085 · unknown · confidence medium · proposes escalate-human
+  T-085 is a draft that the time-budget step created with `verify: []` and an empty Orchestration analysis. No planner has filled them in, and no command can verify the task yet. Nothing is behind it. The investigator also could not find the engine source, so the code location is unconfirmed. A person should run the planner or drop the finding.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-081** · T-086 · unknown · confidence low · proposes escalate-human
+  T-086 is a draft with empty `verify:` and `touches:`, and its orchestration analysis is blank. No planner has filled it in. The diagnosis says the engine code that computes this row is not in the repo, so no verify command can be written yet. None of the listed categories fits, and a person has to decide whether to replan it or mark the finding a false positive.
   Apply by hand: decide by hand — `agentq task status`
 
 ## Supervisor decided (15)
