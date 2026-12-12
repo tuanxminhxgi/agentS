@@ -7,13 +7,15 @@ gate: none
 verify: []
 manual: []
 owner: null
-updated: 2026-12-12T04:52:37.710Z
+updated: 2026-12-12T05:16:17.649Z
 complexity: M
 touches:
 followup-of: []
-diagnosis: pending
+diagnosis: rejected
 pattern: auto
 context: null
+blocked-on: []
+revise-for: [Q-016]
 ---
 
 # T-091 · Fix at the root: unknown — task is todo
