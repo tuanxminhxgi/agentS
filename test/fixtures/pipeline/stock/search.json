@@ -1,0 +1,55 @@
+{
+  "page": 1,
+  "per_page": 15,
+  "total_results": 4,
+  "photos": [
+    {
+      "id": 101,
+      "width": 800,
+      "height": 800,
+      "url": "https://www.pexels.com/photo/too-small-101/",
+      "photographer": "Small Photo",
+      "photographer_url": "https://www.pexels.com/@small",
+      "src": {
+        "original": "https://images.pexels.com/photos/101/pexels-photo-101.jpeg",
+        "large2x": "https://images.pexels.com/photos/101/pexels-photo-101.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    },
+    {
+      "id": 202,
+      "width": 4000,
+      "height": 3000,
+      "url": "https://www.pexels.com/photo/beach-202/",
+      "photographer": "An Nguyen",
+      "photographer_url": "https://www.pexels.com/@an",
+      "src": {
+        "original": "https://images.pexels.com/photos/202/pexels-photo-202.jpeg",
+        "large2x": "https://images.pexels.com/photos/202/pexels-photo-202.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    },
+    {
+      "id": 303,
+      "width": 3000,
+      "height": 3000,
+      "url": "https://www.pexels.com/photo/city-303/",
+      "photographer": "Binh Tran",
+      "photographer_url": "https://www.pexels.com/@binh",
+      "src": {
+        "original": "https://images.pexels.com/photos/303/pexels-photo-303.jpeg",
+        "large2x": "https://images.pexels.com/photos/303/pexels-photo-303.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    },
+    {
+      "id": 404,
+      "width": 2400,
+      "height": 1600,
+      "url": "https://www.pexels.com/photo/bridge-404/",
+      "photographer": "Chi Le",
+      "photographer_url": "https://www.pexels.com/@chi",
+      "src": {
+        "original": "https://images.pexels.com/photos/404/pexels-photo-404.jpeg",
+        "large2x": "https://images.pexels.com/photos/404/pexels-photo-404.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "ok": true,
+  "checked": [
+    "npm run typecheck and npm run lint exit 0 (with test/pipeline/stock.qa.test.ts in place)",
+    "vitest: stock.test.ts, stock.qa.test.ts and image.test.ts pass together (63 tests)",
+    "agentq task tests affected --run exits 0 (it printed no output)",
+    "search request shape, key only in the Authorization header, no key on the image request, Vietnamese and reserved characters encoded without extra parameters",
+    "attribution mapping, including a missing, null or empty photographer_url",
+    "junk result entries skipped, a photo exactly the image size accepted, PNG bytes reported as image/png",
+    "429, 500, 502, 503, 504, timeout (including a download stalled after its headers) give null and one warning",
+    "host allow-list, redirect refusal and maxBytes limit",
+    "renderPostImage with the real Pexels provider: stock photo with attribution, gradient without attribution on 429",
+    "createStockProvider: pexels, missing or blank key, unsplash and none",
+    "NOT MET, not filed (outside this provider): the Contract says the query is niche keywords plus angle words in English; render.ts passes only the angle, else the headline, and the provider interface receives no niche. Needs a planner or caller decision",
+    "Deviation, not filed: the seed is the query, not the slot key, because find(query, size) receives no slot key"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/pipeline/stock.qa.test.ts"
+  ]
+}

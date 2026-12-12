@@ -459,11 +459,9 @@ describe('renderPostImage - AI image', () => {
 describe('provider factories and png helpers', () => {
   const stockDeps = { fetch: (() => Promise.reject(new Error('no network'))) as typeof fetch, env: {} };
 
-  it('createStockProvider: none -> null, real providers are not built yet', () => {
+  it('createStockProvider: none -> null, pexels needs its key, unsplash is not built', () => {
     expect(createStockProvider({ provider: 'none' }, stockDeps)).toBeNull();
-    expect(() => createStockProvider({ provider: 'pexels' }, stockDeps)).toThrow(
-      'stock provider pexels is not implemented yet (T-041)',
-    );
+    expect(() => createStockProvider({ provider: 'pexels' }, stockDeps)).toThrow('PEXELS_API_KEY');
     expect(() => createStockProvider({ provider: 'unsplash' }, stockDeps)).toThrow(
       'stock provider unsplash is not implemented yet (T-041)',
     );

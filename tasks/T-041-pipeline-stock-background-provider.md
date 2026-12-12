@@ -104,3 +104,11 @@ photographer's attribution stored next to every image. The owner chose Pexels (Q
 - 2026-12-10 supervisor (S-001, data-dependent-question): escalate-human — T-041: escalated to a human (no notify channel configured; the INBOX shows it)
 - planner 2026-12-10: Rewritten for Q-008 = A (Pexels only). Unsplash stays unimplemented. Assumptions: one search
   per slot without cache; attribution stored with the image, not in the caption.
+- developer 2026-12-12: added `createPexelsProvider` (`stock.ts`), wired `pexels`, added tests + fixture; updated the one `image.test.ts` case that expected pexels "not implemented". typecheck, lint, 53 tests and `tests affected --run` exit 0.
+- Decided: seed = the query, not the slot key (`find` gets no slot key and `render.ts` must not change). `maxBytes` is a new optional dep of both factories (default 3000000). **T-044 must pass `maxBytes: app.pipeline.image.maxBytes` and `logger` to `createStockProvider`.**
+- Left (Contract gap): the query is only what `render.ts` passes (the Vietnamese angle, else headline), with no niche keywords or English words, so Pexels matches may be weak. The fix belongs in the caller (T-044 wrapper or a `render.ts` change).
+- Left (owner): as I recall, not checked here, Pexels API guidelines ask for a visible link to Pexels; the attribution is only stored, per the planner's assumption.
+- developer 2026-12-12: denied (needs approval), so the outcome block was not machine-checked: `agentq task outcome check --file /tmp/T-041-outcome.md`
+- qa 2026-12-12: added `test/pipeline/stock.qa.test.ts`; typecheck, lint, 63 tests (stock, stock.qa, image) and `tests affected --run` (printed nothing) exit 0; report in `reports/T-041.qa.json`.
+- qa decided: no bug filed. Seed = query is forced by `find(query, size)`. The Contract's niche-keyword/English query is NOT met: `render.ts` passes only the angle or headline, so it is outside this provider.
+- qa left: a planner or T-044 decision on that query gap; T-044 should pass `maxBytes` and `logger` to `createStockProvider`. Real Pexels API not called (fake `fetch` only).

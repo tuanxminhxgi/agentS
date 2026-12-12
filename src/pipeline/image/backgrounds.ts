@@ -1,6 +1,8 @@
 import type { PageContentPolicy } from '../../core/config/page-schema.js';
 import type { PipelineConfig } from '../../core/config/app-schema.js';
+import type { Logger } from '../../core/logger.js';
 import type { Attribution, AiImageProvider, StockBackgroundProvider } from '../types.js';
+import { createPexelsProvider } from './stock.js';
 
 export type Branding = PageContentPolicy['branding'];
 
@@ -22,10 +24,13 @@ export interface ResolvedBackground {
 /** News sources are never an image source; the stock provider is a licensed API (T-041). */
 export function createStockProvider(
   cfg: PipelineConfig['image']['stock'],
-  deps: { fetch: typeof fetch; env: NodeJS.ProcessEnv },
+  deps: { fetch: typeof fetch; env: NodeJS.ProcessEnv; logger?: Logger; maxBytes?: number },
 ): StockBackgroundProvider | null {
-  void deps;
   if (cfg.provider === 'none') return null;
+  if (cfg.provider === 'pexels') {
+    const { fetch, env, logger, maxBytes } = deps;
+    return createPexelsProvider({ fetch, apiKey: env.PEXELS_API_KEY ?? '', logger, maxBytes });
+  }
   throw new Error(`stock provider ${cfg.provider} is not implemented yet (T-041)`);
 }
 
