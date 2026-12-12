@@ -1,7 +1,7 @@
 ---
 id: T-034
 title: Add migration 0003 for pipeline state and the page-scoped briefs, drafts, reviews and article-picks repositories
-status: draft
+status: doing
 deps: [T-021]
 gate: none
 verify:
@@ -10,20 +10,22 @@ verify:
   - npx vitest run test/db/pipeline-repositories.test.ts test/db/migrate.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w1
+updated: 2026-12-12T06:02:01.609Z
 complexity: M
 tier: standard
 domains: []
 touches:
-  - src/db/migrations/0003_pipeline.sql
-  - src/db/schema.ts
-  - src/db/repositories/briefs.ts
-  - src/db/repositories/drafts.ts
-  - src/db/repositories/reviews.ts
-  - src/db/repositories/article-picks.ts
-  - test/db/pipeline-repositories.test.ts
-  - test/db/migrate.test.ts
+  - "src/db/migrations/0003_pipeline.sql"
+  - "src/db/schema.ts"
+  - "src/db/repositories/briefs.ts"
+  - "src/db/repositories/drafts.ts"
+  - "src/db/repositories/reviews.ts"
+  - "src/db/repositories/article-picks.ts"
+  - "test/db/pipeline-repositories.test.ts"
+  - "test/db/migrate.test.ts"
+  - "test/db/migrate.edge.test.ts"
+  - "test/db/pipeline-repositories.edge.test.ts"
 locks: []
 blocked-on: []
 revise-for: []

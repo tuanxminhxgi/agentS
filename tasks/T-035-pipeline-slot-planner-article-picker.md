@@ -1,7 +1,7 @@
 ---
 id: T-035
 title: Add the slot planner and article picker - jittered deterministic slots per page with no shared minute, and a timely/evergreen article mix per the playbook
-status: draft
+status: waiting-bugs
 deps: [T-033]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/pipeline/slots.test.ts test/pipeline/pick.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w2
+updated: 2026-12-12T06:05:09.789Z
 complexity: M
 tier: standard
 domains: []
