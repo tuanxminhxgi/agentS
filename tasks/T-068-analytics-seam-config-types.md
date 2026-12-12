@@ -1,7 +1,7 @@
 ---
 id: T-068
 title: Add the analytics seam - the analytics config block, the page objective override, shared analytics types and the playbook document schema
-status: doing
+status: done
 deps: [T-033]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/core/config-analytics.test.ts test/analytics/playbook-schema.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w2
-updated: 2026-12-12T01:52:44.533Z
+owner: null
+updated: 2026-12-12T01:57:12.107Z
 complexity: S
 tier: standard
 domains: []
