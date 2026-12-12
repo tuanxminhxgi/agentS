@@ -1,7 +1,7 @@
 ---
 id: T-075
 title: Add the weekly analyst that turns a page's aggregates into a new playbook version, and the runner's AnalyticsCollector that collects metrics and runs the analyst when due
-status: todo
+status: doing
 deps: [T-006, T-057, T-072, T-073]
 gate: none
 verify:
@@ -10,18 +10,19 @@ verify:
   - npx vitest run test/analytics/analyst.test.ts test/analytics/loop.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: 2026-12-11T10:56:32.882Z
+owner: worker:w1
+updated: 2026-12-12T06:43:04.055Z
 complexity: M
 tier: heavy
 domains: []
 touches:
-  - src/analytics/analyst.ts
-  - src/analytics/analyst-prompt.ts
-  - src/analytics/loop.ts
-  - test/analytics/analyst.test.ts
-  - test/analytics/loop.test.ts
-  - test/fixtures/analytics/analyst/**
+  - "src/analytics/analyst.ts"
+  - "src/analytics/analyst-prompt.ts"
+  - "src/analytics/loop.ts"
+  - "test/analytics/analyst.test.ts"
+  - "test/analytics/loop.test.ts"
+  - "test/fixtures/analytics/analyst/**"
+  - "src/analytics/collect.ts"
 locks: []
 blocked-on: []
 revise-for: []
