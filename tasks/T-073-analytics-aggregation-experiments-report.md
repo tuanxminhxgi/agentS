@@ -1,7 +1,7 @@
 ---
 id: T-073
 title: Add per-page aggregation by attribute, the experiment arm comparison with sample counts, and the markdown analytics report
-status: todo
+status: doing
 deps: [T-068, T-069, T-070]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/analytics/aggregate.test.ts test/analytics/report.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w1
+updated: 2026-12-12T06:32:30.144Z
 complexity: M
 tier: standard
 domains: []
