@@ -1,0 +1,16 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/pipeline/schedule.test.ts test/pipeline/schedule.qa.test.ts with the test DB: 51 of 51 pass, none skipped",
+    "npm run typecheck and npm run lint exit 0 with the QA test file in place",
+    "agentq task tests affected --run: exit 0 with no output, so it does not show which tests ran",
+    "src/pipeline/schedule.ts and pause.ts against the contract and against src/meta/publish.ts and schedule.ts: check order, no await between the page pause read and the Meta call, one publishPhotoPost call site in src/pipeline, only mode scheduled",
+    "QA edge cases: retry after a rejected feed call under the same key with a moved time; no second post after a lost feed answer; two concurrent runs make one feed call; approval that stopped before the brief update is recorded with no Meta call",
+    "QA edge cases: global pause on approval; shadow check before pause; late approval moved or dropped; owner time beyond maxLeadDays refused; approve or schedule on other brief statuses refused",
+    "Not filed, outside the contract: a moved slot does not reapply spacing between posts, so two slots can land close together; a slot moved onto the last minute of its window with under 5 s to spare can be refused by the publisher and is then dropped on the next run (read from the code, not reproduced)"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/pipeline/schedule.qa.test.ts"
+  ]
+}

@@ -104,3 +104,12 @@ the daily job runs again or crashes halfway.
 - planner 2026-12-10: split from requirement 04; the only post-creating step of the pipeline, so `tier: heavy`.
   Carries the shadow-mode and pause acceptance at unit level (T-044 repeats them end to end). Assumptions: missed
   slots move inside their window or drop; `AGENTS_PAUSE=1` env switch.
+- developer 2026-12-12: added `pause.ts`, `schedule.ts`, `schedule.test.ts`; typecheck, lint, the test (with the test DB) and affected tests pass.
+  Crash safety: a post Meta already has, or may have (`posts` row not `failed`), is never moved or dropped; after its time it is recorded from the row, or
+  reported `publish-in-progress`. An owner `at` Meta cannot take -> `publish-error` `schedule-window`, not moved. A `scheduled` brief without a post row throws.
+  For T-045: approving after the window closed without `--at` drops the slot (per contract). Left open: moved slots ignore `minGapMinutes` and the
+  no-shared-minute rule, so after a long wait two slots can land minutes apart or together.
+  Denied command: `agentq task outcome check --file logs/T-043-outcome.md` (needs approval), so the outcome block is unchecked; that file is scratch, not part of the change.
+- qa 2026-12-12: added `test/pipeline/schedule.qa.test.ts` (retry, lost answer, concurrent runs, interrupted approval, pauses and statuses on approval); it and `schedule.test.ts` pass 51/51 with the test DB.
+  typecheck and lint exit 0; `agentq task tests affected --run` exits 0 but prints nothing. No bugs filed; verdict in `reports/T-043.qa.json`.
+  Left: verifier runs the `verify:` lines. `logs/T-043-outcome.md` is staged although the note above calls it scratch; check before commit. Slot spacing after a move is not in this contract (see report).
