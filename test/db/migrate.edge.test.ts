@@ -134,6 +134,34 @@ const COLUMNS: Record<string, Record<string, string>> = {
     metrics: 'jsonb',
     collected_at: NOW,
   },
+  comment_moderation: {
+    id: ID,
+    page_id: 'text',
+    post_id: 'int8 null',
+    fb_post_id: 'text',
+    fb_comment_id: 'text',
+    message: 'text',
+    category: 'text',
+    sentiment: 'text',
+    action: "text ='none'::text",
+    hide_attempts: 'int4 =0',
+    last_error: 'text null',
+    model: 'text',
+    prompt_version: 'text',
+    comment_created_at: 'timestamptz',
+    classified_at: NOW,
+    hidden_at: 'timestamptz null',
+    updated_at: NOW,
+  },
+  audit_scores: {
+    id: ID,
+    page_id: 'text',
+    post_id: 'int8',
+    score: 'int2',
+    note: 'text null',
+    created_at: NOW,
+    updated_at: NOW,
+  },
   events: {
     id: ID,
     page_id: 'text null',
@@ -292,6 +320,14 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
         'drafts: UNIQUE (brief_id, version)',
         "briefs: CHECK ((status = ANY (ARRAY['briefed'::text, 'accepted'::text, 'awaiting-approval'::text, 'scheduled'::text, 'dropped'::text, 'no-article'::text])))",
         "drafts: CHECK ((status = ANY (ARRAY['pending-review'::text, 'guard-failed'::text, 'rejected'::text, 'accepted'::text])))",
+        'comment_moderation: UNIQUE (page_id, fb_comment_id)',
+        'comment_moderation: FOREIGN KEY (post_id) REFERENCES posts(id)',
+        "comment_moderation: CHECK ((category = ANY (ARRAY['spam-scam'::text, 'abusive'::text, 'normal'::text])))",
+        "comment_moderation: CHECK ((sentiment = ANY (ARRAY['negative'::text, 'neutral'::text, 'positive'::text])))",
+        "comment_moderation: CHECK ((action = ANY (ARRAY['none'::text, 'pending-hide'::text, 'hidden'::text, 'hide-failed'::text])))",
+        'audit_scores: UNIQUE (post_id)',
+        'audit_scores: FOREIGN KEY (post_id) REFERENCES posts(id)',
+        'audit_scores: CHECK (((score >= 1) AND (score <= 5)))',
       ].sort(),
     );
   });
@@ -313,6 +349,8 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
     expect(indexed).toContain('articles (page_id, triage_status)');
     expect(indexed).toContain('articles (page_id, published_at)');
     expect(indexed).toContain('articles (page_id, fetched_at)');
+    expect(indexed).toContain('comment_moderation (page_id, classified_at)');
+    expect(indexed).toContain('audit_scores (page_id)');
   });
 
   it('round-trips a row of every table through the Database types', async () => {
@@ -390,7 +428,12 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
 
       await expect(migrateToLatest(db)).rejects.toThrow(/0001_init.*already exists/);
       expect(await tablesIn(db, schema)).toEqual(['events']);
-      expect(await pendingMigrations(db)).toEqual(['0001_init', '0002_ingest', '0003_pipeline']);
+      expect(await pendingMigrations(db)).toEqual([
+        '0001_init',
+        '0002_ingest',
+        '0003_pipeline',
+        '0004_watchdog',
+      ]);
     });
   });
 
@@ -401,6 +444,7 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
         '0001_init',
         '0002_ingest',
         '0003_pipeline',
+        '0004_watchdog',
       ]);
     });
   });
@@ -418,7 +462,7 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
       const first = await runEntryPoint(urlFor(schema));
       expect(first).toMatchObject({
         code: 0,
-        stdout: 'applied: 0001_init, 0002_ingest, 0003_pipeline',
+        stdout: 'applied: 0001_init, 0002_ingest, 0003_pipeline, 0004_watchdog',
       });
       const second = await runEntryPoint(urlFor(schema));
       expect(second).toMatchObject({ code: 0, stdout: 'no pending migrations' });

@@ -112,3 +112,16 @@ reviewer. Both are page-owned data and follow the page-isolation rule.
 ## Handoff log
 - planner 2026-12-10: split from requirement 06. Migration number 0004 follows T-034's 0003; requirement 05 (not yet
   planned) takes the next free number. Assumptions: no author data stored; one owner score per post; no migration gate.
+- developer 2026-12-12: stopped on a denied command (below); only this log changed, no code written, no verify run.
+  Denied parts: `head -80`, `echo ---`, `printenv TEST_DATABASE_URL`, `sed 's#...'`. They were extra checks of mine; the rerun can do without them (use Read).
+  Left: the whole Contract. Also `test/db/migrate.edge.test.ts` (~lines 393-421) pins the migration list and will need `0004_watchdog` (outside `touches`).
+  Exact denied command:
+  ```
+  cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-048 && sed -n 280,440p test/db/migrate.edge.test.ts; sed -n 140,200p test/db/repositories.edge.test.ts; cat src/db/migrations/0001_init.sql src/db/repositories/reviews.ts; cat tsconfig.json; ls tasks | head -80; echo ---; printenv TEST_DATABASE_URL | sed 's#//[^@]*@#//***@#'
+  ```
+  Also denied, so the outcome block is unchecked: `agentq task outcome check --file /tmp/T-048-outcome.md`
+- developer 2026-12-12 (rerun): Contract implemented; all 4 verify lines pass. Updated `test/db/migrate.edge.test.ts` (outside `touches`): it pins the migration list and schema that 0004 changes.
+  Decided: both repositories reject another page's `postId`; `listAuditScores` filters on `updated_at` (re-scoring counts as new). Outcome check not retried.
+- qa 2026-12-12: added `test/db/watchdog-repositories.edge.test.ts`; it, the 3 verify test files (44 tests), typecheck and lint pass. No bugs; `reports/T-048.qa.json` written.
+  `agentq task tests affected --run` showed no error and printed nothing, so how many tests it ran is unconfirmed; left to the verifier.
+  Stopped after a denied command (nothing else left): `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-048 && agentq task tests affected --run; echo "exit=$?"; git status --short`

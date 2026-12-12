@@ -46,7 +46,7 @@ describe.skipIf(!hasTestDb())('migrations', () => {
 
   it('applies every migration once to an empty schema', async () => {
     await withEmptySchema(async (db, schema) => {
-      const all = ['0001_init', '0002_ingest', '0003_pipeline'];
+      const all = ['0001_init', '0002_ingest', '0003_pipeline', '0004_watchdog'];
       expect(await pendingMigrations(db)).toEqual(all);
       expect(await migrateToLatest(db)).toEqual({ applied: all });
       expect(await tablesIn(db, schema)).toEqual(expect.arrayContaining(TABLES));

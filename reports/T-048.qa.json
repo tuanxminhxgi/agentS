@@ -1,0 +1,14 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run on watchdog-repositories.edge.test.ts, watchdog-repositories.test.ts, migrate.test.ts and query-boundary.test.ts: 4 files, 44 tests passed",
+    "npm run typecheck and npm run lint passed",
+    "agentq task tests affected --run returned no error but printed nothing; the number of tests it ran is not confirmed",
+    "0004_watchdog.sql compared with the DB changes section of tasks/_context/watchdog.md",
+    "insertClassifications: duplicate ids in one batch, mixed old and new rows, bad category, sentiment or action, foreign or missing post; a rejected batch stores nothing",
+    "hides: order by classified_at rather than id, zero max attempts, failure without an error text, updated_at, unknown id",
+    "audit scores: row of another page not overwritten, out-of-range rescore keeps the old row, concurrent and in-transaction created flag, since boundary and order"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/db/watchdog-repositories.edge.test.ts"]
+}

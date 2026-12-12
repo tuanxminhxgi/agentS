@@ -145,6 +145,36 @@ export interface PostMetricsTable {
   collected_at: CreatedAt;
 }
 
+export interface CommentModerationTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  post_id: string | null;
+  fb_post_id: string;
+  fb_comment_id: string;
+  message: string;
+  category: string;
+  sentiment: string;
+  action: Generated<string>;
+  hide_attempts: Generated<number>;
+  last_error: OptionalText;
+  model: string;
+  prompt_version: string;
+  comment_created_at: ColumnType<Date, Date | string, never>;
+  classified_at: CreatedAt;
+  hidden_at: NullableTimestamp;
+  updated_at: UpdatedAt;
+}
+
+export interface AuditScoresTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  post_id: string;
+  score: number;
+  note: string | null;
+  created_at: CreatedAt;
+  updated_at: UpdatedAt;
+}
+
 export interface EventsTable {
   id: GeneratedAlways<string>;
   page_id: string | null;
@@ -167,6 +197,8 @@ export interface Database {
   post_metrics: PostMetricsTable;
   events: EventsTable;
   ingest_seen: IngestSeenTable;
+  comment_moderation: CommentModerationTable;
+  audit_scores: AuditScoresTable;
 }
 
 /** Tables whose rows always belong to one page. `events` is left out: its page_id is nullable. */
@@ -180,6 +212,8 @@ export const PAGE_OWNED_TABLES = [
   'posts',
   'post_metrics',
   'ingest_seen',
+  'comment_moderation',
+  'audit_scores',
 ] as const;
 
 export type PageOwnedTable = (typeof PAGE_OWNED_TABLES)[number];
