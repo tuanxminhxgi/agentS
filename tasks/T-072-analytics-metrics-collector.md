@@ -1,7 +1,7 @@
 ---
 id: T-072
 title: Add the metrics collector - post insights at +24h and +7d with overdue catch-up, daily page snapshots, and deleted posts marked without a crash
-status: doing
+status: done
 deps: [T-018, T-068, T-069]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/analytics/collect.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w3
-updated: 2026-12-12T06:23:14.999Z
+owner: null
+updated: 2026-12-12T06:34:27.570Z
 complexity: M
 tier: standard
 domains: []
