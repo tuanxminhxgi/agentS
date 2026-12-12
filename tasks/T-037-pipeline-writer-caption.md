@@ -1,7 +1,7 @@
 ---
 id: T-037
 title: Add the writer - Vietnamese post prompt in the page voice, batch items for first drafts and rewrites, and code-built captions with source credit
-status: doing
+status: done
 deps: [T-006, T-033]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/pipeline/writer.test.ts test/pipeline/caption.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w4
-updated: 2026-12-12T06:02:01.836Z
+owner: null
+updated: 2026-12-12T06:08:51.764Z
 complexity: M
 tier: standard
 domains: []
