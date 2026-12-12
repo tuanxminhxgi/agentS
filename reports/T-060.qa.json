@@ -1,0 +1,23 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/runner/daily.test.ts test/runner/daily.qa.test.ts test/db/query-boundary.test.ts: 3 files, 42 tests passed",
+    "npm run typecheck: passed with the QA test file",
+    "npm run lint: passed with the QA test file (two intentional non-Error throws carry eslint-disable comments)",
+    "agentq task tests affected --run: completed without error and printed nothing",
+    "config pipeline.paused skips every pipeline with note 'global pause: pipeline.paused'",
+    "global pause is read after the watchdog and not re-read during the pool",
+    "page pause is read right before that page's pipeline; page_state is left unchanged",
+    "a failing page pause read fails that pipeline stage and does not call it; other pages continue",
+    "pageKeys are sorted and de-duplicated; an unknown key mixed with a known one rejects before the lock",
+    "stage events are stored as stages finish, not at the end of the run",
+    "non-Error throws (string, undefined) become failed outcomes",
+    "a bare database password and a secret across the 300-character cut are not stored",
+    "previousUnfinished: no stage event gives lastStage null; only the latest earlier run counts; a stage on an unselected page is found",
+    "diff review against the contract and 'Do not' list: imports, event payloads, lock release, report.ok"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/runner/daily.qa.test.ts"
+  ]
+}

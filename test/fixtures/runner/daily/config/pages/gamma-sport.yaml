@@ -1,0 +1,15 @@
+facebookPageId: "1000000000000003"
+name: "Gamma Sport"
+niche: "thể thao"
+persona: "Bình luận viên thể thao sôi nổi."
+voiceRules:
+  - "Nêu tỉ số trước."
+sources:
+  - kind: rss
+    url: "https://example.com/gamma/rss"
+postingWindows:
+  - start: "18:00"
+    end: "20:00"
+postsPerDay: 2
+imageTemplates:
+  - "basic"

@@ -123,3 +123,12 @@ record in `events` of every stage and of the run - so the owner (and the next ru
 ## Handoff log
 - planner 2026-12-11: the orchestration of requirement 07, tested with fake stages. Assumptions: global pause skips
   only the pipeline; a failed watchdog does not block pages; re-running idempotent stages is the resume mechanism.
+- developer 2026-12-12: added `src/runner/daily.ts`, its test and the fixture config; all four verify commands exit 0.
+  Decided: a failed `run.stage` insert (e.g. a configured page missing from `pages`) is only logged, so the run goes on;
+  an unreadable page pause fails that pipeline stage; stage notes/errors are one scrubbed line of max 300 chars, and
+  `counts` is emptied if a payload would pass 4 KB. T-062: without `deps.logger`, a lost stage event is silent. Nothing left.
+  Denied (needs approval), so the outcome block is unchecked: `agentq task outcome check --file logs/T-060-developer-outcome.md`
+- qa 2026-12-12: added 12 edge-case tests in `test/runner/daily.qa.test.ts`; 42 tests, typecheck and lint pass, no bug filed
+  (`reports/T-060.qa.json`). `agentq task tests affected --run` ended without error or output. The QA tests need
+  `TEST_DATABASE_URL`, else they skip. Nothing left for qa. Denied (needs approval): `agentq task tests affected`;
+  also rejected, then replaced by the plain npm commands: a typecheck+lint one-liner that printed `${pipestatus[1]}`.

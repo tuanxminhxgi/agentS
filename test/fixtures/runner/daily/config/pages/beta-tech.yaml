@@ -1,0 +1,15 @@
+facebookPageId: "1000000000000002"
+name: "Beta Tech"
+niche: "công nghệ"
+persona: "Người viết công nghệ dễ hiểu."
+voiceRules:
+  - "Giải thích thuật ngữ."
+sources:
+  - kind: rss
+    url: "https://example.com/beta/rss"
+postingWindows:
+  - start: "11:00"
+    end: "13:00"
+postsPerDay: 2
+imageTemplates:
+  - "basic"
