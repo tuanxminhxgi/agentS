@@ -234,3 +234,44 @@ pipeline:
       provider: none
       # Caption line added when an AI image is used.
       label: "Ảnh minh họa được tạo bằng AI."
+
+# Analytics feedback: post and page metrics, aggregation and the weekly analyst.
+analytics:
+  # Q-010: what "better" means. reach, engagement-rate or follower-growth; a page profile may
+  # override it with its own analytics.objective.
+  objective: reach
+  # Metrics to read. The names must be in meta.insights (post metrics for reach and engagement,
+  # a page metric for followers). Object values are summed.
+  metrics:
+    reach: post_media_view
+    engagement: [post_clicks, post_reactions_by_type_total]
+    followers: page_follows
+  # Collection of post insights and daily page snapshots.
+  collect:
+    # Windows after the scheduled time: a non-empty list of 24h and 7d, without duplicates.
+    windows: [24h, 7d]
+    # A window collected this long after it was due counts as overdue (1-168).
+    overdueAfterHours: 6
+    # Older posts are no longer collected (8-365).
+    maxPostAgeDays: 30
+    # Per page and run (1-5000).
+    maxPostsPerPage: 200
+    # Missing daily page snapshots are filled at most this far back (1-90).
+    snapshotBackfillDays: 7
+  # Aggregation per attribute value and experiment arm.
+  aggregate:
+    # 24h or 7d.
+    window: 7d
+    # Days of posts that are aggregated (7-365).
+    lookbackDays: 28
+    # Fewer posts than this show as "not enough data" (2-1000).
+    minSamples: 5
+  # Weekly analyst that writes the page's playbook.
+  analyst:
+    enabled: true
+    # Days between two playbooks (1-30).
+    intervalDays: 7
+    # Fewer posts with metrics in the lookback: no new playbook (1-1000).
+    minPosts: 10
+    # Experiments one playbook may propose (0-5).
+    maxExperiments: 2

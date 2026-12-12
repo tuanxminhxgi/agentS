@@ -84,7 +84,13 @@ const PageContentSchema = z
 
 export type PageContentPolicy = z.infer<typeof PageContentSchema>;
 
-export const PageProfileSchema = z.strictObject({
+const PageAnalyticsSchema = z.strictObject({
+  objective: z.enum(['reach', 'engagement-rate', 'follower-growth']).optional(),
+});
+
+export type PageAnalyticsPolicy = z.infer<typeof PageAnalyticsSchema>;
+
+export const PageProfileSchema =z.strictObject({
   facebookPageId: z.string().regex(/^\d+$/, 'expected digits only'),
   name: z.string().min(1),
   niche: z.string().min(1),
@@ -98,6 +104,7 @@ export const PageProfileSchema = z.strictObject({
   imageTemplates: z.array(z.string()).min(1),
   autoPublish: z.boolean().default(false),
   content: PageContentSchema.prefault({}),
+  analytics: PageAnalyticsSchema.optional(),
 });
 
 export type PageProfile = z.infer<typeof PageProfileSchema>;

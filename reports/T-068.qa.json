@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "checked": [
+    "npm run typecheck exits 0 (including my new test file)",
+    "npm run lint exits 0",
+    "npx vitest run test/core/config-analytics.test.ts test/analytics/playbook-schema.test.ts: pass",
+    "npx vitest run test/core (13 files, 284 tests): pass, including the updated test/core/config.test.ts",
+    "agentq task tests affected --run: printed nothing, exit 0",
+    "Wrote test/analytics/seam-edge.test.ts (28 tests): integer bounds low/high and off-by-one on every analytics.* field, non-integer and non-string values, strict unknown keys at every nesting level, no shared default arrays between parses, page analytics null/empty/case-sensitive objective, playbook timelyShare 0/1, 5-item/5-experiment maxima, every enum member, rejected experiment attributes, empty arm and name, missing list is not null, non-object documents",
+    "Contract: config module does not import src/analytics; PlaybookDocumentSchema has no safety field; AnalyticsConfigSchema, AnalyticsConfig and PageAnalyticsPolicy are exported through src/core/config/index.ts; src/analytics/index.ts, src/db and the CLI are untouched",
+    "Left to the verifier: the verify lines of the task, which agentq runs"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/analytics/seam-edge.test.ts"
+  ]
+}

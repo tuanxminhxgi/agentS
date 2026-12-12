@@ -124,3 +124,13 @@ files.
 - planner 2026-12-11: seam task of requirement 05 for `app-schema.ts`/`config/app.yaml`, the page objective,
   the shared types and the playbook schema. Assumptions: default objective `reach` (Q-010 asks the owner; the
   answer only changes the default); windows fixed to `24h`/`7d`.
+- developer 2026-12-12: added `AnalyticsConfigSchema` (`app-schema.ts`, `config/app.yaml`), the optional page
+  `analytics.objective` (`page-schema.ts`, `_template.yaml`), `src/analytics/types.ts`, `playbook-schema.ts`, and the
+  two tests. Enums/windows are written inline in the config schema (no import of `src/analytics`); a test checks they match `OBJECTIVES`/`METRIC_WINDOWS`.
+- Also edited `test/core/config.test.ts` (outside `touches`): its full-`app` `toEqual` pinned the app shape, so it
+  failed on the new `analytics` key; it was missing `pipeline` too (already stale since T-033), added both.
+- Ran: typecheck, lint, the two new test files, `test/core` (all vitest, pass). `agentq task tests affected --run`
+  printed nothing here (no node-test targets), left to the verifier. No whole suite run.
+- Denied by the allow-list: `agentq task outcome check --file /tmp/T-068-final.md` (so the outcome block was not machine-checked).
+- qa 2026-12-12: read the contract and diff; ran typecheck, lint, the two task tests, `test/core` and `agentq task tests affected --run` (no output, exit 0). Wrote `test/analytics/seam-edge.test.ts` (28 edge-case tests, all pass). Report: `reports/T-068.qa.json`.
+- qa decided: no bug filed - every limit in the contract behaves as written and I found no reproducible defect. Left to the verifier: the `verify:` lines and the whole-suite runs. Denied by the allow-list: `npx eslint test/analytics/seam-edge.test.ts` (I used `npm run lint` instead).

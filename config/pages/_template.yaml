@@ -82,3 +82,6 @@ autoPublish: false
 #     secondary: "#00C2A8"
 #     text: "#FFFFFF"
 #     handle: null
+# Optional analytics policy: the objective the weekly analyst optimises for this page.
+# Choices: reach, engagement-rate, follower-growth. Default: analytics.objective of app.yaml.
+# analytics: { objective: reach }

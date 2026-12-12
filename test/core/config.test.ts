@@ -60,6 +60,8 @@ describe('loadConfig', () => {
       watchdog: AppConfigSchema.parse({}).watchdog,
       runner: AppConfigSchema.parse({}).runner,
       meta: AppConfigSchema.parse({}).meta,
+      pipeline: AppConfigSchema.parse({}).pipeline,
+      analytics: AppConfigSchema.parse({}).analytics,
     });
     expect([...pages.keys()]).toEqual(['alpha-news', 'beta-tech']);
     expect(pages.get(asPageId('alpha-news'))).toMatchObject({

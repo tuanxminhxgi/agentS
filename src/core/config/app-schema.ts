@@ -296,6 +296,56 @@ export const PipelineConfigSchema = z
 
 export type PipelineConfig = z.infer<typeof PipelineConfigSchema>;
 
+const metricName = z.string().regex(/^[a-z0-9_]+$/, 'expected lower-case letters, digits or "_"');
+
+const analyticsWindow = z.enum(['24h', '7d']);
+
+export const AnalyticsConfigSchema = z
+  .strictObject({
+    objective: z.enum(['reach', 'engagement-rate', 'follower-growth']).default('reach'),
+    metrics: z
+      .strictObject({
+        reach: metricName.default('post_media_view'),
+        engagement: z
+          .array(metricName)
+          .min(1)
+          .default(['post_clicks', 'post_reactions_by_type_total']),
+        followers: metricName.default('page_follows'),
+      })
+      .prefault({}),
+    collect: z
+      .strictObject({
+        windows: z
+          .array(analyticsWindow)
+          .min(1)
+          .refine((windows) => new Set(windows).size === windows.length, 'windows must be distinct')
+          .default(['24h', '7d']),
+        overdueAfterHours: intIn(1, 168, 6),
+        maxPostAgeDays: intIn(8, 365, 30),
+        maxPostsPerPage: intIn(1, 5000, 200),
+        snapshotBackfillDays: intIn(1, 90, 7),
+      })
+      .prefault({}),
+    aggregate: z
+      .strictObject({
+        window: analyticsWindow.default('7d'),
+        lookbackDays: intIn(7, 365, 28),
+        minSamples: intIn(2, 1000, 5),
+      })
+      .prefault({}),
+    analyst: z
+      .strictObject({
+        enabled: z.boolean().default(true),
+        intervalDays: intIn(1, 30, 7),
+        minPosts: intIn(1, 1000, 10),
+        maxExperiments: intIn(0, 5, 2),
+      })
+      .prefault({}),
+  })
+  .prefault({});
+
+export type AnalyticsConfig = z.infer<typeof AnalyticsConfigSchema>;
+
 // `prefault` (not `default`) so that an omitted section still gets its field defaults.
 export const AppConfigSchema = z.strictObject({
   timezone: z.string().refine(isTimeZone, 'unknown time zone').default('Asia/Ho_Chi_Minh'),
@@ -317,6 +367,7 @@ export const AppConfigSchema = z.strictObject({
   runner: RunnerConfigSchema,
   meta: MetaConfigSchema,
   pipeline: PipelineConfigSchema,
+  analytics: AnalyticsConfigSchema,
 });
 
 export type AppConfig =z.infer<typeof AppConfigSchema>;
