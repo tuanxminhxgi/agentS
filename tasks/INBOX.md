@@ -5,9 +5,9 @@
 
 ## Steward — one ask (10)
 
-settle T-040, T-024, T-065, T-066, T-067, T-071, T-078, T-079, +2: releases 16 tasks
+settle T-040, T-024, T-065, T-066, T-067, T-071, T-078, T-079, +2: releases 26 tasks
 
-- **T-040** · Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider — releases 7 · waits for — · `agentq task approve T-040` · escalated by the steward: Verify passed, but the packet has no diff or PNGs, so it can't be confirmed here. A human should view the PNGs, check whether logs/deb
+- **T-040** · Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider — releases 17 · waits for — · `agentq task approve T-040` · escalated by the steward: Verify passed, but the packet has no diff or PNGs, so it can't be confirmed here. A human should view the PNGs, check whether logs/deb
 - **T-024** · Fix at the root: owner-intervention — owner-intervention:answer-sync:question:open — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-024` · escalated by the steward: The packet shows an open answer-sync question for the owner, but it lists no recommendation. The task has no verify command and no sto
 - **T-065** · Fix at the root: held-too-long — draft-held:task:analysis-gap — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-065` · escalated by the steward: The task has no verify command and its analysis is empty. No stop event is recorded, so the packet doesn't show the cause. A human or
 - **T-066** · Fix at the root: waste:rerun-unchanged — role re run on unchanged input developer — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-066` · escalated by the steward: The task has no verify command and its analysis is empty. No stop event is recorded, so the packet doesn't show the cause. A human or
