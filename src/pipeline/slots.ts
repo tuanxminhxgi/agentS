@@ -177,13 +177,16 @@ function placePage(profile: PlanProfile, date: string, gap: number): Placed[] {
   let n = 0;
   let previous = -Infinity;
   wins.forEach((win, w) => {
-    const count = counts[w] ?? 0;
-    const numbers = Array.from({ length: count }, (_, i) => n + i + 1);
-    n += count;
+    const allocated = counts[w] ?? 0;
+    const first = n + 1;
+    n += allocated;
     // Windows may touch or overlap: the gap also holds from the last slot of the window before.
+    // That can shorten this window, which then holds only as many of its slots as still fit.
     const low = Math.max(win.start, previous + gap);
+    const count = low > win.last ? 0 : Math.min(allocated, capacity({ ...win, start: low }, gap));
+    if (count === 0) return;
+    const numbers = Array.from({ length: count }, (_, i) => first + i);
     const room = win.last - low - (count - 1) * gap;
-    if (count === 0 || room < 0) return;
     // Slot i takes a random offset out of its own share of the slack, so the slots are spread over
     // the window; offsets never decrease, which keeps every pair at least `gap` apart.
     numbers.forEach((slotNumber, i) => {
