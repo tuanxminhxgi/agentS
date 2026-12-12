@@ -1,7 +1,7 @@
 ---
 id: T-051
 title: Add comment moderation - classify recent comments with the LLM as untrusted data and hide only spam and scams
-status: doing
+status: done
 deps: [T-006, T-017, T-033, T-047, T-048]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/watchdog/moderation.test.ts test/watchdog/moderation-prompt.test.ts test/db/query-boundary.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w6
-updated: 2026-12-12T06:28:49.734Z
+owner: null
+updated: 2026-12-12T06:31:11.272Z
 complexity: L
 tier: heavy
 domains: []
