@@ -69,7 +69,9 @@ export function zonedMinuteToUtc(date: string, minuteOfDay: number, timezone: st
   if (match === null) throw new TypeError(`expected a date as YYYY-MM-DD, got ${JSON.stringify(date)}`);
   const [year, month, day] = [Number(match[1]), Number(match[2]), Number(match[3])];
   const wall = Date.UTC(year, month - 1, day, 0, minuteOfDay);
-  if (new Date(Date.UTC(year, month - 1, day)).getUTCDate() !== day) {
+  const calendar = new Date(Date.UTC(year, month - 1, day));
+  // A month or day that does not exist rolls over into another one.
+  if (calendar.getUTCMonth() !== month - 1 || calendar.getUTCDate() !== day) {
     throw new RangeError(`not a calendar date: ${date}`);
   }
   if (!Number.isInteger(minuteOfDay) || minuteOfDay < 0 || minuteOfDay >= 24 * 60) {
