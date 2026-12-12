@@ -163,9 +163,9 @@ _No findings._
 
 _None._
 
-## Merge conflicts (1)
+## Merge conflicts (0)
 
-- T-011 agent/T-011 behind 25 conflicts ["src/cli/commands/doctor.ts","tasks/T-011-foundation-docs-integration.md"]
+_No conflicts._
 
 ## Full test gate (41)
 

@@ -1,7 +1,7 @@
 ---
 id: T-011
 title: Add the README and foundation docs, and run the full check for requirement 01
-status: todo
+status: doing
 deps: [T-001, T-002, T-003, T-004, T-005, T-006, T-007, T-008, T-009]
 gate: none
 verify:
@@ -17,8 +17,8 @@ manual:
   - "On a fresh clone: `npm ci && npm run check` exits 0."
   - "With Docker running: `docker compose up -d db && npm run db:migrate` lists the applied migration, and a second `npm run db:migrate` prints `no pending migrations`."
   - "`npm run cli -- doctor` exits 0 with the repo config and the migrated dev DB; copying `test/fixtures/config/broken/pages/broken-page.yaml` into `config/pages/` makes it exit 1, naming the file and `postsPerDay` (remove the copy afterwards)."
-owner: null
-updated: 2026-12-12T01:10:35.120Z
+owner: worker:w1
+updated: 2026-12-12T01:19:59.626Z
 complexity: S
 tier: light
 domains: []
@@ -30,6 +30,8 @@ touches:
   - "src/cli/commands/doctor.ts"
   - "src/db/connection.ts"
   - "test/core/config.test.ts"
+  - "src/db/migrate.ts"
+  - "test/db/migrate-concurrent-schema-drop.test.ts"
 locks: []
 blocked-on: []
 revise-for: []
