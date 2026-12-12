@@ -1,7 +1,7 @@
 ---
 id: T-070
 title: Add post attributes (hour and length buckets, planning attributes, objective per page) and the DB playbook provider that merges the latest version over the profile
-status: doing
+status: done
 deps: [T-035, T-068, T-069]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/analytics/attributes.test.ts test/analytics/playbook-provider.test.ts
   - agentq task tests affected --run
 manual: []
-owner: worker:w1
-updated: 2026-12-12T06:23:14.918Z
+owner: null
+updated: 2026-12-12T06:32:18.159Z
 complexity: M
 tier: standard
 domains: []
