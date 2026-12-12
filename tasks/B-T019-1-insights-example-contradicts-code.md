@@ -3,7 +3,7 @@ id: B-T019-1
 parent: T-019
 title: The meta:insights example in docs/meta-graph.md shows post_clicks both as a value and as unsupported
 severity: low
-status: fixing
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/docs/meta-graph-insights-example.test.ts
