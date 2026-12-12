@@ -1,13 +1,13 @@
 ---
 id: T-090
 title: "Fix the red baseline: npx vitest run"
-status: draft
+status: cancelled
 deps: []
 gate: none
 verify: []
 manual: []
 owner: null
-updated: 2026-12-12T01:53:40.851Z
+updated: 2026-12-12T02:31:47.268Z
 complexity: M
 touches:
 followup-of: []
@@ -63,3 +63,4 @@ database server [2m(2)[22m
 
 ## Handoff log
 - Created by the conductor (T-404) for the red baseline `npx vitest run` (fingerprint dd935f1bd7c9). Planner: fill in the analysis, `touches:` and `verify:`.
+- 2026-12-12 conductor: cancelled — baseline green on HEAD 96596bd6

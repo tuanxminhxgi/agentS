@@ -11,15 +11,11 @@ _No open questions._
 
 _Nothing awaiting approval._
 
-## Waiting on another task's fix (1)
-
-- **T-019** · Add the Meta Graph setup and usage docs, and run the full check for requirement 02 — waits on T-090 (draft); retried when it is done
-
 ## Improvement report
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
 
-## Supervisor proposals (10)
+## Supervisor proposals (13)
 
 - **S-013** · T-066 · unknown · confidence low · proposes escalate-human
   T-066 is a draft with no verify commands or touches, and no listed action can plan it. The task file's accepted diagnosis puts the fix in agent-tools (engine/templates/agent-developer.md), outside this repo. A person should decide whether to fix it there and close T-066 here, or have the planner write a contract for the local copy. Nothing is queued behind it.
@@ -51,15 +47,18 @@ _Nothing awaiting approval._
 - **S-060** · T-080 · data-dependent-question · confidence medium · proposes escalate-human
   Q-013 lists options A, B and C and says "None" for its recommendation. Both rejected diagnoses failed only on `location.file: no such file`. They agree that conductor `agent.end` events land in `roles:(unknown)`. A person should pick A (use diagnosis 2) or B (cancel the draft).
   Apply by hand: decide by hand — `agentq task status`
+- **S-075** · conductor idle · environment-config-missing · confidence medium · proposes escalate-human
+  The conductor is idle because the planner can't start. Its session arguments can't be built (invalid-config), so T-010 is never revised. The draft tasks that depend on T-010 stay blocked. The packet doesn't say which setting is wrong. A person should run the named `conductor-exec.mjs claude-args planner` command and fix the config.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-076** · T-081 · unknown · confidence medium · proposes escalate-human
+  T-081 is a draft with `verify: []` and empty `touches`, so it can't start. Its own diagnosis says the signature has 0 records, no engine source and one passing typecheck run (5645ms), and advises against building on it. No menu category fits. A person should decide whether to drop it as a false-positive or re-investigate once records exist.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-077** · T-082 · unknown · confidence medium · proposes escalate-human
+  T-082 is a draft with empty `verify:` and `touches:`, and its orchestration analysis is blank. The planner has not filled it in, and no task is blocked behind it. The diagnosis calls the finding a likely false alarm but says it did not read the engine code. A person should either mark TB-26391770 `false-positive` or have the planner write the verify.
+  Apply by hand: decide by hand — `agentq task status`
 
 ## Supervisor decided (15)
 
-- **S-053** · T-011 · out-of-scope-test · confidence medium · ran escalate-human (automatic)
-  escalate-human: T-011: escalated to a human (no notify channel configured; the INBOX shows it)
-  Cannot be undone: escalate-human: a message that was sent cannot be taken back
-- **S-054** · B-T011-4 · question-with-recommendation · confidence medium · ran answer-recommended (automatic)
-  answer-recommended: Q-012 answered with its own recommendation
-  Undo: `agentq task supervisor undo S-054`
 - **S-058** · conductor · dirty-tree-unowned · confidence medium · ran escalate-human (automatic)
   escalate-human: conductor: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
@@ -75,18 +74,6 @@ _Nothing awaiting approval._
 - **S-074** · T-019 · out-of-scope-test · confidence medium · ran escalate-human (automatic)
   escalate-human: T-019: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
-- **TR-044** · B-T011-4 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-044 already open
-  Cannot be undone: an incident record is history
-- **TR-045** · T-011 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-048
-  Cannot be undone: an incident record is history
-- **TR-046** · T-025 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-049
-  Cannot be undone: an incident record is history
-- **TR-047** · T-079 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-050
-  Cannot be undone: an incident record is history
 - **TR-048** · T-018 · held-too-long · confidence measured · ran incident (automatic)
   incident I-061
   Cannot be undone: an incident record is history
@@ -99,6 +86,24 @@ _Nothing awaiting approval._
 - **TR-051** · restart@2026-12-12T00:56:15.845Z · engine-restart · confidence measured · ran restart (automatic)
   planned restart at an idle moment to apply: attempts
   Cannot be undone: a restart cannot be undone
+- **TR-052** · T-081 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-085
+  Cannot be undone: an incident record is history
+- **TR-053** · T-082 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-086
+  Cannot be undone: an incident record is history
+- **TR-054** · T-083 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-087
+  Cannot be undone: an incident record is history
+- **TR-055** · T-084 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-088
+  Cannot be undone: an incident record is history
+- **TR-056** · T-085 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-089
+  Cannot be undone: an incident record is history
+- **TR-057** · T-086 · held-too-long · confidence measured · ran incident (automatic)
+  incident I-090
+  Cannot be undone: an incident record is history
 
 ## Policy changed (120)
 
@@ -138,7 +143,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (44)
+## Full test gate (45)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -184,3 +189,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-018, T-011 at 319cbd3: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033 at 0235ba8: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019 at 7e594f5: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-033, T-019, T-068 at 96596bd: pushes remain held pending a conclusive green full gate.
