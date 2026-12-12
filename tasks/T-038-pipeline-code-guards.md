@@ -121,3 +121,6 @@ writer can fix.
 - qa 2026-12-12 (reproduction pass): all four reviewer findings reproduced (18/18 new cases fail); filed B-T038-1..4, one repro test each in `test/pipeline/guards-*.test.ts`; verdict in `reports/T-038.qa-repro.json`; typecheck and lint pass.
   Decided: `found_by: security` (the reviewer's role), severity medium as claimed. No product code changed. The `verify:` task list and `agentq task tests affected --run` were not rerun in this pass (left to the verifier).
   Left: fix the four bugs. Suspects (2), (3) and (6) of the earlier QA entry were outside this pass and remain unverified.
+- qa 2026-12-12 (after fixer B-T038-1; INCOMPLETE, stopped on a denial): read the diff and the B-T038-1 bug file; ran no tests, typecheck or lint. `reports/T-038.qa.json` is ok=false.
+  Denied: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-038 && git log --all --oneline --stat -6 -- 'tasks/B-T038*' && git worktree list && agentq task status`
+  Left: from reading `guards.ts`, the B-T038-2..4 cases (percent after a phone, NBSP/en-dash separators, invisible characters) are still unfixed, and Glob found no bug files for them (only B-T038-1) - someone needs to file or restore them. Then run the task's verify commands.

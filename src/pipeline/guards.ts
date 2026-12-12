@@ -165,17 +165,28 @@ export function checkBanned(
 // ---------------------------------------------------------------------------------------------
 // links
 
-const TLDS = [
+/** `vn` -> `[vV][nN]`: `LINK_PATTERN` has no `i` flag, because letter case matters for unknown TLDs. */
+function anyCase(word: string): string {
+  return word.replace(/[a-z]/g, (letter) => `[${letter}${letter.toUpperCase()}]`);
+}
+
+/** TLDs that make a bare domain in any letter case (`ABC.VN`). */
+const KNOWN_TLDS = [
   'com', 'net', 'org', 'info', 'biz', 'edu', 'gov', 'io', 'tv', 'app', 'dev', 'xyz', 'vn', 'asia',
   'news', 'online', 'site', 'top', 'club', 'shop', 'store', 'link', 'ly', 'fm', 'me', 'co', 'gle',
-].join('|');
+  'gg', 'be', 'cc', 'vip', 'bet', 'win', 'live',
+].map(anyCase);
+
+/** Any other TLD counts only in lower case, so `TP.HCM` and `rồi.Sau` are not domains. */
+const TLD = `(?:${[...KNOWN_TLDS, '[a-z]{2,63}', 'xn--[a-z0-9-]+'].join('|')})`;
 
 const LINK_PATTERN = new RegExp(
-  '(?:https?:\\/\\/|www\\.)[^\\s<>"“”]+' +
+  `(?:(?:${anyCase('http')}[sS]?:\\/\\/|${anyCase('www')}\\.)[^\\s<>"“”]+)` +
     '|' +
     '(?<![\\p{L}\\p{N}@._-])(?:[\\p{L}\\p{N}](?:[\\p{L}\\p{N}-]*[\\p{L}\\p{N}])?\\.)+' +
-    `(?:${TLDS})(?![\\p{L}\\p{N}-])(?:[/:?#][^\\s<>"“”]*)?`,
-  'giu',
+    // The second lookahead leaves the local part of an email (`ten.ho@...`) to `checkContact`.
+    `${TLD}(?![\\p{L}\\p{N}-])(?![\\p{L}\\p{N}._%+-]*@)(?:[/:?#][^\\s<>"“”]*)?`,
+  'gu',
 );
 
 function cleanLink(raw: string): string {

@@ -1,11 +1,11 @@
 {
   "ok": false,
   "checked": [
-    "INCOMPLETE: QA stopped after a denied command (recorded in the task's Handoff log); ok=false means not verified, not a confirmed defect",
-    "npx vitest run test/pipeline/guards.test.ts: 124/124 passed",
-    "npm run typecheck and npm run lint: no errors printed (exit codes not captured)",
-    "agentq task tests affected --run: no output (exit code not captured)",
-    "read src/pipeline/guards.ts against the task contract; suspected defects are listed in the Handoff log, none reproduced"
+    "INCOMPLETE: QA stopped after a denied command (recorded in the task's Handoff log); no tests, typecheck or lint were run in this pass; ok=false means not verified",
+    "OPEN, from reading only, not run in this pass: the current src/pipeline/guards.ts shows no fix for the three cases in guards-phone-percent.test.ts, guards-phone-separators.test.ts and guards-invisible-chars.test.ts (logged earlier as B-T038-2..4)",
+    "Glob **/B-T038* under the project found bug files for B-T038-1 only (main checkout tasks/ and other worktrees); none for B-T038-2, -3 or -4",
+    "B-T038-1 bug file says status fixed; the uncommitted-to-HEAD link pattern change in guards.ts was read, not run",
+    "From reading only, not filed: with the B-T038-1 change, lower-case text such as tp.hcm, Node.js or file.pdf counts as a link (the fixer's handoff records this trade-off)"
   ],
   "bugs": [],
   "rerun": []
