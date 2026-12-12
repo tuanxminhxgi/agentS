@@ -1,7 +1,7 @@
 ---
 id: T-039
 title: Add the reviewer - a separate LLM prompt that checks every claim against the source passages, voice, sensitivity, framing and old-news dating, and returns a score with issues
-status: draft
+status: doing
 deps: [T-006, T-033]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/pipeline/reviewer.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w8
+updated: 2026-12-12T04:50:23.876Z
 complexity: M
 tier: standard
 domains: []
