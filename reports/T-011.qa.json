@@ -1,19 +1,19 @@
 {
-  "ok": false,
+  "ok": true,
   "checked": [
     "npm run typecheck: exit 0, no errors",
     "npm run lint: exit 0, no errors",
-    "the four grep -q lines on README.md and docs/foundation.md: all exit 0",
+    "the four grep -q lines on README.md and docs/foundation.md: all match (README.md has `npm run cli -- doctor` and `npm run db:migrate`; docs/foundation.md has `TEST_DATABASE_URL` and `llm.models`)",
     "agentq task tests affected --run: no output, no error",
-    "npx vitest run test/core/config.test.ts test/db/query-boundary.test.ts: 24 passed",
-    "README.md and docs/foundation.md read against the code: package.json scripts, doctor options and checks, migrate.ts messages, app-schema defaults and llm.models, page-schema fields, ConfigError format, logger redaction, secrets list, createLlmGateway claude-code error text, LlmError classes, usage event payload, eslint import boundaries, table list, PAGE_OWNED_TABLES: all match the code",
-    "npx vitest run test/db and test/db + test/llm, repeated: intermittent failure `schema \"t_...\" does not exist` in test/db/migrate.test.ts; reproduced on demand with the new test/db/migrate-concurrent-schema-drop.test.ts (fails twice in a row)",
-    "Left to the verifier: the full `npx vitest run` line (it is flaky because of B-T011-5) and the three manual: items (clean clone, Docker migrate twice, real doctor)"
+    "README.md and docs/foundation.md read against the code (package.json scripts, doctor options and checks, migrate messages, app-schema defaults, llm.models, page-schema fields, ConfigError format, logger redaction, secrets list, createLlmGateway claude-code error, LlmError classes, usage event payload, eslint import boundaries, table list): no mismatch; the migrate.ts change does not alter what the docs say about the kysely_migration table",
+    "B-T011-5 fix in src/db/migrate.ts (currentSchemaOnly introspection): test/db/migrate-concurrent-schema-drop.test.ts now passes (it failed twice in a row before the fix)",
+    "new test/db/migrate-fresh-schema-churn.test.ts: migrating 25 fresh schemas (the apply path, which runs in a transaction) while 3 workers create and drop other schemas: passes",
+    "npx vitest run test/db test/llm: 17 files, 162 tests passed; npx vitest run test/db/migrate*.test.ts: passed",
+    "Left to the verifier: the full `npx vitest run` line and the three manual: items (clean clone, Docker migrate twice, real doctor). I did not run the whole suite myself. Not checked: that the new churn test fails without the fix, because QA may not change product code."
   ],
-  "bugs": [
-    "B-T011-5"
-  ],
+  "bugs": [],
   "rerun": [
-    "npx vitest run test/db/migrate-concurrent-schema-drop.test.ts"
+    "npx vitest run test/db/migrate-concurrent-schema-drop.test.ts",
+    "npx vitest run test/db/migrate-fresh-schema-churn.test.ts"
   ]
 }
