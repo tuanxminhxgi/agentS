@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/pipeline/brief.test.ts: 24 passed",
+    "npx vitest run test/pipeline/brief.qa.test.ts: 23 passed (NBSP/tab/CRLF folding, NFC vs NFD both ways, curly vs straight quotes, word order, diacritics, regex characters in a passage, NFD body grounded, 0-of-N ungrounded message, exactly minFacts kept, reply trimming, sourceName for www/uppercase/port/www2/path, body of exactly maxChars, one char over, cut on a space, never a partial word, forged source_data tags in any case, header fields forged by line breaks, assignment after the block, empty profile lists)",
+    "npm run typecheck exit 0",
+    "npm run lint exit 0 (includes the new qa test file)",
+    "agentq task tests affected --run printed nothing, exit 0",
+    "Read the diff against the contract: planner role, schemaName post_brief, stage pipeline.brief, no article text in cachedPrefix or system, no SDK import, no DB, no edits to types.ts or untrusted.ts"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/pipeline/brief.qa.test.ts"
+  ]
+}
