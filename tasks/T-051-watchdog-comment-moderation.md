@@ -1,7 +1,7 @@
 ---
 id: T-051
 title: Add comment moderation - classify recent comments with the LLM as untrusted data and hide only spam and scams
-status: waiting-bugs
+status: doing
 deps: [T-006, T-017, T-033, T-047, T-048]
 gate: none
 verify:
@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: worker:w6
-updated: 2026-12-12T06:24:42.477Z
+updated: 2026-12-12T06:28:49.734Z
 complexity: L
 tier: heavy
 domains: []

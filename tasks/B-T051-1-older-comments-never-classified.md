@@ -3,7 +3,7 @@ id: B-T051-1
 parent: T-051
 title: Comments older than the newest maxCommentsPerPage on a post are never classified
 severity: medium
-status: fixing
+status: fixed
 found_by: qa
 verify:
   - npx vitest run test/watchdog/moderation-qa-backlog.test.ts
