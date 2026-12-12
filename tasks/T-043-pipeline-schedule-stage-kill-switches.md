@@ -1,7 +1,7 @@
 ---
 id: T-043
 title: Add the schedule stage - global and per-page pause checked right before the Meta call, shadow mode, idempotent slot keys and owner approval
-status: todo
+status: doing
 deps: [T-005, T-015, T-034]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/pipeline/schedule.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w3
+updated: 2026-12-12T06:07:34.866Z
 complexity: M
 tier: heavy
 domains: []

@@ -3,7 +3,7 @@ id: B-T038-1
 parent: T-038
 title: checkLinks passes bare domains whose TLD is not in a fixed allow-list
 severity: medium
-status: fixing
+status: fixed
 found_by: security
 verify:
   - npx vitest run test/pipeline/guards-bare-domain.test.ts
