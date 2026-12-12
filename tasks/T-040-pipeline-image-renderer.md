@@ -1,7 +1,7 @@
 ---
 id: T-040
 title: Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider metadata
-status: needs-human
+status: done
 deps: [T-033]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
 manual:
   - "Open the PNGs that `test/pipeline/image.test.ts` writes to `test/.output/pipeline/image/` (one per template, with a long Vietnamese headline full of diacritics): text is readable, no missing glyph boxes, nothing cut off, page colours and handle visible."
 owner: null
-updated: 2026-12-12T08:10:03.846Z
+updated: 2026-12-12T08:28:02.087Z
 complexity: M
 tier: standard
 domains: []
@@ -139,3 +139,5 @@ rendered from a template at the configured size and under the configured byte li
 - qa 2026-12-12 (rerun after B-T040-1 fix): `image.test.ts` + `image-qa.test.ts` 37/37, typecheck, lint, `tests affected --run` exit 0. Added `test/pipeline/image-truncated.qa.test.ts` (separate, so B-T040-1's repro stays green): 2 fail.
   Filed B-T040-2 (medium): a stock JPEG cut after its header does not throw; the photo is missing but the result says `stock` with attribution.
   Left: fix B-T040-2; remove the probe test and `logs/debug-image.ts` before merge; the human manual look.
+- 2026-12-12 supervisor (S-115, manual-check): escalate-human — T-040: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-12T08:27:37.165Z · T-040: confirmed the manual checks of on dashboard by the dashboard

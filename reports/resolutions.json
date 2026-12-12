@@ -1,0 +1,187 @@
+{
+  "schemaVersion": 1,
+  "resolutions": [
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 168,
+      "rule": "injection",
+      "status": "escalated",
+      "round": 1,
+      "evidence": [
+        "reports/T-038.sec.json"
+      ],
+      "note": "medium finding handed to qa for a reproduction before the merge",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 280,
+      "rule": "injection",
+      "status": "escalated",
+      "round": 1,
+      "evidence": [
+        "reports/T-038.sec.json"
+      ],
+      "note": "medium finding handed to qa for a reproduction before the merge",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 225,
+      "rule": "injection",
+      "status": "escalated",
+      "round": 1,
+      "evidence": [
+        "reports/T-038.sec.json"
+      ],
+      "note": "medium finding handed to qa for a reproduction before the merge",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 40,
+      "rule": "injection",
+      "status": "escalated",
+      "round": 1,
+      "evidence": [
+        "reports/T-038.sec.json"
+      ],
+      "note": "medium finding handed to qa for a reproduction before the merge",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 168,
+      "rule": "injection",
+      "status": "reproduced",
+      "by": "B-T038-1",
+      "evidence": [
+        "tasks/B-T038-1-bare-domains-outside-tld-list-pass.md"
+      ],
+      "note": "qa filed B-T038-1 with a red repro test",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 280,
+      "rule": "injection",
+      "status": "reproduced",
+      "by": "B-T038-1",
+      "evidence": [
+        "tasks/B-T038-1-bare-domains-outside-tld-list-pass.md"
+      ],
+      "note": "qa filed B-T038-1 with a red repro test",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 225,
+      "rule": "injection",
+      "status": "reproduced",
+      "by": "B-T038-1",
+      "evidence": [
+        "tasks/B-T038-1-bare-domains-outside-tld-list-pass.md"
+      ],
+      "note": "qa filed B-T038-1 with a red repro test",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 40,
+      "rule": "injection",
+      "status": "reproduced",
+      "by": "B-T038-1",
+      "evidence": [
+        "tasks/B-T038-1-bare-domains-outside-tld-list-pass.md"
+      ],
+      "note": "qa filed B-T038-1 with a red repro test",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 186,
+      "rule": "injection",
+      "status": "tracked",
+      "by": "T-092",
+      "evidence": [
+        "tasks/T-092-fix-at-the-root-injection.md"
+      ],
+      "note": "follow-up task T-092 created (A-095)",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 236,
+      "rule": "injection",
+      "status": "tracked",
+      "by": "T-092",
+      "evidence": [
+        "tasks/T-092-fix-at-the-root-injection.md"
+      ],
+      "note": "follow-up task T-092 created (A-095)",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 239,
+      "rule": "injection",
+      "status": "tracked",
+      "by": "T-092",
+      "evidence": [
+        "tasks/T-092-fix-at-the-root-injection.md"
+      ],
+      "note": "follow-up task T-092 created (A-095)",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 291,
+      "rule": "injection",
+      "status": "tracked",
+      "by": "T-092",
+      "evidence": [
+        "tasks/T-092-fix-at-the-root-injection.md"
+      ],
+      "note": "follow-up task T-092 created (A-095)",
+      "date": "2026-12-12"
+    },
+    {
+      "task": "T-038",
+      "role": "security",
+      "file": "src/pipeline/guards.ts",
+      "line": 526,
+      "rule": "injection",
+      "status": "tracked",
+      "by": "T-092",
+      "evidence": [
+        "tasks/T-092-fix-at-the-root-injection.md"
+      ],
+      "note": "follow-up task T-092 created (A-095)",
+      "date": "2026-12-12"
+    }
+  ]
+}
