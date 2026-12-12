@@ -1,7 +1,7 @@
 ---
 id: T-036
 title: Add the brief builder - LLM angle, image headline and key facts, each fact verified against an exact passage of the source article
-status: draft
+status: doing
 deps: [T-006, T-033]
 gate: none
 verify:
@@ -10,8 +10,8 @@ verify:
   - npx vitest run test/pipeline/brief.test.ts
   - agentq task tests affected --run
 manual: []
-owner: null
-updated: null
+owner: worker:w5
+updated: 2026-12-12T04:50:23.735Z
 complexity: M
 tier: standard
 domains: []
