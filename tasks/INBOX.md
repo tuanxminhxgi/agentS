@@ -92,9 +92,9 @@ _No open questions._
 - **S-058** · conductor · dirty-tree-unowned · confidence medium · ran escalate-human (automatic)
   escalate-human: conductor: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
-- **TR-039** · T-067 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-040 already open
-  Cannot be undone: an incident record is history
+- **S-061** · T-011 · out-of-scope-test · confidence high · ran escalate-human (automatic)
+  escalate-human: T-011: escalated to a human (no notify channel configured; the INBOX shows it)
+  Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **TR-040** · T-071 · held-too-long · confidence measured · ran incident (automatic)
   incident I-041 already open
   Cannot be undone: an incident record is history
@@ -167,7 +167,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (33)
+## Full test gate (34)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -202,3 +202,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025 at ec3fdef: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058 at 98d854c: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058, T-028 at 09a9899: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-012, T-007, T-009, T-013, T-008, T-014, T-022, T-015, T-017, T-016, T-018, T-026, T-049, T-025, T-058, T-028, T-018 at acffb34: pushes remain held pending a conclusive green full gate.

@@ -11,7 +11,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-12T00:45:33.154Z
+updated: 2026-12-12T00:45:52.025Z
 complexity: M
 tier: standard
 prefer-agent: null
@@ -132,4 +132,6 @@ reader / publisher / moderator capabilities.
   T-009, the CLI registry). Assumptions: `--post` takes the Graph post id; `--at` needs an explicit offset.
 - 2026-12-11 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
 - 2026-12-12T00:45:27.602Z · T-018: approved on dashboard by the dashboard
+- 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
+- 2026-12-12T00:45:47.693Z · T-018: approved on dashboard by the dashboard
 - 2026-12-12 conductor: attempt budget exhausted (21 sessions never reached the model — check the agent install or usage limit) — no further attempt is made; raise attempts.maxSessions / attempts.maxCostUsd to allow more
