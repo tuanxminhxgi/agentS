@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "checked": [
+    "npx vitest run test/analytics/collect.edge.test.ts test/analytics/collect.test.ts test/db/query-boundary.test.ts: 3 files, 37 tests passed",
+    "agentq task tests affected --run: exit 0 (no output)",
+    "npm run typecheck: exit 0",
+    "npm run lint: exit 0",
+    "Edge: due at exactly 24 h, overdue at exactly the threshold, not due or not overdue just under",
+    "Edge: a later 7d collection leaves the 24h row unchanged",
+    "Edge: a failed status check (rate limit) counts one error, does not mark the post deleted, and the next post is collected",
+    "Edge: an auth error from the status check stops the page and records the event; from page insights it keeps the post rows",
+    "Edge: collectPages with pageKeys touches only the requested page",
+    "Seam with the real getPostStatus / getPostInsights over a fake GraphClient (GET only): a deleted post is marked deleted both for 100/33 and for per-metric refusal",
+    "Diff read against the contract: no Meta write method, no SQL in collect.ts, no caption or comment text in events or logs"
+  ],
+  "bugs": [],
+  "rerun": [
+    "npx vitest run test/analytics/collect.edge.test.ts"
+  ]
+}

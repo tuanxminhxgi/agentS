@@ -1,0 +1,17 @@
+{
+  "series": {
+    "page_media_view": [
+      { "endTime": "2026-03-16T20:00:00Z", "value": 100 },
+      { "endTime": "2026-03-17T20:00:00Z", "value": 200 },
+      { "endTime": "2026-03-18T20:00:00Z", "value": 300 },
+      { "endTime": "2026-03-19T20:00:00Z", "value": 9 }
+    ],
+    "page_follows": [
+      { "endTime": "2026-03-16T20:00:00Z", "value": 1000 },
+      { "endTime": "2026-03-17T20:00:00Z", "value": 1010 },
+      { "endTime": "2026-03-18T20:00:00Z", "value": 1025 },
+      { "endTime": "2026-03-19T20:00:00Z", "value": 9 }
+    ]
+  },
+  "unsupported": []
+}

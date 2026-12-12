@@ -1,0 +1,11 @@
+{
+  "published": {
+    "status": "published",
+    "scheduledAt": null,
+    "publishedAt": null,
+    "permalink": "https://www.facebook.com/100000000000001/posts/1"
+  },
+  "scheduled": { "status": "scheduled", "scheduledAt": null, "publishedAt": null, "permalink": null },
+  "failed": { "status": "failed", "scheduledAt": null, "publishedAt": null, "permalink": null },
+  "deleted": { "status": "deleted", "scheduledAt": null, "publishedAt": null, "permalink": null }
+}

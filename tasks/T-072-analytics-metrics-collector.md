@@ -120,3 +120,11 @@ removed on Facebook must not break collection for the other 49 pages.
   a post deleted remotely -> marked, no crash". Assumptions: status check before the first window and on not-found;
   completed local days only; dry-run makes no Meta call.
 - touches-check: added 0 file(s): none
+- developer 2026-12-12: added `src/analytics/collect.ts`, `test/analytics/collect.test.ts` and fixtures; typecheck, lint, the verify vitest line (28 tests) and `agentq task tests affected --run` exit 0. No whole suite run.
+- decided: a status check also records `published` / `failed` (so a `scheduled` post is asked once); `failed` or still `scheduled` posts count as `skipped`. An insights reply with no metric at all is re-checked and stores no row (retried next run, counted `errors`), because rows are immutable.
+- decided: `collected` / `overdue` count windows, `deleted` / `errors` / `skipped` count posts (a failed page insights call adds one error). One insights call fills every due window of a post, so a caught-up `24h` row holds the numbers of the catch-up time.
+- left: nothing for this task. For T-073: a late `24h` row is not a true +24h number; compare `collected_at` with `scheduled_at` if that matters.
+- denied command (not retried; the outcome block is therefore unchecked): `agentq task outcome check --file logs/T-072-outcome.md`
+- qa 2026-12-12: added `test/analytics/collect.edge.test.ts` (9 tests: due/overdue boundaries, failing status checks, auth stops, page selection, real Meta readers over a fake graph); 37 tests with `collect.test.ts` and `query-boundary`, affected tests, typecheck and lint exit 0. No whole suite run.
+- decided: no bug filed. Noted from reading `src/analytics/collect.ts:109`: a deleted post refused metric by metric still adds those names to the report's `unsupported` (and the warn log) before the status check marks it deleted. Left as is, since the contract says to sum the reader's names.
+- left: nothing for QA.
