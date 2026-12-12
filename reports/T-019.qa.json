@@ -1,14 +1,15 @@
 {
   "ok": true,
   "checked": [
-    "npm run typecheck and npm run lint: exit 0 (lint run again after adding the QA test file)",
-    "the five grep -q lines (META_SYSTEM_USER_TOKEN, pages_manage_posts, meta:post-test, graphApiVersion in docs; docs/meta-graph.md in README.md): all pass",
+    "npm run typecheck: exit 0 (re-run this round)",
+    "npm run lint: exit 0 (re-run this round)",
+    "the five grep -q lines (META_SYSTEM_USER_TOKEN, pages_manage_posts, meta:post-test, graphApiVersion in docs/meta-graph.md; docs/meta-graph.md in README.md): all pass",
     "agentq task tests affected --run: no output, no failure reported",
-    "docs/meta-graph.md read against src/cli/commands/meta.ts: options, exit codes 0/1/2, hints for auth and permission, --at offset rule, default idempotency key, reused suffix, status lines, --no-sync",
-    "docs read against src/meta/client.ts, errors.ts, retry.ts, usage.ts, http.ts, publish.ts, insights.ts and the meta block of config/app.yaml: capabilities, error kinds and retryable ones, backoff formula, retry modes, usage thresholds and waits, Bearer header and appsecret_proof, paging by cursors.after, token redaction, REJECTED kinds and the pending/uncertain rule, config keys and defaults all match",
-    "README.md: new Meta Graph API section links docs/meta-graph.md and names meta:pages; T-011 content kept",
-    "No real token, app secret or page id found in the docs (only 1000000000000001-style fake ids)",
-    "test/docs/meta-graph-insights-example.test.ts: the meta:insights example prints post_clicks as a value and as unsupported, which the command cannot do (B-T019-1)"
+    "npx vitest run test/docs/meta-graph-insights-example.test.ts: 2 passed; B-T019-1 (post_clicks both as a value and as unsupported) is fixed in docs/meta-graph.md, the example now shows post_clicks only under unsupported:",
+    "docs/meta-graph.md read against src/cli/commands/meta.ts (options, exit codes 0/1/2, meta:status local: reasons, unsupported: line), the meta block of config/app.yaml and src/meta/*.ts (capabilities, error kinds, retry modes, usage throttling, token handling, pending rule): no contradiction found",
+    "README.md: the Meta Graph API section links docs/meta-graph.md and names npm run cli -- meta:pages; T-011 content kept",
+    "No real token, app secret, page id or Business id in the docs (fake 1000000000000001-style ids only)",
+    "Not a bug, a small doc gap: meta:status has a third local: reason (no profile for Facebook page <id>) that the docs omit; --now is not guarded by code (the docs say so)"
   ],
   "bugs": [],
   "rerun": [
@@ -16,6 +17,5 @@
   ],
   "fixedBugs": [
     "B-T019-1"
-  ],
-  "carriedFrom": "2026-12-12T01:51:32.009Z"
+  ]
 }
