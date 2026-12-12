@@ -1,0 +1,19 @@
+[
+  { "key": "format", "value": "explainer", "n": 7, "meanObjective": 1400, "medianObjective": 1300 },
+  { "key": "format", "value": "news-brief", "n": 7, "meanObjective": 400, "medianObjective": 400 },
+  { "key": "format", "value": "listicle", "n": 7, "meanObjective": 50, "medianObjective": 40 },
+  { "key": "hookStyle", "value": "question", "n": 12, "meanObjective": 644.1666666667, "medianObjective": 400 },
+  { "key": "hookStyle", "value": "number", "n": 9, "meanObjective": 580, "medianObjective": 400 },
+  { "key": "hourBucket", "value": "evening", "n": 9, "meanObjective": 1233.3333333333, "medianObjective": 1200 },
+  { "key": "hourBucket", "value": "morning", "n": 5, "meanObjective": 300, "medianObjective": 300 },
+  { "key": "hourBucket", "value": "night", "n": 7, "meanObjective": 50, "medianObjective": 40 },
+  { "key": "lengthBucket", "value": "long", "n": 8, "meanObjective": 1275, "medianObjective": 1250 },
+  { "key": "lengthBucket", "value": "short", "n": 4, "meanObjective": 475, "medianObjective": 550 },
+  { "key": "lengthBucket", "value": "medium", "n": 8, "meanObjective": 88.75, "medianObjective": 45 },
+  { "key": "imageTemplate", "value": "headline-card", "n": 14, "meanObjective": 900, "medianObjective": 850 },
+  { "key": "imageTemplate", "value": "quote-card", "n": 7, "meanObjective": 50, "medianObjective": 40 },
+  { "key": "timeliness", "value": "evergreen", "n": 7, "meanObjective": 1400, "medianObjective": 1300 },
+  { "key": "timeliness", "value": "timely", "n": 14, "meanObjective": 225, "medianObjective": 120 },
+  { "key": "experimentArm", "value": "number", "n": 6, "meanObjective": 850, "medianObjective": 850 },
+  { "key": "experimentArm", "value": "question", "n": 6, "meanObjective": 750, "medianObjective": 750 }
+]

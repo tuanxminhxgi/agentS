@@ -119,3 +119,11 @@ each number rests on, so a lucky single post is not read as a trend.
 ## Handoff log
 - planner 2026-12-11: split from requirement 05; carries "aggregation tests on seeded metrics". Assumptions: means,
   medians and counts without a significance test; one metrics window for comparisons.
+- developer 2026-12-12: added `aggregate.ts`, `report.ts`, tests and fixtures; typecheck, lint, the 2 test files (19 pass, none skipped) and query-boundary pass; `tests affected --run` printed nothing and reported no error.
+- Decided: `n` = posts with an objective value; a playbook experiment is compared on its own arms only; a tie has no leader; means are rounded to 12 digits so ties are stable; `quote` (format and hook style) is resolved from the posts.
+- Left: nothing in scope. Note: config allows `lookbackDays: 7` with window `7d`, which leaves an empty range (as the Contract's range formula implies).
+- Denied, all read-only extras (I went on with Read and plain commands instead of stopping): `echo "DB: ${TEST_DATABASE_URL:+set}"`, `printenv TEST_DATABASE_URL | wc -l`, `echo "exit $?"` (each at the end of a compound command).
+- Also denied: `agentq task outcome check --file /tmp/T-073-final-message.md`, so the outcome block was not machine-checked.
+- qa 2026-12-12: added `test/analytics/aggregate-qa.test.ts` (8 edge cases); with the 2 task files 27 pass, none skipped; typecheck and lint clean; `tests affected --run` printed nothing. Report: `reports/T-073.qa.json`.
+- qa decided: ok, no bug filed. The empty range at `lookbackDays: 7` with window `7d` follows the Contract's range formula, so it is not filed as a defect.
+- qa left: nothing; no whole suite was run by qa.

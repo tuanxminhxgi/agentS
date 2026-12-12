@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "checked": [
+    "Diff read against the Goal, Contract, Validation and Do not sections of T-073",
+    "test/analytics/aggregate.test.ts, report.test.ts and aggregate-qa.test.ts: 27 passed, none skipped (DB cases ran)",
+    "agentq task tests affected --run: printed nothing and reported no error",
+    "npm run typecheck and npm run lint: no errors, with the QA test file included",
+    "Pure parts: empty reaction object, even and odd median, missing caption length, values without a mean sort last, zero first-arm mean gives no lift, one-arm retired experiment",
+    "aggregatePage: 24h window, inclusive range ends, page objective override, invalid stored playbook, retired experiment, local day for followers, snapshot without a follower count, missing 7 and 28 day sides",
+    "Spot check by hand of format and hookStyle means and medians in expected.json",
+    "No SQL in the new source; types.ts, attributes.ts and playbook-provider.ts are not changed"
+  ],
+  "bugs": [],
+  "rerun": ["npx vitest run test/analytics/aggregate-qa.test.ts"]
+}
