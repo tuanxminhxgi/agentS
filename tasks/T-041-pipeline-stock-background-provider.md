@@ -1,7 +1,7 @@
 ---
 id: T-041
 title: Add the Pexels stock-photo background provider (Q-008 = A), with attribution stored for every image
-status: doing
+status: needs-human
 deps: [T-040]
 gate: none
 verify:
@@ -11,8 +11,8 @@ verify:
   - agentq task tests affected --run
 manual:
   - "Once T-045 is merged: with `PEXELS_API_KEY` in `.env` and `image.stock.provider: pexels`, run `npm run cli -- pipeline:run --page <test-page-key> --dry-run` and check that the rendered background is a Pexels photo and the stored attribution names the photographer and links the photo page on pexels.com."
-owner: worker:w1
-updated: 2026-12-12T11:15:28.983Z
+owner: null
+updated: 2026-12-12T11:23:47.270Z
 complexity: M
 tier: standard
 domains: []
