@@ -124,3 +124,11 @@ widen what a page may do.
 ## Handoff log
 - planner 2026-12-11: split from requirement 05. Assumptions: the bucket boundaries listed; length bucket derived at
   aggregation; playbooks only narrow the profile's lists.
+- developer 2026-12-12: added `src/analytics/attributes.ts`, `playbook-provider.ts` and their tests. typecheck, lint and the two test files pass (47 tests, none skipped); `agentq task tests affected --run` exited 0 with no output.
+  Decided: an arm that no experiment holds records `experiment` and `experimentArm` as null; an empty profile list counts as "every value" (as the picker does); one `warn` per merge lists all dropped fields and experiments.
+  Denied, not retried: `printenv TEST_DATABASE_URL >/dev/null && echo DB_SET || echo DB_UNSET` (only a check that DB tests would run). Left: T-074 wires the provider in and should pass it a `logger`, otherwise warnings are not logged.
+  Also denied, not retried: `agentq task outcome check --file /tmp/T-070-outcome.md`, so the final outcome block was not machine-checked.
+- qa 2026-12-12: INCOMPLETE. Read the diff and related source; no defect found by reading, but no test was written or run (`ok: false` in `reports/T-070.qa.json`, no bug filed).
+  Denied, so I stopped: `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-070 && git diff --cached --stat && git status --short && ls node_modules | wc -l`
+  Left: run `npx vitest run test/analytics/attributes.test.ts test/analytics/playbook-provider.test.ts` (with `TEST_DATABASE_URL`) and `agentq task tests affected --run`; typecheck and lint are left to the verifier.
+  Edge tests still worth adding: both pages holding stored versions; invalid v2 after valid v1; `format`/`imageTemplate` experiments; `pickArticles` output passed to `planningAttributes`.

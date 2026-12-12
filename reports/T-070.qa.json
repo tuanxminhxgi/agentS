@@ -1,0 +1,11 @@
+{
+  "ok": false,
+  "checked": [
+    "Static review only: QA stopped after a denied command; no tests, typecheck or lint were run by qa",
+    "Read the diff of attributes.ts, playbook-provider.ts and their two test files against the task contract",
+    "Read playbook-schema.ts, analytics/types.ts, pipeline/types.ts, pipeline/playbook.ts, pipeline/pick.ts and db/repositories/playbooks.ts: no contract defect found by reading",
+    "planningAttributes takes the first experiment holding the arm; pickArticles rotates arms of the first experiment with arms, so the two agree for schema-valid playbooks"
+  ],
+  "bugs": [],
+  "rerun": []
+}
