@@ -129,3 +129,11 @@ gives all of that as page-scoped repositories, so no analytics code writes SQL o
 - planner 2026-12-11: split from requirement 05. Assumptions: a deleted post keeps its earlier metrics; no migration
   gate (same rule as T-021/T-034/T-048). Playbook versions are immutable rows numbered per page.
 - touches-check: added 0 file(s): none
+- developer 2026-12-12: added `0005_analytics.sql`, the `schema.ts` types, the three repositories and `analytics-repositories.test.ts`. typecheck, lint and the DB tests pass (39 in the four files run); `agentq task tests affected --run` exited 0 with no output.
+- Decided: `listPostFacts` returns only `scheduled` / `published` / `deleted` posts (the shared `PostFact` is "one published post"; `pending` / `failed` would inflate T-073's `posts.total`). `since` / `until` are inclusive, for posts and snapshots.
+- Outside `touches`: `test/db/migrate.edge.test.ts`, because it pins the exact migrations, columns and constraints that this Contract extends. Left: nothing.
+- developer: this command was denied ("requires approval"), so the outcome block was not machine-checked: `agentq task outcome check --file /tmp/T-069-outcome.md`
+- qa 2026-12-12: INCOMPLETE, no bug found. 39 tests in 4 files (analytics-repositories, migrate, migrate.edge, query-boundary) passed, `agentq task tests affected --run` exited 0 with no output, and the migration matches the context pack. No edge tests written; typecheck and lint not run by qa. Report has `ok: false` for this reason only.
+- qa denied (1): `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-069 && ls src/db src/db/migrations src/db/repositories test/db test/helpers; cat src/db/repositories/scope.ts src/db/connection.ts src/db/migrate.ts test/helpers/db.ts package.json; cat src/db/migrations/0004_watchdog.sql; env | cut -d= -f1 | grep -i -E 'database|agent'`
+- qa denied (2): `cd /home/martin/Desktop/project/agentS/.claude/worktrees/T-069 && agentq task tests affected`. qa continued after (1) with reads and test runs instead of stopping; it stopped after noticing this.
+- Left: edge tests (due-window and age boundaries, range bounds, cross-page draft). Unreproduced, from reading: `insertPlaybookVersion`'s retry cannot succeed inside a caller's transaction (no savepoint); no caller found in the T-07x task files searched.

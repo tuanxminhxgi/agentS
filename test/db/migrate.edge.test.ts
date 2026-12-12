@@ -162,6 +162,25 @@ const COLUMNS: Record<string, Record<string, string>> = {
     created_at: NOW,
     updated_at: NOW,
   },
+  page_snapshots: {
+    id: ID,
+    page_id: 'text',
+    snapshot_date: 'date',
+    metrics: 'jsonb',
+    unsupported: "_text ='{}'::text[]",
+    collected_at: NOW,
+  },
+  playbooks: {
+    id: ID,
+    page_id: 'text',
+    version: 'int4',
+    content: 'jsonb',
+    model: 'text',
+    prompt_version: 'text',
+    run_id: 'text null',
+    based_on: "jsonb ='{}'::jsonb",
+    created_at: NOW,
+  },
   events: {
     id: ID,
     page_id: 'text null',
@@ -328,6 +347,9 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
         'audit_scores: UNIQUE (post_id)',
         'audit_scores: FOREIGN KEY (post_id) REFERENCES posts(id)',
         'audit_scores: CHECK (((score >= 1) AND (score <= 5)))',
+        'page_snapshots: UNIQUE (page_id, snapshot_date)',
+        'playbooks: UNIQUE (page_id, version)',
+        'playbooks: CHECK ((version >= 1))',
       ].sort(),
     );
   });
@@ -433,6 +455,7 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
         '0002_ingest',
         '0003_pipeline',
         '0004_watchdog',
+        '0005_analytics',
       ]);
     });
   });
@@ -445,6 +468,7 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
         '0002_ingest',
         '0003_pipeline',
         '0004_watchdog',
+        '0005_analytics',
       ]);
     });
   });
@@ -462,7 +486,7 @@ describe.skipIf(!hasTestDb())('migrations against the context pack', () => {
       const first = await runEntryPoint(urlFor(schema));
       expect(first).toMatchObject({
         code: 0,
-        stdout: 'applied: 0001_init, 0002_ingest, 0003_pipeline, 0004_watchdog',
+        stdout: 'applied: 0001_init, 0002_ingest, 0003_pipeline, 0004_watchdog, 0005_analytics',
       });
       const second = await runEntryPoint(urlFor(schema));
       expect(second).toMatchObject({ code: 0, stdout: 'no pending migrations' });

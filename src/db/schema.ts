@@ -175,6 +175,28 @@ export interface AuditScoresTable {
   updated_at: UpdatedAt;
 }
 
+export interface PageSnapshotsTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  /** pg parses a `date` as local midnight: read it with `to_char`, not as this Date. */
+  snapshot_date: ColumnType<Date, string, never>;
+  metrics: ColumnType<unknown, string, never>;
+  unsupported: ColumnType<string[], string[] | undefined, never>;
+  collected_at: CreatedAt;
+}
+
+export interface PlaybooksTable {
+  id: GeneratedAlways<string>;
+  page_id: string;
+  version: ColumnType<number, number, never>;
+  content: ColumnType<unknown, string, never>;
+  model: ColumnType<string, string, never>;
+  prompt_version: ColumnType<string, string, never>;
+  run_id: ColumnType<string | null, string | null | undefined, never>;
+  based_on: ColumnType<unknown, string | undefined, never>;
+  created_at: CreatedAt;
+}
+
 export interface EventsTable {
   id: GeneratedAlways<string>;
   page_id: string | null;
@@ -199,6 +221,8 @@ export interface Database {
   ingest_seen: IngestSeenTable;
   comment_moderation: CommentModerationTable;
   audit_scores: AuditScoresTable;
+  page_snapshots: PageSnapshotsTable;
+  playbooks: PlaybooksTable;
 }
 
 /** Tables whose rows always belong to one page. `events` is left out: its page_id is nullable. */
@@ -214,6 +238,8 @@ export const PAGE_OWNED_TABLES = [
   'ingest_seen',
   'comment_moderation',
   'audit_scores',
+  'page_snapshots',
+  'playbooks',
 ] as const;
 
 export type PageOwnedTable = (typeof PAGE_OWNED_TABLES)[number];
