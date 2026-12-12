@@ -71,9 +71,6 @@ _Nothing awaiting approval._
 
 ## Supervisor decided (15)
 
-- **S-058** · conductor · dirty-tree-unowned · confidence medium · ran escalate-human (automatic)
-  escalate-human: conductor: escalated to a human (no notify channel configured; the INBOX shows it)
-  Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **S-061** · T-011 · out-of-scope-test · confidence high · ran escalate-human (automatic)
   escalate-human: T-011: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
@@ -84,6 +81,9 @@ _Nothing awaiting approval._
   escalate-human: conductor: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **S-074** · T-019 · out-of-scope-test · confidence medium · ran escalate-human (automatic)
+  escalate-human: T-019: escalated to a human (no notify channel configured; the INBOX shows it)
+  Cannot be undone: escalate-human: a message that was sent cannot be taken back
+- **S-083** · T-019 · manual-check · confidence medium · ran escalate-human (automatic)
   escalate-human: T-019: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **TR-048** · T-018 · held-too-long · confidence measured · ran incident (automatic)
@@ -155,7 +155,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (45)
+## Full test gate (46)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -202,3 +202,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-033 at 0235ba8: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019 at 7e594f5: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068 at 96596bd: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-033, T-019, T-068, T-019 at 0a8fba5: pushes remain held pending a conclusive green full gate.

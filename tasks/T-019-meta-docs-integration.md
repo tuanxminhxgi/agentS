@@ -1,7 +1,7 @@
 ---
 id: T-019
 title: Add the Meta Graph setup and usage docs, and run the full check for requirement 02
-status: needs-human
+status: doing
 deps: [T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018]
 gate: none
 verify:
@@ -19,8 +19,8 @@ manual:
   - "`npm run cli -- meta:pages` lists the owner's test pages and maps each to its profile key."
   - "`npm run cli -- meta:post-test --page <test-page-key> --image <jpeg> --at <time 30+ minutes ahead, with offset>` prints a post id; the post appears in Meta Business Suite's scheduled list and is published at that time; `meta:status --post <id>` then shows `published` and a permalink. If Meta refuses the post (App Review / Business Verification), put the printed error in tasks/INBOX.md."
   - "A day later, `npm run cli -- meta:insights --post <id>` prints numbers; any metric listed under `unsupported:` is replaced in `config/app.yaml` (`meta.insights`)."
-owner: null
-updated: 2026-12-12T02:32:24.976Z
+owner: worker:w1
+updated: 2026-12-12T04:35:23.172Z
 complexity: S
 tier: light
 prefer-agent: null
@@ -123,3 +123,4 @@ retry, secrets). This task is also the integrating last part: it runs the full s
 - qa: read the docs against the merged `src/meta`, `src/cli/commands/meta.ts` and `config/app.yaml`; ran typecheck, lint, the five greps and `agentq task tests affected --run` (all clean). Everything matches the code except one example: the `meta:insights` output shows `post_clicks` as a value and as `unsupported`. Filed B-T019-1 (docs only, low) with the repro `test/docs/meta-graph-insights-example.test.ts`.
 - qa: small gaps, not filed as bugs: `meta:status` has a third `local:` reason (`no profile for Facebook page <id>`) that the docs omit; `--now` is not guarded by code (the docs say so).
 - qa: left to the verifier: `npx vitest run` (whole suite) and the four `manual:` items. `ok` is false until B-T019-1 is fixed.
+- 2026-12-12 supervisor (S-083, manual-check): escalate-human — T-019: escalated to a human (no notify channel configured; the INBOX shows it)
