@@ -7,13 +7,15 @@ gate: none
 verify: []
 manual: []
 owner: null
-updated: 2026-12-12T08:28:13.972Z
+updated: 2026-12-12T08:28:39.458Z
 complexity: M
 touches:
 followup-of: []
-diagnosis: pending
+diagnosis: rejected
 pattern: auto
 context: null
+blocked-on: []
+revise-for: [Q-017]
 ---
 
 # T-093 · Fix at the root: owner-intervention — owner-intervention:manual-ok:task:needs-human
