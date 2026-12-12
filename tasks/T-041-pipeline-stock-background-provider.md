@@ -12,7 +12,7 @@ verify:
 manual:
   - "Once T-045 is merged: with `PEXELS_API_KEY` in `.env` and `image.stock.provider: pexels`, run `npm run cli -- pipeline:run --page <test-page-key> --dry-run` and check that the rendered background is a Pexels photo and the stored attribution names the photographer and links the photo page on pexels.com."
 owner: null
-updated: 2026-12-10T16:39:10.909Z
+updated: 2026-12-12T08:28:08.863Z
 complexity: M
 tier: standard
 domains: []

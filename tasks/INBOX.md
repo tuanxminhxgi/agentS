@@ -5,9 +5,8 @@
 
 ## Steward — one ask (10)
 
-settle T-040, T-024, T-065, T-066, T-067, T-071, T-078, T-079, +2: releases 26 tasks
+approve T-024, T-065, T-066, T-067, T-071, T-078, T-079, T-080, +2: releases 10 tasks
 
-- **T-040** · Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider — releases 17 · waits for — · `agentq task approve T-040` · escalated by the steward: Checks passed, but the packet has no diff or rendered cards, so a human must look. If they look right: `agentq task done T-040 --manua
 - **T-024** · Fix at the root: owner-intervention — owner-intervention:answer-sync:question:open — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-024` · escalated by the steward: The packet shows an open answer-sync question for the owner, but it lists no recommendation. The task has no verify command and no sto
 - **T-065** · Fix at the root: held-too-long — draft-held:task:analysis-gap — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-065` · escalated by the steward: The task has no verify command and its analysis is empty. No stop event is recorded, so the packet doesn't show the cause. A human or
 - **T-066** · Fix at the root: waste:rerun-unchanged — role re run on unchanged input developer — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-066` · escalated by the steward: The task has no verify command and its analysis is empty. No stop event is recorded, so the packet doesn't show the cause. A human or
@@ -17,15 +16,15 @@ settle T-040, T-024, T-065, T-066, T-067, T-071, T-078, T-079, +2: releases 26 t
 - **T-079** · Fix at the root: held-too-long — draft-held:task:verify-gap — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-079` · escalated by the steward: T-079 has no verify command, no stop event and no diff. It was created by the conductor and still waits for a planner. The packet does
 - **T-080** · Measure: time - roles:(unknown) — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-080` · escalated by the steward: T-080 is a measure task from the time-budget step. It has no verify command, no stop event and no changes. The packet gives no cause o
 - **T-081** · Fix at the root: time - verify:npm run typecheck — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-081` · escalated by the steward: T-081 is a todo task with no verify command and no stop event. The packet shows no code defect, question or environment cause, so I'm
+- **T-082** · Measure: time - stages:supervisor — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-082` · escalated by the steward: T-082 is a measure task with no verify command, no stop event and no diff. The packet doesn't show why it is stuck, so it needs a huma
 
 ## Questions (0)
 
 _No open questions._
 
-## Awaiting approval (1)
+## Awaiting approval (0)
 
-- **T-040** · Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider metadata — needs a visual check: Open the PNGs that `test/pipeline/image.test.ts` writes to `test/.output/pipeline/image/` (one per template, with a long Vietnamese headline full of diacritics): text is readable, no missing glyph boxes, nothing cut off, page colours and handle visible.
-  - No screenshot was produced by the last verify run.
+_Nothing awaiting approval._
 
 ## Improvement report
 
