@@ -5,9 +5,8 @@
 
 ## Steward — one ask (10)
 
-settle T-040, T-024, T-065, T-066, T-067, T-071, T-078, T-079, +2: releases 26 tasks
+approve T-024, T-065, T-066, T-067, T-071, T-078, T-079, T-080, +2: releases 10 tasks
 
-- **T-040** · Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider — releases 17 · waits for — · `agentq task approve T-040` · escalated by the steward: Verify passed, but the packet has no diff or PNGs, so it can't be confirmed here. A human should view the PNGs, check whether logs/deb
 - **T-024** · Fix at the root: owner-intervention — owner-intervention:answer-sync:question:open — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-024` · escalated by the steward: The packet shows an open answer-sync question for the owner, but it lists no recommendation. The task has no verify command and no sto
 - **T-065** · Fix at the root: held-too-long — draft-held:task:analysis-gap — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-065` · escalated by the steward: The task has no verify command and its analysis is empty. No stop event is recorded, so the packet doesn't show the cause. A human or
 - **T-066** · Fix at the root: waste:rerun-unchanged — role re run on unchanged input developer — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-066` · escalated by the steward: The task has no verify command and its analysis is empty. No stop event is recorded, so the packet doesn't show the cause. A human or
@@ -17,15 +16,15 @@ settle T-040, T-024, T-065, T-066, T-067, T-071, T-078, T-079, +2: releases 26 t
 - **T-079** · Fix at the root: held-too-long — draft-held:task:verify-gap — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-079` · escalated by the steward: T-079 has no verify command, no stop event and no diff. It was created by the conductor and still waits for a planner. The packet does
 - **T-080** · Measure: time - roles:(unknown) — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-080` · escalated by the steward: T-080 is a measure task from the time-budget step. It has no verify command, no stop event and no changes. The packet gives no cause o
 - **T-081** · Fix at the root: time - verify:npm run typecheck — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-081` · escalated by the steward: T-081 is a todo task with no verify command and no stop event. The packet shows no code defect, question or environment cause, so I'm
+- **T-082** · Measure: time - stages:supervisor — releases 1 · waits for no verify command — cannot finish on its own · `agentq task start T-082` · escalated by the steward: T-082 is a measure task with no verify command, no stop event and no diff. The packet doesn't show why it is stuck, so it needs a huma
 
 ## Questions (0)
 
 _No open questions._
 
-## Awaiting approval (1)
+## Awaiting approval (0)
 
-- **T-040** · Add the image renderer - page-branded headline and quote card templates rendered to PNG with satori and resvg, gradient/solid/stock backgrounds and an off-by-default AI image path that keeps provider metadata — needs a visual check: Open the PNGs that `test/pipeline/image.test.ts` writes to `test/.output/pipeline/image/` (one per template, with a long Vietnamese headline full of diacritics): text is readable, no missing glyph boxes, nothing cut off, page colours and handle visible.
-  - No screenshot was produced by the last verify run.
+_Nothing awaiting approval._
 
 ## Improvement report
 
@@ -41,9 +40,6 @@ _No open questions._
   Apply by hand: decide by hand — `agentq task status`
 - **S-059** · T-080 (held Q-013) · data-dependent-question · confidence medium · proposes escalate-human
   Q-013 says "None" under Recommendation. Both diagnoses were rejected with "location.file: no such file". They agree that the conductor's agent.end has no role and lands in (unknown), so roleAggs is the likely cause. Neither names a valid file, so a person must choose A or C. Option A is likely fine once a real file path is added.
-  Apply by hand: decide by hand — `agentq task status`
-- **S-075** · conductor idle · environment-config-missing · confidence medium · proposes escalate-human
-  The conductor is idle because the planner can't start. Its session arguments can't be built (invalid-config), so T-010 is never revised. The draft tasks that depend on T-010 stay blocked. The packet doesn't say which setting is wrong. A person should run the named `conductor-exec.mjs claude-args planner` command and fix the config.
   Apply by hand: decide by hand — `agentq task status`
 - **S-087** · T-024 · unknown · confidence low · proposes escalate-human
   The packet shows an open answer-sync question for the owner, but it lists no recommendation. The task has no verify command and no stop event, so it can't finish by itself. A human has to answer.
@@ -95,6 +91,9 @@ _No open questions._
   Apply by hand: decide by hand — `agentq task status`
 - **S-106** · T-089 · environment-other · confidence medium · proposes escalate-human
   The title names an environment-other cause: the attempt budget was exhausted and sessions never reached the model. The task has no verify command and still waits for a planner. Environment-other causes go to a human.
+  Apply by hand: decide by hand — `agentq task status`
+- **S-110** · conductor idle · environment-other · confidence high · proposes escalate-human
+  From reading the code (not run): run-planner.sh:32 stores EXEC as a string and :109 expands it unquoted, so the spaces in '/opt/Agent Queue Dev' split the path. Exit 2 is then read as invalid-config. Fix the engine (arrays, also for TASK and CLAUDE_RUN) or install it on a space-free path, then restart the conductor. Listed approvals still wait separately.
   Apply by hand: decide by hand — `agentq task status`
 
 ## Supervisor decided (15)
@@ -187,7 +186,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (63)
+## Full test gate (64)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -252,3 +251,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070 at a3592b9: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070, T-072 at 254ff12: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070, T-072, T-073 at 7602d80: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019, T-036, T-039, T-040, T-034, T-037, T-048, T-035, T-043, T-038, T-069, T-053, T-060, T-051, T-070, T-072, T-073, T-075 at 70ebe8c: pushes remain held pending a conclusive green full gate.
