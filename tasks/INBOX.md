@@ -7,9 +7,10 @@
 
 _No open questions._
 
-## Awaiting approval (0)
+## Awaiting approval (1)
 
-_Nothing awaiting approval._
+- **T-019** · Add the Meta Graph setup and usage docs, and run the full check for requirement 02 — needs a visual check: Owner setup done once (cannot be automated): Business Portfolio, test page(s) in it, a Business-type Meta App, a System User with the test pages assigned and a token with the permissions listed in docs/meta-graph.md; `META_SYSTEM_USER_TOKEN` and `META_APP_SECRET` in `.env`.
+  - No screenshot was produced by the last verify run.
 
 ## Improvement report
 
@@ -86,9 +87,9 @@ _Nothing awaiting approval._
 - **S-083** · T-019 · manual-check · confidence medium · ran escalate-human (automatic)
   escalate-human: T-019: escalated to a human (no notify channel configured; the INBOX shows it)
   Cannot be undone: escalate-human: a message that was sent cannot be taken back
-- **TR-048** · T-018 · held-too-long · confidence measured · ran incident (automatic)
-  incident I-061
-  Cannot be undone: an incident record is history
+- **S-084** · T-019 · manual-check · confidence medium · ran escalate-human (automatic)
+  escalate-human: T-019: escalated to a human (no notify channel configured; the INBOX shows it)
+  Cannot be undone: escalate-human: a message that was sent cannot be taken back
 - **TR-049** · Q-013 · held-too-long · confidence measured · ran incident (automatic)
   incident I-062
   Cannot be undone: an incident record is history
@@ -155,7 +156,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (46)
+## Full test gate (47)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -203,3 +204,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-033, T-019 at 7e594f5: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068 at 96596bd: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033, T-019, T-068, T-019 at 0a8fba5: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-033, T-019, T-068, T-019, T-019 at 4a6cd79: pushes remain held pending a conclusive green full gate.

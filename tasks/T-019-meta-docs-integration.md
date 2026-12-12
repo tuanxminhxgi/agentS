@@ -1,7 +1,7 @@
 ---
 id: T-019
 title: Add the Meta Graph setup and usage docs, and run the full check for requirement 02
-status: needs-human
+status: done
 deps: [T-011, T-012, T-013, T-014, T-015, T-016, T-017, T-018]
 gate: none
 verify:
@@ -20,7 +20,7 @@ manual:
   - "`npm run cli -- meta:post-test --page <test-page-key> --image <jpeg> --at <time 30+ minutes ahead, with offset>` prints a post id; the post appears in Meta Business Suite's scheduled list and is published at that time; `meta:status --post <id>` then shows `published` and a permalink. If Meta refuses the post (App Review / Business Verification), put the printed error in tasks/INBOX.md."
   - "A day later, `npm run cli -- meta:insights --post <id>` prints numbers; any metric listed under `unsupported:` is replaced in `config/app.yaml` (`meta.insights`)."
 owner: null
-updated: 2026-12-12T04:37:24.761Z
+updated: 2026-12-12T04:48:18.500Z
 complexity: S
 tier: light
 prefer-agent: null
@@ -130,3 +130,5 @@ retry, secrets). This task is also the integrating last part: it runs the full s
 - qa (this round): re-ran `npm run typecheck`, `npm run lint`, the five `grep -q` lines, `npx vitest run test/docs/meta-graph-insights-example.test.ts` (2 passed) and `agentq task tests affected --run` (no output): all clean. B-T019-1 is fixed; the `meta:insights` example now lists `post_clicks` only under `unsupported:`. Re-read `meta:status` in `src/cli/commands/meta.ts` against the docs.
 - qa: no new bug, so `ok: true`, `bugs: []`. Small gap left as a note, not a bug: the docs omit the third `local:` reason of `meta:status` (`no profile for Facebook page <id>`).
 - qa: left to the verifier: whole-suite `npx vitest run` with `TEST_DATABASE_URL`, and the four `manual:` items (owner's Meta account, `meta:post-test` on a real test page). I wrote no new test this round; the rerun command is the existing docs test.
+- 2026-12-12 supervisor (S-084, manual-check): escalate-human — T-019: escalated to a human (no notify channel configured; the INBOX shows it)
+- 2026-12-12T04:47:46.367Z · T-019: confirmed the manual checks of on dashboard by the dashboard
