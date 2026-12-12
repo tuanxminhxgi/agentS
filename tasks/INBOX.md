@@ -11,6 +11,10 @@ _No open questions._
 
 _Nothing awaiting approval._
 
+## Waiting on another task's fix (1)
+
+- **T-019** · Add the Meta Graph setup and usage docs, and run the full check for requirement 02 — waits on T-090 (draft); retried when it is done
+
 ## Improvement report
 
 - Improvement report 2026-12-10: reports/improvement-2026-12-10.md
@@ -134,7 +138,7 @@ _None._
 
 _No conflicts._
 
-## Full test gate (43)
+## Full test gate (44)
 
 - push held · Full gate could-not-run — Local commits at 394ed4f: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — Local commits at aae5b25: pushes remain held pending a conclusive green full gate.
@@ -179,3 +183,4 @@ _No conflicts._
 - push held · Full gate could-not-run — T-018 at 5861819: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-018, T-011 at 319cbd3: pushes remain held pending a conclusive green full gate.
 - push held · Full gate could-not-run — T-033 at 0235ba8: pushes remain held pending a conclusive green full gate.
+- push held · Full gate could-not-run — T-033, T-019 at 7e594f5: pushes remain held pending a conclusive green full gate.
