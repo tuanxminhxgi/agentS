@@ -50,7 +50,7 @@ describe('loadConfig', () => {
     expect(app).toEqual({
       timezone: 'Asia/Ho_Chi_Minh',
       llm: {
-        auth: 'api-key',
+        auth: 'claude-code',
         defaultModel: 'claude-opus-5-5',
         models: { writer: 'claude-sonnet-5-5' },
         maxTokens: 4096,

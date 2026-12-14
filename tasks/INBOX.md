@@ -22,10 +22,9 @@ approve T-024, T-065, T-066, T-067, T-071, T-078, T-079, T-080, +2: releases 10 
 
 _No open questions._
 
-## Awaiting approval (1)
+## Awaiting approval (0)
 
-- **T-041** · Add the Pexels stock-photo background provider (Q-008 = A), with attribution stored for every image — needs a visual check: Once T-045 is merged: with `PEXELS_API_KEY` in `.env` and `image.stock.provider: pexels`, run `npm run cli -- pipeline:run --page <test-page-key> --dry-run` and check that the rendered background is a Pexels photo and the stored attribution names the photographer and links the photo page on pexels.com.
-  - No screenshot was produced by the last verify run.
+_Nothing awaiting approval._
 
 ## Improvement report
 

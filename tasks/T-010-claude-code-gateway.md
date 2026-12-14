@@ -1,7 +1,7 @@
 ---
 id: T-010
 title: Add the Claude Code headless gateway as the default llm.auth, with batch jobs run as sequential calls
-status: draft
+status: done
 deps: [T-008]
 gate: none
 verify:
@@ -12,7 +12,7 @@ verify:
   - agentq task tests affected --run
 manual: []
 owner: null
-updated: 2026-12-12T04:51:50.658Z
+updated: 2026-12-14T15:01:28.366Z
 complexity: M
 tier: standard
 domains: []
@@ -34,7 +34,7 @@ touches:
   - test/fixtures/llm/claude-code-error.json
 locks: []
 blocked-on: []
-revise-for: [Q-011, Q-015]
+revise-for: []
 pattern: auto
 steps: []
 context: foundation-llm
@@ -203,3 +203,13 @@ selected with `llm.auth: api-key`.
   (T-009) does not check that `claude` is installed and logged in.
 - 2026-12-11 supervisor (S-017, question-with-recommendation): escalate-human — T-010: escalated to a human (no notify channel configured; the INBOX shows it)
 - 2026-12-12 supervisor (S-085, question-with-recommendation): answer-recommended — Q-015 answered with its own recommendation
+- 2026-12-14 developer (main session, at the owner's request): implemented on the main tree; all `verify:` commands pass
+  (`agentq task verify`). `done` not run yet. `test/core/config.test.ts` default updated to `claude-code`.
+  Unchecked: no prompt was sent to the real `claude` CLI, so `--tools ""`, `--setting-sources ""`, `--json-schema` and the
+  result shape are untested against it (Q-015 = A). `maxTokens` is not applied in claude-code mode (no CLI flag used).
+  `npx vitest run` has 11 failures in `test/pipeline/guards-*` that also occur on a clean HEAD (5583ab9).
+  Follow-up: docs/foundation.md still says the default is `api-key`. The old worktree `.claude/worktrees/T-010` is unused.
+- 2026-12-14 developer: at the owner's request, one real prompt went through `ClaudeCodeGateway` + `spawnClaude`
+  (model claude-opus-5-5): exit 0, empty stderr, all flags accepted, `structured_output` and `usage` as expected,
+  stop_reason `tool_use`. This supersedes the "Unchecked" note above, except for error, refusal and usage-limit result
+  shapes (still only fixtures) and `maxTokens`.

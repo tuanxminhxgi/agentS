@@ -1,7 +1,7 @@
 ---
 id: T-066
 title: "Fix at the root: waste:rerun-unchanged — role re run on unchanged input developer"
-status: todo
+status: draft
 deps: []
 gate: none
 verify: []

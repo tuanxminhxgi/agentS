@@ -332,16 +332,8 @@ describe('AnthropicBatchGateway.fetchBatch', () => {
 describe('createLlmBatchGateway', () => {
   const db = {} as Db; // never queried: nothing is called on the gateway
 
-  it('refuses claude-code', () => {
-    const cfg = AppConfigSchema.parse({ llm: { auth: 'claude-code' } });
-
-    expect(() => createLlmBatchGateway(cfg, { db, env: {} })).toThrow(
-      'batches need llm.auth api-key',
-    );
-  });
-
   it('needs the API key for api-key auth', () => {
-    const cfg = AppConfigSchema.parse({});
+    const cfg = AppConfigSchema.parse({ llm: { auth: 'api-key' } });
 
     expect(() => createLlmBatchGateway(cfg, { db, env: {} })).toThrow(
       'missing environment variable ANTHROPIC_API_KEY',

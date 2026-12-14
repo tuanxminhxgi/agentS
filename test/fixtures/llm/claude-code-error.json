@@ -1,0 +1,14 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": true,
+  "result": "Claude AI usage limit reached",
+  "stop_reason": null,
+  "session_id": "session-fixture",
+  "usage": {
+    "input_tokens": 120,
+    "output_tokens": 30,
+    "cache_creation_input_tokens": 200,
+    "cache_read_input_tokens": 50
+  }
+}

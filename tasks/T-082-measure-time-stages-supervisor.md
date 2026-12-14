@@ -1,7 +1,7 @@
 ---
 id: T-082
 title: "Measure: time - stages:supervisor"
-status: todo
+status: draft
 deps: []
 gate: none
 verify: []

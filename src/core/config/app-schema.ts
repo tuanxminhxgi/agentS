@@ -351,7 +351,7 @@ export const AppConfigSchema = z.strictObject({
   timezone: z.string().refine(isTimeZone, 'unknown time zone').default('Asia/Ho_Chi_Minh'),
   llm: z
     .strictObject({
-      auth: z.enum(['api-key', 'claude-code']).default('api-key'),
+      auth: z.enum(['api-key', 'claude-code']).default('claude-code'),
       defaultModel: modelId.default('claude-opus-5-5'),
       models: z.record(z.string(), modelId).default({}),
       maxTokens: z.int().min(256).max(64000).default(4096),

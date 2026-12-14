@@ -233,16 +233,8 @@ describe('toLlmApiError', () => {
 describe('createLlmGateway', () => {
   const db = {} as Db; // never queried: nothing is called on the gateway
 
-  it('refuses claude-code for now', () => {
-    const cfg = AppConfigSchema.parse({ llm: { auth: 'claude-code' } });
-
-    expect(() => createLlmGateway(cfg, { db, env: {} })).toThrow(
-      'llm.auth claude-code is not implemented yet (T-010, Q-003)',
-    );
-  });
-
   it('needs the API key for api-key auth', () => {
-    const cfg = AppConfigSchema.parse({});
+    const cfg = AppConfigSchema.parse({ llm: { auth: 'api-key' } });
 
     expect(() => createLlmGateway(cfg, { db, env: {} })).toThrow(
       'missing environment variable ANTHROPIC_API_KEY',

@@ -1,7 +1,7 @@
 ---
 id: T-067
 title: "Fix at the root: owner-intervention — owner-intervention:hand-edit:task:other"
-status: todo
+status: draft
 deps: []
 gate: none
 verify: []

@@ -4,8 +4,8 @@
 timezone: Asia/Ho_Chi_Minh
 
 llm:
-  # api-key or claude-code
-  auth: api-key
+  # claude-code (subscription) or api-key, which enables Message Batches and explicit prompt caching (Q-003).
+  auth: claude-code
   # Model for every role that has no override below.
   defaultModel: claude-opus-5-5
   # Per-role overrides, "<role>: <model id>". Roles: triage, writer, reviewer, analyst, moderator.
